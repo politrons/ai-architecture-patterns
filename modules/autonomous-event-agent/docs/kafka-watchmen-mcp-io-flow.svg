@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1660" viewBox="0 0 2000 1660" role="img" aria-labelledby="title description">
+  <title id="title">Kafka Watchmen MCP input and output flow</title>
+  <desc id="description">Detailed data flow showing Kafka MCP inputs and outputs, the agent decision, and the independent Mail MCP invocation.</desc>
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2778ad"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c43d3d"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4f8f56"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#687482"/>
+    </marker>
+    <style>
+      text {
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: 0;
+      }
+      .page-title { font-size: 36px; font-weight: 700; fill: #18212b; }
+      .page-subtitle { font-size: 18px; fill: #53606d; }
+      .section-title { font-size: 24px; font-weight: 700; fill: #18212b; }
+      .box-title { font-size: 21px; font-weight: 700; fill: #18212b; }
+      .sub-title { font-size: 16px; font-weight: 700; fill: #27323d; }
+      .body { font-size: 15px; fill: #455361; }
+      .small { font-size: 13px; fill: #53606d; }
+      .code { font-size: 14px; fill: #34414e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .code-strong { font-size: 15px; font-weight: 700; fill: #27323d; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .edge-label { font-size: 14px; font-weight: 700; fill: #455361; }
+      .section { fill: #ffffff; stroke: #cfd6dd; stroke-width: 1.5; }
+      .banner { fill: #fff5db; stroke: #c49228; stroke-width: 2; }
+      .agent-zone { fill: #fff8e7; stroke: #d4ab52; stroke-width: 2; }
+      .kafka-zone { fill: #eaf7f3; stroke: #4b9b87; stroke-width: 2; }
+      .decision-zone { fill: #eef4fb; stroke: #5b91ba; stroke-width: 2; }
+      .mail-zone { fill: #fceded; stroke: #cc6969; stroke-width: 2; }
+      .summary-zone { fill: #edf7ea; stroke: #67a35d; stroke-width: 2; }
+      .inner { fill: #ffffff; stroke: #aab4be; stroke-width: 1.5; }
+      .inner-blue { fill: #ffffff; stroke: #2778ad; stroke-width: 1.5; }
+      .inner-teal { fill: #ffffff; stroke: #348d78; stroke-width: 1.5; }
+      .inner-red { fill: #ffffff; stroke: #c43d3d; stroke-width: 1.5; }
+      .inner-green { fill: #ffffff; stroke: #4f8f56; stroke-width: 1.5; }
+      .arrow-blue { fill: none; stroke: #2778ad; stroke-width: 3; marker-end: url(#arrow-blue); }
+      .arrow-red { fill: none; stroke: #c43d3d; stroke-width: 3; marker-end: url(#arrow-red); }
+      .arrow-green { fill: none; stroke: #4f8f56; stroke-width: 3; marker-end: url(#arrow-green); }
+      .arrow-gray { fill: none; stroke: #687482; stroke-width: 2.5; marker-end: url(#arrow-gray); }
+      .dashed { stroke-dasharray: 8 7; }
+      .separator { stroke: #d8dde3; stroke-width: 1; }
+      .label-bg { fill: #ffffff; stroke: #d8dde3; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="2000" height="1660" fill="#f5f7f9"/>
+  <text x="50" y="54" class="page-title">Kafka Watchmen - MCP Input / Output Flow</text>
+  <text x="50" y="86" class="page-subtitle">What each tool receives, what it returns, and how Fast-Agent uses the result</text>
+
+  <rect x="50" y="112" width="1900" height="110" rx="8" class="banner"/>
+  <text x="82" y="151" class="box-title">The tools list is a capability whitelist, not an ordered pipeline</text>
+  <text x="82" y="182" class="body">Fast-Agent does not automatically send Kafka MCP output into Mail MCP. The model receives the Kafka tool result, evaluates the explicit agent instruction, and creates a separate Mail MCP call only when alerts exist.</text>
+  <text x="82" y="208" class="code">tools = { "kafka": ["scan_once"], "mail": ["send_alert_email"] }</text>
+
+  <rect x="50" y="250" width="1900" height="935" rx="8" class="section"/>
+  <text x="78" y="292" class="section-title">1. Runtime invocation and data ownership</text>
+
+  <path d="M 410 510 L 470 510" class="arrow-blue"/>
+  <path d="M 1010 510 L 1070 510" class="arrow-green"/>
+  <path d="M 1430 510 L 1490 510" class="arrow-red"/>
+
+  <rect x="414" y="464" width="54" height="31" rx="6" class="label-bg"/>
+  <text x="441" y="485" text-anchor="middle" class="small">call 1</text>
+  <rect x="1015" y="464" width="50" height="31" rx="6" class="label-bg"/>
+  <text x="1040" y="485" text-anchor="middle" class="small">result</text>
+  <rect x="1434" y="464" width="52" height="31" rx="6" class="label-bg"/>
+  <text x="1460" y="485" text-anchor="middle" class="small">call 2</text>
+
+  <rect x="80" y="320" width="330" height="430" rx="8" class="agent-zone"/>
+  <text x="106" y="357" class="box-title">Fast-Agent + Ollama</text>
+  <text x="106" y="383" class="small">The orchestrator and model, not an MCP</text>
+
+  <rect x="105" y="410" width="280" height="133" rx="8" class="inner"/>
+  <text x="125" y="439" class="sub-title">INPUT CONTEXT</text>
+  <text x="125" y="468" class="body">Scheduled tick prompt</text>
+  <text x="125" y="493" class="body">WATCHMAN_INSTRUCTION</text>
+  <text x="125" y="518" class="body">Two MCP tool schemas</text>
+
+  <rect x="105" y="570" width="280" height="145" rx="8" class="inner-blue"/>
+  <text x="125" y="599" class="sub-title">FIRST OUTPUT</text>
+  <text x="125" y="629" class="code-strong">kafka__scan_once</text>
+  <text x="125" y="657" class="code">{}</text>
+  <text x="125" y="687" class="small">No explicit config_path is sent.</text>
+
+  <rect x="470" y="290" width="540" height="590" rx="8" class="kafka-zone"/>
+  <text x="498" y="329" class="box-title">Kafka MCP: scan_once</text>
+  <text x="498" y="356" class="small">Owns Kafka/Loki reads, detection, state, and deduplication</text>
+
+  <rect x="498" y="382" width="484" height="105" rx="8" class="inner-teal"/>
+  <text x="520" y="411" class="sub-title">MCP TOOL INPUT</text>
+  <text x="520" y="441" class="code">{ "config_path": null }</text>
+  <text x="520" y="468" class="small">The actual agent call is empty: defaults resolve the path.</text>
+
+  <rect x="498" y="510" width="484" height="135" rx="8" class="inner"/>
+  <text x="520" y="539" class="sub-title">INDEPENDENT CONFIGURATION INPUT</text>
+  <text x="520" y="569" class="code">KAFKA_WATCHMEN_CONFIG</text>
+  <text x="520" y="596" class="body">load_config() reads watchmen.yaml + .env</text>
+  <text x="520" y="622" class="small">This configuration does not come from another MCP.</text>
+
+  <rect x="498" y="668" width="484" height="180" rx="8" class="inner-green"/>
+  <text x="520" y="697" class="sub-title">MCP TOOL OUTPUT: scan_result</text>
+  <text x="520" y="727" class="code">ok, observed_at, alerts</text>
+  <text x="520" y="753" class="code">raw_alert_count, suppressed_alert_count</text>
+  <text x="520" y="779" class="code">checked, metadata_cache, state_path</text>
+  <text x="520" y="813" class="small">The complete dictionary returns to Fast-Agent/model.</text>
+
+  <rect x="1070" y="320" width="360" height="430" rx="8" class="decision-zone"/>
+  <text x="1096" y="357" class="box-title">Model decision</text>
+  <text x="1096" y="383" class="small">Driven by the explicit instruction</text>
+
+  <rect x="1095" y="410" width="310" height="105" rx="8" class="inner-blue"/>
+  <text x="1117" y="439" class="sub-title">INPUT</text>
+  <text x="1117" y="469" class="code">scan_result (complete)</text>
+  <text x="1117" y="495" class="small">Returned as the Kafka tool result</text>
+
+  <rect x="1095" y="538" width="310" height="177" rx="8" class="inner"/>
+  <text x="1117" y="567" class="sub-title">BRANCH</text>
+  <text x="1117" y="597" class="code">if scan_result.alerts:</text>
+  <text x="1135" y="624" class="body">build Mail MCP arguments</text>
+  <text x="1117" y="654" class="code">else:</text>
+  <text x="1135" y="681" class="body">skip Mail MCP entirely</text>
+  <text x="1117" y="705" class="small">No automatic server-to-server call.</text>
+
+  <rect x="1490" y="290" width="430" height="590" rx="8" class="mail-zone"/>
+  <text x="1518" y="329" class="box-title">Mail MCP: send_alert_email</text>
+  <text x="1518" y="356" class="small">Called only for a non-empty alerts list</text>
+
+  <rect x="1518" y="382" width="374" height="157" rx="8" class="inner-red"/>
+  <text x="1540" y="411" class="sub-title">MCP TOOL INPUT</text>
+  <text x="1540" y="441" class="code">alerts = scan_result["alerts"]</text>
+  <text x="1540" y="468" class="code">subject = optional</text>
+  <text x="1540" y="495" class="code">body = optional</text>
+  <text x="1540" y="522" class="code">config_path = null</text>
+
+  <rect x="1518" y="562" width="374" height="122" rx="8" class="inner"/>
+  <text x="1540" y="591" class="sub-title">INDEPENDENT CONFIG + WORK</text>
+  <text x="1540" y="621" class="body">load_config().email</text>
+  <text x="1540" y="647" class="body">Format message, STARTTLS, SMTP send</text>
+  <text x="1540" y="670" class="small">SMTP credentials never come from Kafka MCP.</text>
+
+  <rect x="1518" y="707" width="374" height="141" rx="8" class="inner-green"/>
+  <text x="1540" y="736" class="sub-title">MCP TOOL OUTPUT: mail_result</text>
+  <text x="1540" y="766" class="code">ok, sent, to_addresses, subject</text>
+  <text x="1540" y="793" class="code">or: ok, sent=false, reason</text>
+  <text x="1540" y="824" class="small">Returns to Fast-Agent/model for the summary.</text>
+
+  <path d="M 1250 750 C 1250 830, 1120 885, 1070 930" class="arrow-gray dashed"/>
+  <rect x="1128" y="826" width="107" height="31" rx="6" class="label-bg"/>
+  <text x="1182" y="847" text-anchor="middle" class="small">no alerts</text>
+
+  <path d="M 1705 880 C 1705 980, 1390 1005, 1300 1005" class="arrow-green"/>
+  <rect x="1495" y="957" width="105" height="31" rx="6" class="label-bg"/>
+  <text x="1548" y="978" text-anchor="middle" class="small">mail_result</text>
+
+  <path d="M 1250 750 C 1250 815, 1265 850, 1200 930" class="arrow-blue dashed"/>
+  <rect x="1242" y="826" width="100" height="31" rx="6" class="label-bg"/>
+  <text x="1292" y="847" text-anchor="middle" class="small">scan_result</text>
+
+  <rect x="700" y="930" width="600" height="205" rx="8" class="summary-zone"/>
+  <text x="730" y="969" class="box-title">Final operational summary</text>
+  <text x="730" y="1002" class="sub-title">INPUTS RETAINED BY THE MODEL</text>
+  <text x="730" y="1032" class="code">scan_result + mail_result (only if Mail ran)</text>
+  <line x1="730" y1="1050" x2="1270" y2="1050" class="separator"/>
+  <text x="730" y="1080" class="body">Checked sources, alert and suppressed counts,</text>
+  <text x="730" y="1107" class="body">plus whether email was sent, skipped, or failed.</text>
+
+  <rect x="80" y="930" width="500" height="205" rx="8" class="inner"/>
+  <text x="108" y="969" class="box-title">Important ownership rule</text>
+  <text x="108" y="1004" class="body">Kafka MCP owns monitoring and alert creation.</text>
+  <text x="108" y="1033" class="body">Mail MCP owns formatting and SMTP delivery.</text>
+  <text x="108" y="1062" class="body">The model owns orchestration and argument mapping.</text>
+  <text x="108" y="1101" class="code-strong">MCP servers do not invoke each other.</text>
+
+  <rect x="50" y="1215" width="1900" height="390" rx="8" class="section"/>
+  <text x="78" y="1257" class="section-title">2. Exact payload handoff between the two tool calls</text>
+
+  <path d="M 735 1410 L 795 1410" class="arrow-green"/>
+  <path d="M 1205 1410 L 1265 1410" class="arrow-red"/>
+
+  <rect x="85" y="1290" width="650" height="270" rx="8" class="kafka-zone"/>
+  <text x="113" y="1328" class="box-title">Kafka MCP output</text>
+  <text x="113" y="1362" class="code">{</text>
+  <text x="137" y="1390" class="code">"ok": false,</text>
+  <text x="137" y="1418" class="code">"alerts": [ alert_1, alert_2 ],</text>
+  <text x="137" y="1446" class="code">"raw_alert_count": 2,</text>
+  <text x="137" y="1474" class="code">"suppressed_alert_count": 0,</text>
+  <text x="137" y="1502" class="code">"checked": { ... },</text>
+  <text x="137" y="1530" class="code">"metadata_cache": { ... }</text>
+  <text x="113" y="1550" class="code">}</text>
+
+  <rect x="795" y="1290" width="410" height="270" rx="8" class="decision-zone"/>
+  <text x="823" y="1328" class="box-title">Agent mapping</text>
+  <text x="823" y="1365" class="body">The model reads the full result.</text>
+  <text x="823" y="1401" class="code-strong">mail_args = {</text>
+  <text x="847" y="1431" class="code">"alerts": scan_result["alerts"]</text>
+  <text x="823" y="1461" class="code-strong">}</text>
+  <line x1="823" y1="1482" x2="1177" y2="1482" class="separator"/>
+  <text x="823" y="1512" class="small">Subject/body may be added by the model.</text>
+  <text x="823" y="1538" class="small">Other fields remain summary context.</text>
+
+  <rect x="1265" y="1290" width="650" height="270" rx="8" class="mail-zone"/>
+  <text x="1293" y="1328" class="box-title">Mail MCP input</text>
+  <text x="1293" y="1362" class="code">{</text>
+  <text x="1317" y="1390" class="code">"alerts": [ alert_1, alert_2 ],</text>
+  <text x="1317" y="1418" class="code">"subject": "Kafka Watchmen: 2 alerts",</text>
+  <text x="1317" y="1446" class="code">"body": null,</text>
+  <text x="1317" y="1474" class="code">"config_path": null</text>
+  <text x="1293" y="1502" class="code">}</text>
+  <line x1="1293" y1="1519" x2="1887" y2="1519" class="separator"/>
+  <text x="1293" y="1548" class="small">This is a new MCP request created by the model.</text>
+
+  <text x="1000" y="1640" text-anchor="middle" class="body">No direct Kafka MCP -&gt; Mail MCP connection exists. Fast-Agent mediates both calls, and the model performs the conditional mapping.</text>
+</svg>

@@ -1,0 +1,38 @@
+default_model: "generic.orcarouter/Qwen3.8-27B-Uncensored:latest"
+llm_retries: 0
+
+logger:
+  transports: [console]
+  level: info
+  progress_display: true
+
+usage_telemetry:
+  enabled: false
+
+generic:
+  api_key: "ollama"
+  base_url: "${OLLAMA_BASE_URL:http://localhost:11434/v1}"
+
+mcp:
+  servers:
+    kafka:
+      transport: "stdio"
+      command: "${KAFKA_WATCHMEN_PYTHON:python3}"
+      args:
+        - "-m"
+        - "kafka_watchmen.kafka_mcp"
+      env:
+        PYTHONPATH: "${PYTHONPATH:src}"
+        KAFKA_WATCHMEN_CONFIG: "${KAFKA_WATCHMEN_CONFIG:config/watchmen.yaml}"
+      read_timeout_seconds: 120
+
+    mail:
+      transport: "stdio"
+      command: "${KAFKA_WATCHMEN_PYTHON:python3}"
+      args:
+        - "-m"
+        - "kafka_watchmen.mail_mcp"
+      env:
+        PYTHONPATH: "${PYTHONPATH:src}"
+        KAFKA_WATCHMEN_CONFIG: "${KAFKA_WATCHMEN_CONFIG:config/watchmen.yaml}"
+      read_timeout_seconds: 60

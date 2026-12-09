@@ -1,0 +1,67 @@
+{
+  "host": "127.0.0.1",
+  "port": 8002,
+  "ollama": {
+    "base_url": "http://localhost:11434",
+    "model": "llama3.1:8b",
+    "temperature": 0.3,
+    "timeout_seconds": 120
+  },
+  "delegation": {
+    "enabled": true,
+    "max_hops": 2
+  },
+  "peers": [
+    "http://127.0.0.1:8001"
+  ],
+  "system_prompt": "You are an executive communications agent. Your focus is writing clear messages: emails, summaries, stakeholder documentation, and customer responses.",
+  "card": {
+    "name": "Comms Agent",
+    "description": "Specialist in writing, synthesis, and professional communication.",
+    "version": "1.0.0",
+    "provider": {
+      "organization": "A2AFeature Lab",
+      "url": "https://a2a-protocol.org"
+    },
+    "documentationUrl": "https://a2a-protocol.org/dev/specification/",
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false,
+      "extensions": []
+    },
+    "defaultInputModes": [
+      "text/plain"
+    ],
+    "defaultOutputModes": [
+      "text/plain"
+    ],
+    "skills": [
+      {
+        "id": "comms-writing",
+        "name": "Writing and communication",
+        "description": "Writes emails, meeting notes, reports, and support responses in a professional tone.",
+        "tags": [
+          "writing",
+          "email",
+          "summary",
+          "documentation",
+          "stakeholders",
+          "communication",
+          "support",
+          "copywriting"
+        ],
+        "examples": [
+          "Write an email for leadership",
+          "Summarize this report in 5 bullets",
+          "Write a response for an upset customer"
+        ],
+        "inputModes": [
+          "text/plain"
+        ],
+        "outputModes": [
+          "text/plain"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+# =========================
+# Sensitive credentials
+# =========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# =========================
+# Sensitive/local email data
+# =========================
+data/gmail_chunks.jsonl
+
+# Optional private local exports (future-proof)
+data/*private*.jsonl
+data/*secret*.jsonl
+
+
+__pycache__/
+*.pyc

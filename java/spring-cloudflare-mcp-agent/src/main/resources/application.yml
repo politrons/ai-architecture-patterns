@@ -1,0 +1,34 @@
+spring:
+  ai:
+    retry:
+      max-attempts: 1
+    model:
+      chat: ollama
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${OLLAMA_CHAT_MODEL:qwen3.5:latest}
+          temperature: 0.1
+    mcp:
+      client:
+        type: SYNC
+        request-timeout: 30s
+        streamable-http:
+          connections:
+            cloudflare-api:
+              url: https://mcp.cloudflare.com
+              endpoint: /mcp
+
+cloudflare:
+  mcp:
+    api-token: ${CLOUDFLARE_API_TOKEN:}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+logging:
+  level:
+    com.example.springcloudflaremcpagent: INFO
+    org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor: DEBUG
+    mcp.tool.execution: INFO

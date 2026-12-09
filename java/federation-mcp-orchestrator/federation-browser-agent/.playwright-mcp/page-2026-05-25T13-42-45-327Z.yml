@@ -1,0 +1,248 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e11]:
+        - generic [ref=e12]:
+          - link "geeksforgeeks" [ref=e13] [cursor=pointer]:
+            - /url: https://www.geeksforgeeks.org/
+            - img "geeksforgeeks" [ref=e15]
+          - textbox "Search..." [ref=e21]
+        - list [ref=e22]:
+          - listitem [ref=e23] [cursor=pointer]:
+            - generic [ref=e25]: Courses
+          - listitem [ref=e27] [cursor=pointer]:
+            - generic [ref=e29]: Tutorials
+          - listitem [ref=e31] [cursor=pointer]:
+            - generic [ref=e33]: Interview Prep
+        - generic [ref=e35]:
+          - button "Toggle GFG Theme" [ref=e38] [cursor=pointer]
+          - button "Sign In" [ref=e42] [cursor=pointer]
+      - list [ref=e46]:
+        - listitem [ref=e47]:
+          - link "DSA" [ref=e48] [cursor=pointer]:
+            - /url: https://www.geeksforgeeks.org/dsa/dsa-tutorial-learn-data-structures-and-algorithms/
+        - listitem [ref=e49]:
+          - link "Practice Problems" [ref=e50] [cursor=pointer]:
+            - /url: https://www.geeksforgeeks.org/explore
+        - listitem [ref=e51]:
+          - link "C" [ref=e52] [cursor=pointer]:
+            - /url: https://www.geeksforgeeks.org/c/c-programming-language/
+        - listitem [ref=e53]:
+          - link "C++" [ref=e54] [cursor=pointer]:
+            - /url: https://www.geeksforgeeks.org/cpp/c-plus-plus/
+        - listitem [ref=e55]:
+          - link "Java" [ref=e56] [cursor=pointer]:
+            - /url: https://www.geeksforgeeks.org/java/java/
+        - listitem [ref=e57]:
+          - link "Python" [ref=e58] [cursor=pointer]:
+            - /url: https://www.geeksforgeeks.org/python/python-programming-language-tutorial/
+        - listitem [ref=e59]:
+          - link "JavaScript" [ref=e60] [cursor=pointer]:
+            - /url: https://www.geeksforgeeks.org/javascript/javascript-tutorial/
+        - listitem [ref=e61]:
+          - link "Data Science" [ref=e62] [cursor=pointer]:
+            - /url: https://www.geeksforgeeks.org/data-science/data-science-for-beginners/
+        - listitem [ref=e63]:
+          - link "Machine Learning" [ref=e64] [cursor=pointer]:
+            - /url: https://www.geeksforgeeks.org/machine-learning/machine-learning/
+        - listitem [ref=e65]:
+          - link "Courses" [ref=e66] [cursor=pointer]:
+            - /url: https://www.geeksforgeeks.org/courses
+    - generic [ref=e68]:
+      - generic [ref=e69]:
+        - img "404-error-image" [ref=e71]
+        - generic [ref=e72]:
+          - heading "Whoops, that page is gone." [level=2] [ref=e73]
+          - paragraph [ref=e74]: While you’re here, feast your eyes upon these popular
+          - paragraph [ref=e75]: recommendations for you.
+      - generic [ref=e77]:
+        - link "Problem of the day Know more >>" [ref=e78] [cursor=pointer]:
+          - /url: https://practice.geeksforgeeks.org/problem-of-the-day
+          - generic [ref=e80]:
+            - paragraph [ref=e81]: Problem of the day
+            - button "Know more >>" [ref=e82]
+        - link "Courses @90% Refund Avail Now! >>" [ref=e83] [cursor=pointer]:
+          - /url: https://www.geeksforgeeks.org/courses
+          - generic [ref=e85]:
+            - paragraph [ref=e86]: Courses @90% Refund
+            - button "Avail Now! >>" [ref=e87]
+        - link "Interview Series Know more >>" [ref=e88] [cursor=pointer]:
+          - /url: https://practice.geeksforgeeks.org/events/rec/interview-series
+          - generic [ref=e90]:
+            - paragraph [ref=e91]: Interview Series
+            - button "Know more >>" [ref=e92]
+        - link "Python Tutorial Know more >>" [ref=e93] [cursor=pointer]:
+          - /url: https://www.geeksforgeeks.org/python-programming-language/learn-python-tutorial/
+          - generic [ref=e95]:
+            - paragraph [ref=e96]: Python Tutorial
+            - button "Know more >>" [ref=e97]
+    - region "Notifications Alt+T"
+    - contentinfo [ref=e99]:
+      - generic [ref=e100]:
+        - generic [ref=e101]:
+          - link "GeeksforGeeks" [ref=e102] [cursor=pointer]:
+            - /url: https://www.geeksforgeeks.org/
+            - img "GeeksforGeeks" [ref=e103]
+          - generic [ref=e104]:
+            - generic [ref=e105]:
+              - img "location" [ref=e106]
+              - generic [ref=e107]: "Corporate & Communications Address:"
+            - generic [ref=e108]: A-143, 7th Floor, Sovereign Corporate Tower, Sector- 136, Noida, Uttar Pradesh (201305)
+          - generic [ref=e109]:
+            - generic [ref=e110]:
+              - img "location" [ref=e111]
+              - generic [ref=e112]: "Registered Address:"
+            - generic [ref=e113]: K 061, Tower K, Gulshan Vivante Apartment, Sector 137, Noida, Gautam Buddh Nagar, Uttar Pradesh, 201305
+          - generic [ref=e114]:
+            - generic [ref=e115]:
+              - link "GeeksforGeeks Linkedin" [ref=e116] [cursor=pointer]:
+                - /url: https://in.linkedin.com/company/geeksforgeeks
+              - link "GeeksforGeeks Instagram" [ref=e118] [cursor=pointer]:
+                - /url: https://www.instagram.com/geeks_for_geeks/
+              - link "GeeksforGeeks Twitter" [ref=e120] [cursor=pointer]:
+                - /url: https://twitter.com/geeksforgeeks
+              - link "GeeksforGeeks Facebook" [ref=e122] [cursor=pointer]:
+                - /url: https://www.facebook.com/geeksforgeeks.org/
+              - link "GeeksforGeeks Youtube" [ref=e124] [cursor=pointer]:
+                - /url: https://www.youtube.com/geeksforgeeksvideos
+            - generic [ref=e126]:
+              - link "GFG App on Play Store" [ref=e127] [cursor=pointer]:
+                - /url: https://geeksforgeeksapp.page.link/gfg-app
+                - img "GFG App on Play Store" [ref=e128]
+              - link "GFG App on App Store" [ref=e129] [cursor=pointer]:
+                - /url: https://geeksforgeeksapp.page.link/gfg-app
+                - img "GFG App on App Store" [ref=e130]
+        - generic [ref=e131]:
+          - list [ref=e132]:
+            - listitem [ref=e133]: Company
+            - listitem [ref=e134]:
+              - link "About Us" [ref=e135] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/about/
+            - listitem [ref=e136]:
+              - link "Legal" [ref=e137] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/legal/
+            - listitem [ref=e138]:
+              - link "Privacy Policy" [ref=e139] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/legal/privacy-policy/
+            - listitem [ref=e140]:
+              - link "Contact Us" [ref=e141] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/about/contact-us/
+            - listitem [ref=e142]:
+              - link "Advertise with us" [ref=e143] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/advertise-with-us/
+            - listitem [ref=e144]:
+              - link "GFG Corporate Solution" [ref=e145] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/gfg-corporate-solution/
+            - listitem [ref=e146]:
+              - link "Campus Training Program" [ref=e147] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/campus-training-program/
+          - list [ref=e148]:
+            - listitem [ref=e149]: Explore
+            - listitem [ref=e150]:
+              - link "POTD" [ref=e151] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/problem-of-the-day
+            - listitem [ref=e152]:
+              - link "Job-A-Thon" [ref=e153] [cursor=pointer]:
+                - /url: https://practice.geeksforgeeks.org/events/rec/job-a-thon/
+            - listitem [ref=e154]:
+              - link "Blogs" [ref=e155] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/category/blogs/?type=recent
+            - listitem [ref=e156]:
+              - link "Nation Skill Up" [ref=e157] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/nation-skill-up/
+          - list [ref=e158]:
+            - listitem [ref=e159]: Tutorials
+            - listitem [ref=e160]:
+              - link "Programming Languages" [ref=e161] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/computer-science-fundamentals/programming-language-tutorials/
+            - listitem [ref=e162]:
+              - link "DSA" [ref=e163] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/dsa/dsa-tutorial-learn-data-structures-and-algorithms/
+            - listitem [ref=e164]:
+              - link "Web Technology" [ref=e165] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/web-tech/web-technology/
+            - listitem [ref=e166]:
+              - link "AI, ML & Data Science" [ref=e167] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/machine-learning/ai-ml-and-data-science-tutorial-learn-ai-ml-and-data-science/
+            - listitem [ref=e168]:
+              - link "DevOps" [ref=e169] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/devops/devops-tutorial/
+            - listitem [ref=e170]:
+              - link "CS Core Subjects" [ref=e171] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/gate/gate-exam-tutorial/
+            - listitem [ref=e172]:
+              - link "Interview Preparation" [ref=e173] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/aptitude/interview-corner/
+            - listitem [ref=e174]:
+              - link "Software and Tools" [ref=e175] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/websites-apps/software-and-tools-a-to-z-list/
+          - list [ref=e176]:
+            - listitem [ref=e177]: Courses
+            - listitem [ref=e178]:
+              - link "ML and Data Science" [ref=e179] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/courses/category/machine-learning-data-science
+            - listitem [ref=e180]:
+              - link "DSA and Placements" [ref=e181] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/courses/category/dsa-placements
+            - listitem [ref=e182]:
+              - link "Web Development" [ref=e183] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/courses/category/development-testing
+            - listitem [ref=e184]:
+              - link "Programming Languages" [ref=e185] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/courses/category/programming-languages
+            - listitem [ref=e186]:
+              - link "DevOps & Cloud" [ref=e187] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/courses/category/cloud-devops
+            - listitem [ref=e188]:
+              - link "GATE" [ref=e189] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/courses/category/gate
+            - listitem [ref=e190]:
+              - link "Trending Technologies" [ref=e191] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/courses/category/trending-technologies/
+          - list [ref=e192]:
+            - listitem [ref=e193]: Videos
+            - listitem [ref=e194]:
+              - link "DSA" [ref=e195] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/videos/category/sde-sheet/
+            - listitem [ref=e196]:
+              - link "Python" [ref=e197] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/videos/category/python/
+            - listitem [ref=e198]:
+              - link "Java" [ref=e199] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/videos/category/java-w6y5f4/
+            - listitem [ref=e200]:
+              - link "C++" [ref=e201] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/videos/category/c/
+            - listitem [ref=e202]:
+              - link "Web Development" [ref=e203] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/videos/category/web-development/
+            - listitem [ref=e204]:
+              - link "Data Science" [ref=e205] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/videos/category/data-science/
+            - listitem [ref=e206]:
+              - link "CS Subjects" [ref=e207] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/videos/category/cs-subjects/
+          - list [ref=e208]:
+            - listitem [ref=e209]: Preparation Corner
+            - listitem [ref=e210]:
+              - link "Interview Corner" [ref=e211] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/interview-prep/interview-corner/
+            - listitem [ref=e212]:
+              - link "Aptitude" [ref=e213] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/aptitude/aptitude-questions-and-answers/
+            - listitem [ref=e214]:
+              - link "Puzzles" [ref=e215] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/aptitude/puzzles/
+            - listitem [ref=e216]:
+              - link "GfG 160" [ref=e217] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/courses/gfg-160-series
+            - listitem [ref=e218]:
+              - link "System Design" [ref=e219] [cursor=pointer]:
+                - /url: https://www.geeksforgeeks.org/system-design/system-design-tutorial/
+      - generic [ref=e221]:
+        - link "@GeeksforGeeks, Sanchhaya Education Private Limited" [ref=e222] [cursor=pointer]:
+          - /url: https://www.geeksforgeeks.org/
+        - text: ","
+        - link "All rights reserved" [ref=e223] [cursor=pointer]:
+          - /url: https://www.geeksforgeeks.org/copyright-information/
+  - alert [ref=e224]

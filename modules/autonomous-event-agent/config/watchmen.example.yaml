@@ -1,0 +1,117 @@
+runtime:
+  interval_seconds: 30
+
+kafka:
+  bootstrap_servers: "${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}"
+  client_id: "kafka-watchmen"
+  group_id: "kafka-watchmen"
+  start_from: "earliest"
+  commit_offsets: true
+  poll_timeout_seconds: 1.0
+  scan_timeout_seconds: 10.0
+  max_messages_per_scan: 200
+  metadata_cache_ttl_seconds: 0
+  admin_timeout_seconds: 10
+
+  topics:
+    - "${KAFKA_TOPIC:kafka-watchmen-test}"
+
+  error_topics: []
+
+  required_topics:
+    - "${KAFKA_TOPIC:kafka-watchmen-test}"
+
+  client_config: {}
+  consumer_config:
+    allow.auto.create.topics: false
+
+logs:
+  # Local paths are optional. Do not use them when Watchmen is remote from Kafka.
+  paths: []
+  start_at_end: true
+  alert_on_missing_paths: false
+  max_lines_per_file: 1000
+  max_bytes_per_scan: 1048576
+
+  # Kafka has no API for remotely reading broker log files. Point this block to
+  # the central Loki instance receiving logs from the Kafka machines.
+  loki:
+    enabled: "${LOKI_ENABLED:false}"
+    base_url: "${LOKI_BASE_URL:http://localhost:3100}"
+    query: '{job="kafka"}'
+    lookback_seconds: 300
+    overlap_seconds: 5
+    timeout_seconds: 15
+    limit: 1000
+    username: "${LOKI_USERNAME:}"
+    password: "${LOKI_PASSWORD:}"
+    bearer_token: "${LOKI_BEARER_TOKEN:}"
+    tenant_id: "${LOKI_TENANT_ID:}"
+    verify_tls: true
+
+detection:
+  max_payload_chars: 4096
+  min_error_status_code: 500
+  dead_letter_topic_patterns:
+    - "*.DLQ"
+    - "*.DLT"
+    - "*.error"
+    - "*-error"
+    - "*_error"
+  json_error_fields:
+    - "level"
+    - "severity"
+    - "error"
+    - "exception"
+    - "stacktrace"
+    - "traceback"
+    - "status"
+    - "status_code"
+  error_keywords:
+    - "ERROR"
+    - "FATAL"
+    - "Exception"
+    - "Traceback"
+    - "SerializationException"
+    - "DeserializationException"
+    - "TimeoutException"
+    - "SaslAuthenticationException"
+    - "AuthorizationException"
+    - "GroupAuthorizationException"
+    - "TopicAuthorizationException"
+    - "OffsetOutOfRangeException"
+    - "CommitFailedException"
+    - "RecordTooLargeException"
+    - "CorruptRecordException"
+    - "InvalidReplicationFactorException"
+    - "INVALID_REPLICATION_FACTOR"
+    - "UnknownTopicOrPartition"
+    - "LeaderNotAvailable"
+    - "NotLeaderForPartition"
+    - "OutOfMemoryError"
+    - "connection refused"
+  critical_keywords:
+    - "FATAL"
+    - "OutOfMemoryError"
+    - "SaslAuthenticationException"
+    - "AuthorizationException"
+
+alerting:
+  max_alerts_per_scan: 25
+  cooldown_seconds: 300
+
+email:
+  enabled: "${SMTP_ENABLED:false}"
+  smtp_host: "${SMTP_HOST:smtp.gmail.com}"
+  smtp_port: "${SMTP_PORT:587}"
+  use_tls: true
+  use_ssl: false
+  timeout_seconds: 15
+  username: "${SMTP_USERNAME:}"
+  password: "${SMTP_PASSWORD:}"
+  from_address: "${SMTP_USERNAME:}"
+  to_addresses:
+    - "politrons@gmail.com"
+
+state:
+  path: "data/watchmen-state.json"

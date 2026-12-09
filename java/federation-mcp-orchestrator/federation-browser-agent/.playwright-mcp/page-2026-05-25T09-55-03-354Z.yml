@@ -1,0 +1,347 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - menu [ref=e6]:
+        - listitem [ref=e7]:
+          - link "Tutorials" [ref=e8] [cursor=pointer]:
+            - /url: "#"
+            - img "Tutorials"
+        - listitem [ref=e9]:
+          - link "The Baeldung Logo" [ref=e10] [cursor=pointer]:
+            - /url: /
+            - img "The Baeldung Logo" [ref=e11]
+        - listitem [ref=e12]:
+          - link "Start Here" [ref=e13] [cursor=pointer]:
+            - /url: /start-here
+        - listitem [ref=e14]:
+          - link "Spring Courses ▼" [ref=e15] [cursor=pointer]:
+            - /url: javascript:void(0)
+        - listitem [ref=e16]:
+          - link "Java Courses ▼" [ref=e17] [cursor=pointer]:
+            - /url: javascript:void(0)
+        - listitem [ref=e18]:
+          - link "Pricing" [ref=e19] [cursor=pointer]:
+            - /url: /pricing
+        - listitem [ref=e20]:
+          - link "About ▼" [ref=e21] [cursor=pointer]:
+            - /url: javascript:void(0)
+        - listitem [ref=e22]:
+          - link "RSS" [ref=e23] [cursor=pointer]:
+            - /url: /feed
+            - img "RSS"
+        - listitem [ref=e24]:
+          - link "Pro" [ref=e25] [cursor=pointer]:
+            - /url: /members/
+            - img
+        - listitem [ref=e26]:
+          - link "search" [ref=e27] [cursor=pointer]:
+            - /url: "#search"
+            - img "search"
+    - generic [ref=e30]:
+      - main [ref=e31]:
+        - article [ref=e32]:
+          - generic [ref=e34]:
+            - heading "Java Streams Series" [level=1] [ref=e35]
+            - paragraph [ref=e39]: "Last updated: March 17, 2025"
+            - generic [ref=e40]:
+              - generic [ref=e42]:
+                - generic [ref=e43]: "Written by:"
+                - link "baeldung" [ref=e45] [cursor=pointer]:
+                  - /url: https://www.baeldung.com/author/baeldung
+              - generic [ref=e46]:
+                - list [ref=e47]:
+                  - listitem [ref=e48]:
+                    - link "Java Streams" [ref=e49] [cursor=pointer]:
+                      - /url: https://www.baeldung.com/category/java/java-streams
+                  - listitem [ref=e50]:
+                    - link "Series" [ref=e51] [cursor=pointer]:
+                      - /url: https://www.baeldung.com/category/series
+                - list
+          - generic [ref=e55]:
+            - img "announcement - icon" [ref=e56]
+            - paragraph [ref=e57]: Since its introduction in Java 8, the Stream API has become a staple of Java development. The basic operations like iterating, filtering, mapping sequences of elements are deceptively simple to use.
+            - paragraph [ref=e58]: But these can also be overused and fall into some common pitfalls.
+            - paragraph [ref=e59]: "To get a better understanding on how Streams work and how to combine them with other language features, check out our guide to Java Streams:"
+            - paragraph [ref=e60]:
+              - link ">> Join Pro and download the eBook" [ref=e61] [cursor=pointer]:
+                - /url: /eBook-Java-Streams-NPI-1-eHhoQ
+          - generic [ref=e62]:
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - heading "Stream Basics Stream Basics" [level=2] [ref=e63]:
+              - img "Stream Basics" [ref=e64]
+              - text: Stream Basics
+              - link [ref=e65] [cursor=pointer]:
+                - /url: "#stream-basics"
+                - img [ref=e66]
+            - separator [ref=e69]
+            - list [ref=e70]:
+              - listitem [ref=e71]:
+                - link "The Java Stream API Tutorial" [ref=e72] [cursor=pointer]:
+                  - /url: /java-8-streams
+              - listitem [ref=e73]:
+                - link "Introduction to Java Streams" [ref=e74] [cursor=pointer]:
+                  - /url: /java-8-streams-introduction
+              - listitem [ref=e75]:
+                - link "Java Stream findFirst() vs. findAny()" [ref=e76] [cursor=pointer]:
+                  - /url: /java-stream-findfirst-vs-findany
+              - listitem [ref=e77]:
+                - link "Functional Interfaces in Java" [ref=e78] [cursor=pointer]:
+                  - /url: /java-8-functional-interfaces
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - heading "Stream Collectors Stream Collectors" [level=2] [ref=e79]:
+              - img "Stream Collectors" [ref=e80]
+              - text: Stream Collectors
+              - link [ref=e81] [cursor=pointer]:
+                - /url: "#stream-collectors"
+                - img [ref=e82]
+            - separator [ref=e85]
+            - list [ref=e86]:
+              - listitem [ref=e87]:
+                - link "Guide to Java Collectors" [ref=e88] [cursor=pointer]:
+                  - /url: /java-collectors
+              - listitem [ref=e89]:
+                - link "Guide to Java groupingBy Collector" [ref=e90] [cursor=pointer]:
+                  - /url: /java-groupingby-collector
+              - listitem [ref=e91]:
+                - link "Collect a Java Stream to an Immutable Collection" [ref=e92] [cursor=pointer]:
+                  - /url: /java-stream-immutable-collection
+              - listitem [ref=e93]:
+                - link "Java Collectors toMap" [ref=e94] [cursor=pointer]:
+                  - /url: /java-collectors-tomap
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - heading "Operations with Streams Operations with Streams" [level=2] [ref=e95]:
+              - img "Operations with Streams" [ref=e96]
+              - text: Operations with Streams
+              - link [ref=e97] [cursor=pointer]:
+                - /url: "#operations-with-streams"
+                - img [ref=e98]
+            - separator [ref=e101]
+            - list [ref=e102]:
+              - listitem [ref=e103]:
+                - link "How to Break from Java Stream forEach" [ref=e104] [cursor=pointer]:
+                  - /url: /java-break-stream-foreach
+              - listitem [ref=e105]:
+                - link "Filtering a Stream of Optionals in Java" [ref=e106] [cursor=pointer]:
+                  - /url: /java-filter-stream-of-optional
+              - listitem [ref=e107]:
+                - link "Custom Thread Pools in Java Parallel Streams" [ref=e108] [cursor=pointer]:
+                  - /url: /java-8-parallel-streams-custom-threadpool
+              - listitem [ref=e109]:
+                - link "Merging Streams in Java" [ref=e110] [cursor=pointer]:
+                  - /url: /java-merge-streams
+              - listitem [ref=e111]:
+                - link "The Difference Between map() and flatMap()" [ref=e112] [cursor=pointer]:
+                  - /url: /java-difference-map-and-flatmap
+              - listitem [ref=e113]:
+                - link "String Operations with Java Streams" [ref=e114] [cursor=pointer]:
+                  - /url: /java-stream-operations-on-strings
+              - listitem [ref=e115]:
+                - link "How to Iterate Over a Stream With Indices" [ref=e116] [cursor=pointer]:
+                  - /url: /java-stream-indices
+              - listitem [ref=e117]:
+                - link "Iterable to Stream in Java" [ref=e118] [cursor=pointer]:
+                  - /url: /java-iterable-to-stream
+              - listitem [ref=e119]:
+                - link "How to Get the Last Element of a Stream in Java?" [ref=e120] [cursor=pointer]:
+                  - /url: /java-stream-last-element
+              - listitem [ref=e121]:
+                - link "Converting String to Stream of chars" [ref=e122] [cursor=pointer]:
+                  - /url: /java-string-to-stream
+              - listitem [ref=e123]:
+                - link "“Stream has already been operated upon or closed” Exception in Java" [ref=e124] [cursor=pointer]:
+                  - /url: /java-stream-operated-upon-or-closed-exception
+              - listitem [ref=e125]:
+                - link "Java and Infinite Streams" [ref=e126] [cursor=pointer]:
+                  - /url: /java-inifinite-streams
+              - listitem [ref=e127]:
+                - link "How to Add a Single Element to a Stream" [ref=e128] [cursor=pointer]:
+                  - /url: /java-stream-append-prepend
+              - listitem [ref=e129]:
+                - link "Primitive Type Streams in Java" [ref=e130] [cursor=pointer]:
+                  - /url: /java-8-primitive-streams
+              - listitem [ref=e131]:
+                - link "DistinctBy in the Java Stream API" [ref=e132] [cursor=pointer]:
+                  - /url: /java-streams-distinct-by
+              - listitem [ref=e133]:
+                - link "Introduction to Spliterator in Java" [ref=e134] [cursor=pointer]:
+                  - /url: /java-spliterator
+              - listitem [ref=e135]:
+                - link "How to Use if/else Logic in Java Streams" [ref=e136] [cursor=pointer]:
+                  - /url: /java-8-streams-if-else-logic
+              - listitem [ref=e137]:
+                - link "Java Predicate Chain" [ref=e138] [cursor=pointer]:
+                  - /url: /java-predicate-chain
+              - listitem [ref=e139]:
+                - link "Java Stream Filter with Lambda Expression" [ref=e140] [cursor=pointer]:
+                  - /url: /java-stream-filter-lambda
+              - listitem [ref=e141]:
+                - link "Summing Numbers with Java Streams" [ref=e142] [cursor=pointer]:
+                  - /url: /java-stream-sum
+              - listitem [ref=e143]:
+                - link "Java Streams peek() API" [ref=e144] [cursor=pointer]:
+                  - /url: /java-streams-peek-api
+              - listitem [ref=e145]:
+                - link "Working With Maps Using Streams" [ref=e146] [cursor=pointer]:
+                  - /url: /java-maps-streams
+              - listitem [ref=e147]:
+                - link "Guide to Stream.reduce()" [ref=e148] [cursor=pointer]:
+                  - /url: /java-stream-reduce
+              - listitem [ref=e149]:
+                - link "When to Use a Parallel Stream in Java" [ref=e150] [cursor=pointer]:
+                  - /url: /java-when-to-use-parallel-stream
+              - listitem [ref=e151]:
+                - link "Java Stream skip() vs limit()" [ref=e152] [cursor=pointer]:
+                  - /url: /java-stream-skip-vs-limit
+              - listitem [ref=e153]:
+                - link "Collecting Stream Elements into a List in Java" [ref=e154] [cursor=pointer]:
+                  - /url: /java-stream-to-list-collecting
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - heading "Java 8 Streams with Other Tools Java 8 Streams with Other Tools" [level=2] [ref=e155]:
+              - img "Java 8 Streams with Other Tools" [ref=e156]
+              - text: Java 8 Streams with Other Tools
+              - link [ref=e157] [cursor=pointer]:
+                - /url: "#java-8-streams-with-other-tools"
+                - img [ref=e158]
+            - separator [ref=e161]
+            - list [ref=e162]:
+              - listitem [ref=e163]:
+                - link "Java Streams vs Vavr Streams" [ref=e164] [cursor=pointer]:
+                  - /url: /vavr-java-streams
+              - listitem [ref=e165]:
+                - link "Spring Data Support for Java Optional, Streams, Future" [ref=e166] [cursor=pointer]:
+                  - /url: /spring-data-java-8
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+            - paragraph: .
+        - generic [ref=e170]:
+          - img "announcement - icon" [ref=e171]
+          - paragraph [ref=e172]: Since its introduction in Java 8, the Stream API has become a staple of Java development. The basic operations like iterating, filtering, mapping sequences of elements are deceptively simple to use.
+          - paragraph [ref=e173]: But these can also be overused and fall into some common pitfalls.
+          - paragraph [ref=e174]: "To get a better understanding on how Streams work and how to combine them with other language features, check out our guide to Java Streams:"
+          - paragraph [ref=e175]:
+            - link ">> Join Pro and download the eBook" [ref=e176] [cursor=pointer]:
+              - /url: /eBook-Java-Streams-NPI-3-XXX8e
+        - list
+      - complementary [ref=e179]
+    - contentinfo [ref=e193]:
+      - generic [ref=e196]:
+        - img "The Baeldung logo" [ref=e198]
+        - generic [ref=e199]:
+          - generic [ref=e200]:
+            - heading "Courses" [level=4] [ref=e201]
+            - list [ref=e202]:
+              - listitem [ref=e203]:
+                - link "All Courses" [ref=e204] [cursor=pointer]:
+                  - /url: /courses/all-courses
+              - listitem [ref=e205]:
+                - link "Baeldung All Access" [ref=e206] [cursor=pointer]:
+                  - /url: /courses/all-access
+              - listitem [ref=e207]:
+                - link "Baeldung All Team Access" [ref=e208] [cursor=pointer]:
+                  - /url: /courses/all-access-team
+              - listitem [ref=e209]:
+                - link "Login Course Platform" [ref=e210] [cursor=pointer]:
+                  - /url: https://www.baeldung.com/members/account
+          - generic [ref=e211]:
+            - heading "Series" [level=4] [ref=e212]
+            - list [ref=e213]:
+              - listitem [ref=e214]:
+                - link "Java “Back to Basics” Tutorial" [ref=e215] [cursor=pointer]:
+                  - /url: /java-tutorial
+              - listitem [ref=e216]:
+                - link "Learn Spring Boot Series" [ref=e217] [cursor=pointer]:
+                  - /url: /spring-boot
+              - listitem [ref=e218]:
+                - link "Spring Tutorial" [ref=e219] [cursor=pointer]:
+                  - /url: /spring-tutorial
+              - listitem [ref=e220]:
+                - link "Get Started with Java" [ref=e221] [cursor=pointer]:
+                  - /url: /get-started-with-java-series
+              - listitem [ref=e222]:
+                - link "Spring Framework Introduction" [ref=e223] [cursor=pointer]:
+                  - /url: /spring-intro
+              - listitem [ref=e224]:
+                - link "All About String in Java" [ref=e225] [cursor=pointer]:
+                  - /url: /java-string
+              - listitem [ref=e226]:
+                - link "Security with Spring" [ref=e227] [cursor=pointer]:
+                  - /url: /security-spring
+          - generic [ref=e228]:
+            - heading "About" [level=4] [ref=e229]
+            - list [ref=e230]:
+              - listitem [ref=e231]:
+                - link "About Baeldung" [ref=e232] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=e233]:
+                - link "The Full Archive" [ref=e234] [cursor=pointer]:
+                  - /url: /full_archive
+              - listitem [ref=e235]:
+                - link "Editors" [ref=e236] [cursor=pointer]:
+                  - /url: /editors
+              - listitem [ref=e237]:
+                - link "Our Partners" [ref=e238] [cursor=pointer]:
+                  - /url: /partners/
+              - listitem [ref=e239]:
+                - link "Partner with Baeldung" [ref=e240] [cursor=pointer]:
+                  - /url: /partners/work-with-us
+              - listitem [ref=e241]:
+                - link "eBooks" [ref=e242] [cursor=pointer]:
+                  - /url: /library/
+              - listitem [ref=e243]:
+                - link "FAQ" [ref=e244] [cursor=pointer]:
+                  - /url: /library/faq
+              - listitem [ref=e245]:
+                - link "Baeldung Pro" [ref=e246] [cursor=pointer]:
+                  - /url: /members/
+                  - img [ref=e247]
+                  - text: Baeldung Pro
+        - generic [ref=e248]:
+          - list [ref=e250]:
+            - listitem [ref=e251]:
+              - link "Terms of Service" [ref=e252] [cursor=pointer]:
+                - /url: /terms-of-service
+            - listitem [ref=e253]:
+              - link "Privacy Policy" [ref=e254] [cursor=pointer]:
+                - /url: /privacy-policy
+            - listitem [ref=e255]:
+              - link "Company Info" [ref=e256] [cursor=pointer]:
+                - /url: /baeldung-company-info
+            - listitem [ref=e257]:
+              - link "Contact" [ref=e258] [cursor=pointer]:
+                - /url: /contact
+          - button "Privacy Manager" [ref=e261] [cursor=pointer]
+  - dialog "SP Consent Message" [ref=e262]:
+    - iframe [active] [ref=e263]:
+      - generic [ref=f47e4]:
+        - generic [ref=f47e6]:
+          - paragraph [ref=f47e7]: We value your privacy
+          - paragraph [ref=f47e8]:
+            - text: We and our partners use cookies to personalize content, serve targeted ads, and analyze site traffic. You can accept, reject, or customize your choices by clicking 'Manage My Choices'.
+            - paragraph
+            - paragraph [ref=f47e9]
+            - paragraph [ref=f47e10]:
+              - text: Our
+              - link "1618 technology partners" [ref=f47e11] [cursor=pointer]:
+                - /url: "#"
+              - text: are seeking your consent for their own data processing purposes.
+        - button "Accept" [ref=f47e14] [cursor=pointer]
+        - button "Reject All" [ref=f47e16] [cursor=pointer]
+        - button "Manage My Choices" [ref=f47e18] [cursor=pointer]

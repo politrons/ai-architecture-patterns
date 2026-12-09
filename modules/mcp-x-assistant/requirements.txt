@@ -1,0 +1,5 @@
+transformers>=4.40.0
+torch>=2.1.0
+sentencepiece>=0.1.99
+requests>=2.31.0
+requests-oauthlib>=2.0.0

@@ -1,0 +1,255 @@
+- generic [ref=e1]:
+  - main [ref=e2]:
+    - navigation [ref=e4]:
+      - generic [ref=e6]:
+        - link "Programiz" [ref=e8] [cursor=pointer]:
+          - /url: /
+          - img "Programiz" [ref=e9]
+        - generic [ref=e10]:
+          - link "Tutorials" [ref=e11] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e12]: Tutorials
+            - img [ref=e13]
+          - link "Examples" [ref=e14] [cursor=pointer]:
+            - /url: javascript:void(0);
+            - generic [ref=e15]: Examples
+            - img [ref=e16]
+        - generic [ref=e19]:
+          - button [ref=e20]:
+            - img [ref=e21]
+          - textbox "Search tutorials & examples" [ref=e22]
+        - link "Try Programiz PRO" [ref=e23] [cursor=pointer]:
+          - /url: https://programiz.pro/learn/master-java?utm_source=programiz.com&utm_medium=referral&utm_audience=ORGANIC-FREEMIUM&utm_campaign=course_promotion&utm_content=interests_learn_java&utm_term=nav_floating_button
+          - paragraph [ref=e24]:
+            - generic [ref=e25]: Try
+            - text: Programiz PRO
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e31]: "404"
+        - generic [ref=e32]:
+          - text: we couldn’t find
+          - text: that page.
+      - generic [ref=e36]:
+        - textbox "Search Programiz" [ref=e37]
+        - button [ref=e38] [cursor=pointer]:
+          - img [ref=e39]
+      - paragraph [ref=e40]: Page is either removed or moved to a new location.
+      - link "Go to Homepage" [ref=e41] [cursor=pointer]:
+        - /url: /
+    - generic [ref=e42]:
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - generic [ref=e46]:
+            - heading "Free Tutorials" [level=4] [ref=e47]
+            - list [ref=e48]:
+              - listitem [ref=e49]:
+                - link "Python 3 Tutorials" [ref=e50] [cursor=pointer]:
+                  - /url: /python-programming
+              - listitem [ref=e51]:
+                - link "SQL Tutorials" [ref=e52] [cursor=pointer]:
+                  - /url: /sql
+              - listitem [ref=e53]:
+                - link "R Tutorials" [ref=e54] [cursor=pointer]:
+                  - /url: /r
+              - listitem [ref=e55]:
+                - link "HTML Tutorials" [ref=e56] [cursor=pointer]:
+                  - /url: /html
+              - listitem [ref=e57]:
+                - link "CSS Tutorials" [ref=e58] [cursor=pointer]:
+                  - /url: /css
+              - listitem [ref=e59]:
+                - link "JavaScript Tutorials" [ref=e60] [cursor=pointer]:
+                  - /url: /javascript
+              - listitem [ref=e61]:
+                - link "TypeScript Tutorials" [ref=e62] [cursor=pointer]:
+                  - /url: /typescript
+              - listitem [ref=e63]:
+                - link "Java Tutorials" [ref=e64] [cursor=pointer]:
+                  - /url: /java-programming
+              - listitem [ref=e65]:
+                - link "C Tutorials" [ref=e66] [cursor=pointer]:
+                  - /url: /c-programming
+              - listitem [ref=e67]:
+                - link "C++ Tutorials" [ref=e68] [cursor=pointer]:
+                  - /url: /cpp-programming
+              - listitem [ref=e69]:
+                - link "DSA Tutorials" [ref=e70] [cursor=pointer]:
+                  - /url: /dsa
+              - listitem [ref=e71]:
+                - link "C# Tutorials" [ref=e72] [cursor=pointer]:
+                  - /url: /csharp-programming
+              - listitem [ref=e73]:
+                - link "Golang Tutorials" [ref=e74] [cursor=pointer]:
+                  - /url: /golang
+              - listitem [ref=e75]:
+                - link "Kotlin Tutorials" [ref=e76] [cursor=pointer]:
+                  - /url: /kotlin-programming
+              - listitem [ref=e77]:
+                - link "Swift Tutorials" [ref=e78] [cursor=pointer]:
+                  - /url: /swift-programming
+              - listitem [ref=e79]:
+                - link "Rust Tutorials" [ref=e80] [cursor=pointer]:
+                  - /url: /rust
+              - listitem [ref=e81]:
+                - link "Ruby Tutorials" [ref=e82] [cursor=pointer]:
+                  - /url: /ruby
+          - generic [ref=e84]:
+            - heading "Paid Courses" [level=4] [ref=e85]
+            - list [ref=e86]:
+              - listitem [ref=e87]:
+                - link "Master Python" [ref=e88] [cursor=pointer]:
+                  - /url: https://programiz.pro/learn/master-python
+              - listitem [ref=e89]:
+                - link "Learn SQL" [ref=e90] [cursor=pointer]:
+                  - /url: https://programiz.pro/course/learn-sql-basics
+              - listitem [ref=e91]:
+                - link "Learn HTML" [ref=e92] [cursor=pointer]:
+                  - /url: https://programiz.pro/course/learn-html
+              - listitem [ref=e93]:
+                - link "Master JavaScript" [ref=e94] [cursor=pointer]:
+                  - /url: https://programiz.pro/learn/master-javascript
+              - listitem [ref=e95]:
+                - link "Master C" [ref=e96] [cursor=pointer]:
+                  - /url: https://programiz.pro/learn/master-c-programming
+              - listitem [ref=e97]:
+                - link "Master C++" [ref=e98] [cursor=pointer]:
+                  - /url: https://programiz.pro/learn/master-cpp
+              - listitem [ref=e99]:
+                - link "Master Java" [ref=e100] [cursor=pointer]:
+                  - /url: https://programiz.pro/learn/master-java
+              - listitem [ref=e101]:
+                - link "Master DSA with Python" [ref=e102] [cursor=pointer]:
+                  - /url: https://programiz.pro/learn/master-dsa-with-python
+          - generic [ref=e104]:
+            - heading "Online Compilers" [level=4] [ref=e105]
+            - list [ref=e106]:
+              - listitem [ref=e107]:
+                - link "Python Compiler" [ref=e108] [cursor=pointer]:
+                  - /url: /python-programming/online-compiler
+              - listitem [ref=e109]:
+                - link "R Compiler" [ref=e110] [cursor=pointer]:
+                  - /url: /r/online-compiler
+              - listitem [ref=e111]:
+                - link "SQL Editor" [ref=e112] [cursor=pointer]:
+                  - /url: /sql/online-compiler
+              - listitem [ref=e113]:
+                - link "HTML/CSS Editor" [ref=e114] [cursor=pointer]:
+                  - /url: /html/online-compiler
+              - listitem [ref=e115]:
+                - link "JavaScript Editor" [ref=e116] [cursor=pointer]:
+                  - /url: /javascript/online-compiler
+              - listitem [ref=e117]:
+                - link "TypeScript Editor" [ref=e118] [cursor=pointer]:
+                  - /url: /typescript/online-compiler
+              - listitem [ref=e119]:
+                - link "Java Compiler" [ref=e120] [cursor=pointer]:
+                  - /url: /java-programming/online-compiler
+              - listitem [ref=e121]:
+                - link "C Compiler" [ref=e122] [cursor=pointer]:
+                  - /url: /c-programming/online-compiler
+              - listitem [ref=e123]:
+                - link "C++ Compiler" [ref=e124] [cursor=pointer]:
+                  - /url: /cpp-programming/online-compiler
+              - listitem [ref=e125]:
+                - link "C# Compiler" [ref=e126] [cursor=pointer]:
+                  - /url: /csharp-programming/online-compiler
+              - listitem [ref=e127]:
+                - link "Go Compiler" [ref=e128] [cursor=pointer]:
+                  - /url: /golang/online-compiler
+              - listitem [ref=e129]:
+                - link "PHP Compiler" [ref=e130] [cursor=pointer]:
+                  - /url: /php/online-compiler
+              - listitem [ref=e131]:
+                - link "Swift Compiler" [ref=e132] [cursor=pointer]:
+                  - /url: /swift/online-compiler
+              - listitem [ref=e133]:
+                - link "Rust Compiler" [ref=e134] [cursor=pointer]:
+                  - /url: /rust/online-compiler
+              - listitem [ref=e135]:
+                - link "Ruby Compiler" [ref=e136] [cursor=pointer]:
+                  - /url: /ruby/online-compiler
+          - generic [ref=e138]:
+            - heading "Mobile Apps" [level=4] [ref=e139]
+            - list [ref=e140]:
+              - listitem [ref=e141]:
+                - link "Learn Python App" [ref=e142] [cursor=pointer]:
+                  - /url: /learn-python
+              - listitem [ref=e143]:
+                - link "Learn C App" [ref=e144] [cursor=pointer]:
+                  - /url: /learn-c
+              - listitem [ref=e145]:
+                - link "Learn Java App" [ref=e146] [cursor=pointer]:
+                  - /url: /learn-java
+              - listitem [ref=e147]:
+                - link "Learn C++ App" [ref=e148] [cursor=pointer]:
+                  - /url: /learn-cpp
+          - generic [ref=e150]:
+            - heading "Company" [level=4] [ref=e151]
+            - list [ref=e152]:
+              - listitem
+              - listitem
+              - listitem [ref=e153]:
+                - link "About" [ref=e154] [cursor=pointer]:
+                  - /url: /about-us
+              - listitem [ref=e155]:
+                - link "Contact" [ref=e156] [cursor=pointer]:
+                  - /url: /contact
+              - listitem [ref=e157]:
+                - link "Blog" [ref=e158] [cursor=pointer]:
+                  - /url: /blog
+              - listitem [ref=e159]:
+                - link "Youtube" [ref=e160] [cursor=pointer]:
+                  - /url: https://www.youtube.com/channel/UCREFp3D_n8JfcDonlm7Mpyw
+              - listitem [ref=e161]:
+                - link "Careers" [ref=e162] [cursor=pointer]:
+                  - /url: /careers
+              - listitem [ref=e163]:
+                - link "Advertising" [ref=e164] [cursor=pointer]:
+                  - /url: /advertise
+              - listitem [ref=e165]:
+                - link "Privacy Policy" [ref=e166] [cursor=pointer]:
+                  - /url: /privacy-policy
+              - listitem [ref=e167]:
+                - link "Terms & Conditions" [ref=e168] [cursor=pointer]:
+                  - /url: /terms-of-use
+        - generic [ref=e169]:
+          - paragraph [ref=e170]: © Parewa Labs Pvt. Ltd. All rights reserved.
+          - generic [ref=e171]:
+            - link "Programiz on Facebook" [ref=e172] [cursor=pointer]:
+              - /url: https://www.facebook.com/programiz.pro
+              - img [ref=e173]
+            - link "Programiz on Instagram" [ref=e174] [cursor=pointer]:
+              - /url: https://www.instagram.com/programiz.pro/
+              - img [ref=e175]
+            - link "Programiz on Linkedin" [ref=e176] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/programiz
+              - img [ref=e177]
+            - link "Programiz on Twitter" [ref=e178] [cursor=pointer]:
+              - /url: https://twitter.com/programiz
+              - img [ref=e179]
+      - generic [ref=e180]: Change GDPR Consent
+  - dialog "programiz.com asks for your consent to use your personal data for the following purposes:" [active] [ref=e184]:
+    - generic [ref=e186]:
+      - generic [ref=e187]:
+        - img "Welcome to programiz.com" [ref=e190]
+        - heading "programiz.com asks for your consent to use your personal data for the following purposes:" [level=1] [ref=e191]
+      - list [ref=e193]:
+        - listitem [ref=e194]:
+          - img [ref=e197]
+          - generic [ref=e199]: Personalised advertising and content, advertising and content measurement, audience research and services development
+        - listitem [ref=e200]:
+          - img [ref=e203]
+          - generic [ref=e205]: Store and/or access information on a device
+      - button "Learn more" [ref=e206] [cursor=pointer]:
+        - img [ref=e209]
+        - generic [ref=e211]: Learn more
+      - generic [ref=e212]:
+        - paragraph [ref=e213]:
+          - text: Your personal data will be processed and information from your device (cookies, unique identifiers, and other device data) may be stored by, accessed by and shared with 694 partners, or used specifically by this site. We and our partners may use precise geolocation data.
+          - button "List of partners." [ref=e214] [cursor=pointer]
+        - paragraph [ref=e215]: Some vendors may process your personal data on the basis of legitimate interest, which you can object to by managing your options below. Look for a link at the bottom of this page or in the site menu to manage or withdraw consent in privacy and cookie settings.
+    - generic [ref=e218]:
+      - button "Consent" [ref=e219] [cursor=pointer]:
+        - paragraph [ref=e221]: Consent
+      - button "Manage options" [ref=e222] [cursor=pointer]:
+        - paragraph [ref=e224]: Manage options

@@ -1,0 +1,1125 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "Skip to main content" [ref=e3] [cursor=pointer]:
+      - /url: "#content"
+    - generic [ref=e4]:
+      - link "Stack Overflow" [ref=e5] [cursor=pointer]:
+        - /url: https://stackoverflow.com
+        - img [ref=e6]
+      - link "About" [ref=e8] [cursor=pointer]:
+        - /url: https://stackoverflow.co/
+        - generic [ref=e9]: About
+      - button "Products" [ref=e10] [cursor=pointer]:
+        - generic [ref=e11]: Products
+      - link "For Teams" [ref=e12] [cursor=pointer]:
+        - /url: https://stackoverflow.co/internal/
+        - generic [ref=e13]: For Teams
+      - search [ref=e14]:
+        - generic [ref=e15]:
+          - combobox "Search" [ref=e16]: "[java] [sorting]"
+          - img
+      - navigation "Topbar" [ref=e17]:
+        - list [ref=e18]:
+          - listitem [ref=e19]:
+            - link "Help Center and other resources" [ref=e20] [cursor=pointer]:
+              - /url: /help
+              - img [ref=e21]
+          - listitem [ref=e23]:
+            - link "Site switcher" [ref=e24] [cursor=pointer]:
+              - /url: https://stackexchange.com
+              - img [ref=e25]
+          - listitem
+          - listitem
+          - listitem [ref=e27]:
+            - link "Log in" [ref=e28] [cursor=pointer]:
+              - /url: https://stackoverflow.com/users/login?ssrc=head&returnurl=https%3a%2f%2fstackoverflow.com%2fquestions%2ftagged%2fjava%2bsorting
+          - listitem [ref=e29]:
+            - link "Sign up" [ref=e30] [cursor=pointer]:
+              - /url: https://stackoverflow.com/users/signup?ssrc=head&returnurl=https%3a%2f%2fstackoverflow.com%2fquestions%2ftagged%2fjava%2bsorting
+  - generic [ref=e31]:
+    - navigation "Primary" [ref=e34]:
+      - list [ref=e35]:
+        - listitem [ref=e36]:
+          - list [ref=e37]:
+            - listitem [ref=e38]:
+              - link "Home" [ref=e39] [cursor=pointer]:
+                - /url: /
+                - generic [ref=e40]:
+                  - img [ref=e41]
+                  - generic [ref=e43]: Home
+            - listitem [ref=e44]:
+              - link "Questions" [ref=e45] [cursor=pointer]:
+                - /url: /questions
+                - generic [ref=e46]:
+                  - img [ref=e47]
+                  - generic [ref=e49]: Questions
+            - listitem [ref=e50]:
+              - link "AI Assist" [ref=e51] [cursor=pointer]:
+                - /url: https://stackoverflow.com/ai-assist
+                - generic [ref=e52]:
+                  - img [ref=e54]
+                  - generic [ref=e56]: AI Assist
+            - listitem [ref=e57]:
+              - link "Tags" [ref=e58] [cursor=pointer]:
+                - /url: /tags
+                - generic [ref=e59]:
+                  - img [ref=e60]
+                  - generic [ref=e63]: Tags
+            - listitem [ref=e64]
+            - listitem [ref=e65]:
+              - link "Challenges" [ref=e66] [cursor=pointer]:
+                - /url: /beta/challenges
+                - generic [ref=e67]:
+                  - img [ref=e68]
+                  - generic [ref=e70]: Challenges
+            - listitem [ref=e71]:
+              - link "Chat" [expanded] [ref=e72] [cursor=pointer]:
+                - /url: https://chat.stackoverflow.com/?tab=explore
+                - img [ref=e75]
+                - generic [ref=e80]: Chat
+            - listitem [ref=e81]:
+              - link "Articles" [ref=e82] [cursor=pointer]:
+                - /url: https://stackoverflow.blog/contributed?utm_medium=referral&utm_source=stackoverflow-community&utm_campaign=so-blog&utm_content=experiment-articles
+                - generic [ref=e83]:
+                  - img [ref=e84]
+                  - generic [ref=e87]: Articles
+            - listitem [ref=e88]:
+              - link "Users" [ref=e89] [cursor=pointer]:
+                - /url: /users
+                - generic [ref=e90]:
+                  - img [ref=e91]
+                  - generic [ref=e93]: Users
+            - listitem [ref=e94]
+            - listitem [ref=e95]:
+              - link "Companies" [ref=e96] [cursor=pointer]:
+                - /url: https://stackoverflow.com/jobs/companies?so_medium=stackoverflow&so_source=SiteNav
+                - generic [ref=e97]:
+                  - img [ref=e98]
+                  - generic [ref=e100]: Companies
+            - listitem [ref=e101]:
+              - button "Collectives" [ref=e103] [cursor=pointer]:
+                - generic [ref=e104]: Collectives
+                - img [ref=e106]
+            - listitem [ref=e108]:
+              - paragraph [ref=e109]:
+                - text: Communities for your favorite technologies.
+                - link "Explore all Collectives" [ref=e110] [cursor=pointer]:
+                  - /url: /collectives-all
+        - listitem [ref=e111]:
+          - generic [ref=e112]: Stack Internal
+          - generic [ref=e113]:
+            - img [ref=e114]
+            - paragraph [ref=e128]:
+              - text: Stack Overflow for Teams is now called
+              - strong [ref=e129]: Stack Internal
+              - text: . Bring the best of human thought and AI automation together at your work.
+            - link "Try for free" [ref=e130] [cursor=pointer]:
+              - /url: https://stackoverflowteams.com/teams/create/free/?utm_medium=referral&utm_source=stackoverflow-community&utm_campaign=side-bar&utm_content=explore-teams
+            - link "Learn more" [ref=e131] [cursor=pointer]:
+              - /url: https://stackoverflow.co/internal/?utm_medium=referral&utm_source=stackoverflow-community&utm_campaign=side-bar&utm_content=explore-teams
+    - generic [ref=e132]:
+      - generic [ref=e133]:
+        - generic [ref=e134]:
+          - heading "All Questions" [level=1] [ref=e136]
+          - link "Ask Question" [ref=e138] [cursor=pointer]:
+            - /url: /questions/ask
+        - generic [ref=e139]:
+          - text: Tagged with
+          - link "show questions tagged 'java'" [ref=e140] [cursor=pointer]:
+            - /url: /questions/tagged/java
+            - text: java
+          - link "show questions tagged 'sorting'" [ref=e141] [cursor=pointer]:
+            - /url: /questions/tagged/sorting
+            - text: sorting
+        - generic [ref=e143]:
+          - generic [ref=e144]: 10,283 questions
+          - generic [ref=e146]:
+            - generic [ref=e147]:
+              - link "Newest" [ref=e148] [cursor=pointer]:
+                - /url: /questions/tagged/java%20sorting?tab=Newest
+                - generic [ref=e149]: Newest
+              - link "Active" [ref=e150] [cursor=pointer]:
+                - /url: /questions/tagged/java%20sorting?tab=Active
+                - generic [ref=e151]: Active
+              - link "Bountied" [ref=e152] [cursor=pointer]:
+                - /url: /questions/tagged/java%20sorting?tab=Bounties
+                - generic [ref=e153]: Bountied
+              - link "Unanswered" [ref=e154] [cursor=pointer]:
+                - /url: /questions/tagged/java%20sorting?tab=Unanswered
+                - generic [ref=e155]: Unanswered
+              - button "More" [ref=e156] [cursor=pointer]:
+                - generic [ref=e157]: More
+            - button "Filter" [ref=e159] [cursor=pointer]:
+              - img [ref=e160]
+              - text: Filter
+        - generic [ref=e163]:
+          - generic [ref=e165]:
+            - generic [ref=e166]:
+              - generic [ref=e167]:
+                - img [ref=e168]
+                - text: Advice
+              - generic "Score of 0" [ref=e170]:
+                - generic [ref=e171]: "0"
+                - generic [ref=e172]: votes
+              - generic "# replies" [ref=e173]:
+                - generic [ref=e174]: "8"
+                - generic [ref=e175]: replies
+              - generic "175 views" [ref=e176]:
+                - generic [ref=e177]: "175"
+                - generic [ref=e178]: views
+            - generic [ref=e179]:
+              - heading "What Data Structure is Best to Balance Ordering and Lookup Speed" [level=3] [ref=e180]:
+                - link "What Data Structure is Best to Balance Ordering and Lookup Speed" [ref=e181] [cursor=pointer]:
+                  - /url: /questions/79937777/what-data-structure-is-best-to-balance-ordering-and-lookup-speed
+              - generic [ref=e182]: "Question: I was asked to write a simple store manager that keeps track of current sale volume of different items and is able to print out the mostSold number of items - essentially implementing these ..."
+              - generic [ref=e183]:
+                - list [ref=e185]:
+                  - listitem [ref=e186]:
+                    - link "show questions tagged 'java'" [ref=e187] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e188]:
+                    - link "show questions tagged 'sorting'" [ref=e189] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                  - listitem [ref=e190]:
+                    - link "show questions tagged 'indexing'" [ref=e191] [cursor=pointer]:
+                      - /url: /questions/tagged/indexing
+                      - text: indexing
+                  - listitem [ref=e192]:
+                    - link "show questions tagged 'time-complexity'" [ref=e193] [cursor=pointer]:
+                      - /url: /questions/tagged/time-complexity
+                      - text: time-complexity
+                  - listitem [ref=e194]:
+                    - link "show questions tagged 'treeset'" [ref=e195] [cursor=pointer]:
+                      - /url: /questions/tagged/treeset
+                      - text: treeset
+                - generic [ref=e196]:
+                  - link "Nikolai Vorkinn's user avatar" [ref=e197] [cursor=pointer]:
+                    - /url: /users/11716603/nikolai-vorkinn
+                    - img "Nikolai Vorkinn's user avatar" [ref=e199]
+                  - generic [ref=e200]:
+                    - link "Nikolai Vorkinn" [ref=e202] [cursor=pointer]:
+                      - /url: /users/11716603/nikolai-vorkinn
+                    - list [ref=e203]:
+                      - listitem [ref=e204]: "1"
+                  - time [ref=e205]: asked May 7 at 20:43
+          - generic [ref=e207]:
+            - generic [ref=e208]:
+              - generic [ref=e209]:
+                - img [ref=e210]
+                - text: Advice
+              - generic "Score of 1" [ref=e212]:
+                - generic [ref=e213]: "1"
+                - generic [ref=e214]: vote
+              - generic "# replies" [ref=e215]:
+                - generic [ref=e216]: "7"
+                - generic [ref=e217]: replies
+              - generic "172 views" [ref=e218]:
+                - generic [ref=e219]: "172"
+                - generic [ref=e220]: views
+            - generic [ref=e221]:
+              - heading "How can a class that implements an interface return another interface in a method?" [level=3] [ref=e222]:
+                - link "How can a class that implements an interface return another interface in a method?" [ref=e223] [cursor=pointer]:
+                  - /url: /questions/79927719/how-can-a-class-that-implements-an-interface-return-another-interface-in-a-metho
+              - generic [ref=e224]: I am sorry for asking this, but I am very confused. I am creating a project where I compare various sorting methods (such as Selection Sort, Bubble Sort, and Merge Sort). It asks me to create two ...
+              - generic [ref=e225]:
+                - list [ref=e227]:
+                  - listitem [ref=e228]:
+                    - link "show questions tagged 'java'" [ref=e229] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e230]:
+                    - link "show questions tagged 'sorting'" [ref=e231] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                  - listitem [ref=e232]:
+                    - link "show questions tagged 'interface'" [ref=e233] [cursor=pointer]:
+                      - /url: /questions/tagged/interface
+                      - text: interface
+                  - listitem [ref=e234]:
+                    - link "show questions tagged 'polymorphism'" [ref=e235] [cursor=pointer]:
+                      - /url: /questions/tagged/polymorphism
+                      - text: polymorphism
+                - generic [ref=e236]:
+                  - link "HelloSam3567's user avatar" [ref=e237] [cursor=pointer]:
+                    - /url: /users/32453519/hellosam3567
+                    - img "HelloSam3567's user avatar" [ref=e239]
+                  - generic [ref=e240]:
+                    - link "HelloSam3567" [ref=e242] [cursor=pointer]:
+                      - /url: /users/32453519/hellosam3567
+                    - list [ref=e243]:
+                      - listitem [ref=e244]: "1"
+                  - time [ref=e245]: asked Apr 18 at 1:36
+          - generic [ref=e247]:
+            - generic [ref=e248]:
+              - generic [ref=e249]:
+                - img [ref=e250]
+                - text: Best practices
+              - generic "Score of 0" [ref=e252]:
+                - generic [ref=e253]: "0"
+                - generic [ref=e254]: votes
+              - generic "# replies" [ref=e255]:
+                - generic [ref=e256]: "1"
+                - generic [ref=e257]: replies
+              - generic "66 views" [ref=e258]:
+                - generic [ref=e259]: "66"
+                - generic [ref=e260]: views
+            - generic [ref=e261]:
+              - heading "Sorting with MongoDB Java driver during aggregation pipeline by a Mutated(?) value" [level=3] [ref=e262]:
+                - link "Sorting with MongoDB Java driver during aggregation pipeline by a Mutated(?) value" [ref=e263] [cursor=pointer]:
+                  - /url: /questions/79921065/sorting-with-mongodb-java-driver-during-aggregation-pipeline-by-a-mutated-val
+              - generic [ref=e264]: "I am executing the following query on my MongoDB using the Java driver private static AggregateIterable<Document> averageVendorTotalSent(MongoCollection<Document> collection) { return ..."
+              - generic [ref=e265]:
+                - list [ref=e267]:
+                  - listitem [ref=e268]:
+                    - link "show questions tagged 'java'" [ref=e269] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e270]:
+                    - link "show questions tagged 'mongodb'" [ref=e271] [cursor=pointer]:
+                      - /url: /questions/tagged/mongodb
+                      - text: mongodb
+                  - listitem [ref=e272]:
+                    - link "show questions tagged 'sorting'" [ref=e273] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                  - listitem [ref=e274]:
+                    - link "show questions tagged 'aggregation-framework'" [ref=e275] [cursor=pointer]:
+                      - /url: /questions/tagged/aggregation-framework
+                      - text: aggregation-framework
+                - generic [ref=e276]:
+                  - link "Daniel anderson's user avatar" [ref=e277] [cursor=pointer]:
+                    - /url: /users/14417330/daniel-anderson
+                    - img "Daniel anderson's user avatar" [ref=e279]
+                  - generic [ref=e280]:
+                    - link "Daniel anderson" [ref=e282] [cursor=pointer]:
+                      - /url: /users/14417330/daniel-anderson
+                    - list [ref=e283]:
+                      - listitem [ref=e284]: "1"
+                  - time [ref=e285]: asked Apr 6 at 17:26
+          - generic [ref=e287]:
+            - generic [ref=e288]:
+              - generic [ref=e289]:
+                - img [ref=e290]
+                - text: Advice
+              - generic "Score of 0" [ref=e292]:
+                - generic [ref=e293]: "0"
+                - generic [ref=e294]: votes
+              - generic "# replies" [ref=e295]:
+                - generic [ref=e296]: "9"
+                - generic [ref=e297]: replies
+              - generic "56 views" [ref=e298]:
+                - generic [ref=e299]: "56"
+                - generic [ref=e300]: views
+            - generic [ref=e301]:
+              - heading "Accessing Sort Index for JTable" [level=3] [ref=e302]:
+                - link "Accessing Sort Index for JTable" [ref=e303] [cursor=pointer]:
+                  - /url: /questions/79865006/accessing-sort-index-for-jtable
+              - generic [ref=e304]: "In the Java file browser I’m working on, I’m running two components at the same time: a JTable and a JList. Both refer to the same file list, and I'd like both to be sorted the same way -- ideally by ..."
+              - generic [ref=e305]:
+                - list [ref=e307]:
+                  - listitem [ref=e308]:
+                    - link "show questions tagged 'java'" [ref=e309] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e310]:
+                    - link "show questions tagged 'sorting'" [ref=e311] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                  - listitem [ref=e312]:
+                    - link "show questions tagged 'jtable'" [ref=e313] [cursor=pointer]:
+                      - /url: /questions/tagged/jtable
+                      - text: jtable
+                  - listitem [ref=e314]:
+                    - link "show questions tagged 'indexoutofboundsexception'" [ref=e315] [cursor=pointer]:
+                      - /url: /questions/tagged/indexoutofboundsexception
+                      - text: indexoutofboundsexception
+                - generic [ref=e316]:
+                  - link "mstoreysmith's user avatar" [ref=e317] [cursor=pointer]:
+                    - /url: /users/15184237/mstoreysmith
+                    - img "mstoreysmith's user avatar" [ref=e319]
+                  - generic [ref=e320]:
+                    - link "mstoreysmith" [ref=e322] [cursor=pointer]:
+                      - /url: /users/15184237/mstoreysmith
+                    - list [ref=e323]:
+                      - listitem [ref=e324]: "139"
+                  - time [ref=e325]: asked Jan 10 at 13:55
+          - generic [ref=e327]:
+            - generic [ref=e328]:
+              - generic "Score of 0" [ref=e329]:
+                - generic [ref=e330]: "0"
+                - generic [ref=e331]: votes
+              - generic "one of the answers was accepted as the correct answer" [ref=e332]:
+                - img [ref=e333]
+                - generic [ref=e335]: "2"
+                - generic [ref=e336]: answers
+              - generic "137 views" [ref=e337]:
+                - generic [ref=e338]: "137"
+                - generic [ref=e339]: views
+            - generic [ref=e340]:
+              - heading "(Shell Sorting) Applying Ciura's gap sequence (or some other optimal sequence formula)" [level=3] [ref=e341]:
+                - link "(Shell Sorting) Applying Ciura's gap sequence (or some other optimal sequence formula)" [ref=e342] [cursor=pointer]:
+                  - /url: /questions/79824823/shell-sorting-applying-ciuras-gap-sequence-or-some-other-optimal-sequence-fo
+              - generic [ref=e343]: I've been trying to teach myself various sort methods just for the sake of being able to use them in the future and right now I've been teaching myself about shell sorts. I understand the way shell ...
+              - generic [ref=e344]:
+                - list [ref=e346]:
+                  - listitem [ref=e347]:
+                    - link "show questions tagged 'java'" [ref=e348] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e349]:
+                    - link "show questions tagged 'algorithm'" [ref=e350] [cursor=pointer]:
+                      - /url: /questions/tagged/algorithm
+                      - text: algorithm
+                  - listitem [ref=e351]:
+                    - link "show questions tagged 'sorting'" [ref=e352] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                - generic [ref=e353]:
+                  - link "Neptunium-Eater's user avatar" [ref=e354] [cursor=pointer]:
+                    - /url: /users/31526732/neptunium-eater
+                    - img "Neptunium-Eater's user avatar" [ref=e356]
+                  - generic [ref=e357]:
+                    - link "Neptunium-Eater" [ref=e359] [cursor=pointer]:
+                      - /url: /users/31526732/neptunium-eater
+                    - list [ref=e360]:
+                      - listitem [ref=e361]: "21"
+                  - time [ref=e362]: asked Nov 19, 2025 at 18:41
+          - generic [ref=e364]:
+            - generic [ref=e365]:
+              - generic [ref=e366]:
+                - img [ref=e367]
+                - text: Advice
+              - generic "Score of 0" [ref=e369]:
+                - generic [ref=e370]: "0"
+                - generic [ref=e371]: votes
+              - generic "# replies" [ref=e372]:
+                - generic [ref=e373]: "3"
+                - generic [ref=e374]: replies
+              - generic "116 views" [ref=e375]:
+                - generic [ref=e376]: "116"
+                - generic [ref=e377]: views
+            - generic [ref=e378]:
+              - 'heading "Java : getting sorted order of Objects" [level=3] [ref=e379]':
+                - 'link "Java : getting sorted order of Objects" [ref=e380] [cursor=pointer]':
+                  - /url: /questions/79817092/java-getting-sorted-order-of-objects
+              - generic [ref=e381]: I have an List of Objects that implements the Comparable Interface that I want to sort. I do not want the original List returned sorted, nor do I want an new List returned in sorted order. What I ...
+              - generic [ref=e382]:
+                - list [ref=e384]:
+                  - listitem [ref=e385]:
+                    - link "show questions tagged 'java'" [ref=e386] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e387]:
+                    - link "show questions tagged 'arrays'" [ref=e388] [cursor=pointer]:
+                      - /url: /questions/tagged/arrays
+                      - text: arrays
+                  - listitem [ref=e389]:
+                    - link "show questions tagged 'sorting'" [ref=e390] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                - generic [ref=e391]:
+                  - link "bauerjlb's user avatar" [ref=e392] [cursor=pointer]:
+                    - /url: /users/4253653/bauerjlb
+                    - img "bauerjlb's user avatar" [ref=e394]
+                  - generic [ref=e395]:
+                    - link "bauerjlb" [ref=e397] [cursor=pointer]:
+                      - /url: /users/4253653/bauerjlb
+                    - list [ref=e398]:
+                      - listitem [ref=e399]: "51"
+                  - time [ref=e400]: asked Nov 11, 2025 at 20:34
+          - generic [ref=e402]:
+            - generic [ref=e403]:
+              - generic "Score of -4" [ref=e404]:
+                - generic [ref=e405]: "-4"
+                - generic [ref=e406]: votes
+              - generic "1 answer" [ref=e407]:
+                - generic [ref=e408]: "1"
+                - generic [ref=e409]: answer
+              - generic "340 views" [ref=e410]:
+                - generic [ref=e411]: "340"
+                - generic [ref=e412]: views
+            - generic [ref=e413]:
+              - heading "Why is Java's Arrays.sort(int[]) 5× faster than C++ std::sort(vector<int>)?" [level=3] [ref=e414]:
+                - link "Why is Java's Arrays.sort(int[]) 5× faster than C++ std::sort(vector<int>)?" [ref=e415] [cursor=pointer]:
+                  - /url: /questions/79636650/why-is-javas-arrays-sortint-5%c3%97-faster-than-c-stdsortvectorint
+              - generic [ref=e416]: I'm running a benchmark to compare sorting performance between Java and C++. Surprisingly, Java's Arrays.sort(int[]) is more than 5× faster than C++'s std::sort(std::vector) — even when compiling in ...
+              - generic [ref=e417]:
+                - list [ref=e419]:
+                  - listitem [ref=e420]:
+                    - link "show questions tagged 'java'" [ref=e421] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e422]:
+                    - link "show questions tagged 'c++'" [ref=e423] [cursor=pointer]:
+                      - /url: /questions/tagged/c%2b%2b
+                      - text: c++
+                  - listitem [ref=e424]:
+                    - link "show questions tagged 'performance'" [ref=e425] [cursor=pointer]:
+                      - /url: /questions/tagged/performance
+                      - text: performance
+                  - listitem [ref=e426]:
+                    - link "show questions tagged 'sorting'" [ref=e427] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                  - listitem [ref=e428]:
+                    - link "show questions tagged 'clang'" [ref=e429] [cursor=pointer]:
+                      - /url: /questions/tagged/clang
+                      - text: clang
+                - generic [ref=e430]:
+                  - link "Saku's user avatar" [ref=e431] [cursor=pointer]:
+                    - /url: /users/5144885/saku
+                    - img "Saku's user avatar" [ref=e433]
+                  - generic [ref=e434]:
+                    - link "Saku" [ref=e436] [cursor=pointer]:
+                      - /url: /users/5144885/saku
+                    - list [ref=e437]:
+                      - listitem [ref=e438]: "395"
+                  - time [ref=e439]: asked May 24, 2025 at 10:04
+          - generic [ref=e441]:
+            - generic [ref=e442]:
+              - generic "Score of 2" [ref=e443]:
+                - generic [ref=e444]: "2"
+                - generic [ref=e445]: votes
+              - generic "one of the answers was accepted as the correct answer" [ref=e446]:
+                - img [ref=e447]
+                - generic [ref=e449]: "1"
+                - generic [ref=e450]: answer
+              - generic "111 views" [ref=e451]:
+                - generic [ref=e452]: "111"
+                - generic [ref=e453]: views
+            - generic [ref=e454]:
+              - heading "Cyclic Sort Implemenation" [level=3] [ref=e455]:
+                - link "Cyclic Sort Implemenation" [ref=e456] [cursor=pointer]:
+                  - /url: /questions/79531513/cyclic-sort-implemenation
+              - generic [ref=e457]: I was just trying to implement cyclic sort after watching the theory part of a YouTube video (https://youtu.be/JfinxytTYFQ?list=PL9gnSGHSqcnr_DxHsP7AW9ftq0AtAyYqJ&t=889). I came up with the below ...
+              - generic [ref=e458]:
+                - list [ref=e460]:
+                  - listitem [ref=e461]:
+                    - link "show questions tagged 'java'" [ref=e462] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e463]:
+                    - link "show questions tagged 'algorithm'" [ref=e464] [cursor=pointer]:
+                      - /url: /questions/tagged/algorithm
+                      - text: algorithm
+                  - listitem [ref=e465]:
+                    - link "show questions tagged 'sorting'" [ref=e466] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                  - listitem [ref=e467]:
+                    - link "show questions tagged 'array-algorithms'" [ref=e468] [cursor=pointer]:
+                      - /url: /questions/tagged/array-algorithms
+                      - text: array-algorithms
+                - generic [ref=e469]:
+                  - link "Nishanth K N's user avatar" [ref=e470] [cursor=pointer]:
+                    - /url: /users/18453270/nishanth-k-n
+                    - img "Nishanth K N's user avatar" [ref=e472]
+                  - generic [ref=e473]:
+                    - link "Nishanth K N" [ref=e475] [cursor=pointer]:
+                      - /url: /users/18453270/nishanth-k-n
+                    - list [ref=e476]:
+                      - listitem [ref=e477]: "35"
+                  - time [ref=e478]: asked Mar 24, 2025 at 15:42
+          - generic [ref=e480]:
+            - generic [ref=e481]:
+              - generic "Score of -2" [ref=e482]:
+                - generic [ref=e483]: "-2"
+                - generic [ref=e484]: votes
+              - generic "2 answers" [ref=e485]:
+                - generic [ref=e486]: "2"
+                - generic [ref=e487]: answers
+              - generic "150 views" [ref=e488]:
+                - generic [ref=e489]: "150"
+                - generic [ref=e490]: views
+            - generic [ref=e491]:
+              - heading "How is this sorting the array in Java during merge [closed]" [level=3] [ref=e492]:
+                - link "How is this sorting the array in Java during merge [closed]" [ref=e493] [cursor=pointer]:
+                  - /url: /questions/79513324/how-is-this-sorting-the-array-in-java-during-merge
+              - generic [ref=e494]: "I was just reviewing some merge sorting and finding that I'm missing how when merging it is storing the sorted arrays. import java.util.Arrays; public class MergeTwoArrays2 { public static void ..."
+              - generic [ref=e495]:
+                - list [ref=e497]:
+                  - listitem [ref=e498]:
+                    - link "show questions tagged 'java'" [ref=e499] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e500]:
+                    - link "show questions tagged 'arrays'" [ref=e501] [cursor=pointer]:
+                      - /url: /questions/tagged/arrays
+                      - text: arrays
+                  - listitem [ref=e502]:
+                    - link "show questions tagged 'sorting'" [ref=e503] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                  - listitem [ref=e504]:
+                    - link "show questions tagged 'merge'" [ref=e505] [cursor=pointer]:
+                      - /url: /questions/tagged/merge
+                      - text: merge
+                - generic [ref=e506]:
+                  - link "April_Nara's user avatar" [ref=e507] [cursor=pointer]:
+                    - /url: /users/754291/april-nara
+                    - img "April_Nara's user avatar" [ref=e509]
+                  - generic [ref=e510]:
+                    - link "April_Nara" [ref=e512] [cursor=pointer]:
+                      - /url: /users/754291/april-nara
+                    - list [ref=e513]:
+                      - listitem [ref=e514]: 1,050
+                  - time [ref=e515]: asked Mar 16, 2025 at 22:28
+          - generic [ref=e517]:
+            - generic [ref=e518]:
+              - generic "Score of 5" [ref=e519]:
+                - generic [ref=e520]: "5"
+                - generic [ref=e521]: votes
+              - generic "one of the answers was accepted as the correct answer" [ref=e522]:
+                - img [ref=e523]
+                - generic [ref=e525]: "1"
+                - generic [ref=e526]: answer
+              - generic "240 views" [ref=e527]:
+                - generic [ref=e528]: "240"
+                - generic [ref=e529]: views
+            - generic [ref=e530]:
+              - heading "Correct sorting in Java for all languages (including e.g. CS)" [level=3] [ref=e531]:
+                - link "Correct sorting in Java for all languages (including e.g. CS)" [ref=e532] [cursor=pointer]:
+                  - /url: /questions/79497624/correct-sorting-in-java-for-all-languages-including-e-g-cs
+              - generic [ref=e533]: I need correct sorting + collator that sorts all European languages correctly (including e.g. czech characters. I've tried various approaches and it still messed up accented U. I rather not go for a ...
+              - generic [ref=e534]:
+                - list [ref=e536]:
+                  - listitem [ref=e537]:
+                    - link "show questions tagged 'java'" [ref=e538] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e539]:
+                    - link "show questions tagged 'sorting'" [ref=e540] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                  - listitem [ref=e541]:
+                    - link "show questions tagged 'localization'" [ref=e542] [cursor=pointer]:
+                      - /url: /questions/tagged/localization
+                      - text: localization
+                  - listitem [ref=e543]:
+                    - link "show questions tagged 'icu'" [ref=e544] [cursor=pointer]:
+                      - /url: /questions/tagged/icu
+                      - text: icu
+                  - listitem [ref=e545]:
+                    - link "show questions tagged 'collator'" [ref=e546] [cursor=pointer]:
+                      - /url: /questions/tagged/collator
+                      - text: collator
+                - generic [ref=e547]:
+                  - link "Μenelaοs's user avatar" [ref=e548] [cursor=pointer]:
+                    - /url: /users/1688441/%ce%9cenela%ce%bfs
+                    - img "Μenelaοs's user avatar" [ref=e550]
+                  - generic [ref=e551]:
+                    - link "Μenelaοs" [ref=e553] [cursor=pointer]:
+                      - /url: /users/1688441/%ce%9cenela%ce%bfs
+                    - list [ref=e554]:
+                      - listitem [ref=e555]: 25.2k
+                  - time [ref=e556]: asked Mar 10, 2025 at 9:56
+          - generic [ref=e558]:
+            - generic [ref=e559]:
+              - generic "Score of 2" [ref=e560]:
+                - generic [ref=e561]: "2"
+                - generic [ref=e562]: votes
+              - generic "one of the answers was accepted as the correct answer" [ref=e563]:
+                - img [ref=e564]
+                - generic [ref=e566]: "3"
+                - generic [ref=e567]: answers
+              - generic "286 views" [ref=e568]:
+                - generic [ref=e569]: "286"
+                - generic [ref=e570]: views
+            - generic [ref=e571]:
+              - heading "How to sort a list of object by two fields when the first field is a date but of string type and the second field is a plain string" [level=3] [ref=e572]:
+                - link "How to sort a list of object by two fields when the first field is a date but of string type and the second field is a plain string" [ref=e573] [cursor=pointer]:
+                  - /url: /questions/79485236/how-to-sort-a-list-of-object-by-two-fields-when-the-first-field-is-a-date-but-of
+              - generic [ref=e574]: I have an array of Object that I need sorted by two of the object's fields. Product.java private String productionDate; private String productionCountry; private String productDescription; Now I ...
+              - generic [ref=e575]:
+                - list [ref=e577]:
+                  - listitem [ref=e578]:
+                    - link "show questions tagged 'java'" [ref=e579] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e580]:
+                    - link "show questions tagged 'arrays'" [ref=e581] [cursor=pointer]:
+                      - /url: /questions/tagged/arrays
+                      - text: arrays
+                  - listitem [ref=e582]:
+                    - link "show questions tagged 'sorting'" [ref=e583] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                  - listitem [ref=e584]:
+                    - link "show questions tagged 'date'" [ref=e585] [cursor=pointer]:
+                      - /url: /questions/tagged/date
+                      - text: date
+                  - listitem [ref=e586]:
+                    - link "show questions tagged 'java-stream'" [ref=e587] [cursor=pointer]:
+                      - /url: /questions/tagged/java-stream
+                      - text: java-stream
+                - generic [ref=e588]:
+                  - link "craftdeer's user avatar" [ref=e589] [cursor=pointer]:
+                    - /url: /users/7864525/craftdeer
+                    - img "craftdeer's user avatar" [ref=e591]
+                  - generic [ref=e592]:
+                    - link "craftdeer" [ref=e594] [cursor=pointer]:
+                      - /url: /users/7864525/craftdeer
+                    - list [ref=e595]:
+                      - listitem [ref=e596]: 1,067
+                  - time [ref=e597]: asked Mar 5, 2025 at 1:18
+          - generic [ref=e599]:
+            - generic [ref=e600]:
+              - generic "Score of -2" [ref=e601]:
+                - generic [ref=e602]: "-2"
+                - generic [ref=e603]: votes
+              - generic "1 answer" [ref=e604]:
+                - generic [ref=e605]: "1"
+                - generic [ref=e606]: answer
+              - generic "174 views" [ref=e607]:
+                - generic [ref=e608]: "174"
+                - generic [ref=e609]: views
+            - generic [ref=e610]:
+              - heading "Comparators in Java [duplicate]" [level=3] [ref=e611]:
+                - link "Comparators in Java [duplicate]" [ref=e612] [cursor=pointer]:
+                  - /url: /questions/79368462/comparators-in-java
+              - generic [ref=e613]: "In Java, how come that the comparators will take the values in pairs when we define the logic like this? Integer[] arr = { 1, 2, 3, 4 }; Arrays.sort(arr, (a, b) -> { return a - b; }); How does it ..."
+              - generic [ref=e614]:
+                - list [ref=e616]:
+                  - listitem [ref=e617]:
+                    - link "show questions tagged 'java'" [ref=e618] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e619]:
+                    - link "show questions tagged 'sorting'" [ref=e620] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                  - listitem [ref=e621]:
+                    - link "show questions tagged 'comparator'" [ref=e622] [cursor=pointer]:
+                      - /url: /questions/tagged/comparator
+                      - text: comparator
+                - generic [ref=e623]:
+                  - link "Naveen B S's user avatar" [ref=e624] [cursor=pointer]:
+                    - /url: /users/28072532/naveen-b-s
+                    - img "Naveen B S's user avatar" [ref=e626]
+                  - generic [ref=e627]:
+                    - link "Naveen B S" [ref=e629] [cursor=pointer]:
+                      - /url: /users/28072532/naveen-b-s
+                    - list [ref=e630]:
+                      - listitem [ref=e631]: "17"
+                  - time [ref=e632]: asked Jan 19, 2025 at 5:26
+          - generic [ref=e634]:
+            - generic [ref=e635]:
+              - generic "Score of -1" [ref=e636]:
+                - generic [ref=e637]: "-1"
+                - generic [ref=e638]: votes
+              - generic "one of the answers was accepted as the correct answer" [ref=e639]:
+                - img [ref=e640]
+                - generic [ref=e642]: "1"
+                - generic [ref=e643]: answer
+              - generic "113 views" [ref=e644]:
+                - generic [ref=e645]: "113"
+                - generic [ref=e646]: views
+            - generic [ref=e647]:
+              - heading "How to sort price values containing $ symbols [duplicate]" [level=3] [ref=e648]:
+                - link "How to sort price values containing $ symbols [duplicate]" [ref=e649] [cursor=pointer]:
+                  - /url: /questions/79246920/how-to-sort-price-values-containing-symbols
+              - generic [ref=e650]: When I use streams to sort price values (having $ symbol), the below code is not working properly. I want the values to be sorted with the $ symbol. The values are not sorted properly. import java....
+              - generic [ref=e651]:
+                - list [ref=e653]:
+                  - listitem [ref=e654]:
+                    - link "show questions tagged 'java'" [ref=e655] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e656]:
+                    - link "show questions tagged 'sorting'" [ref=e657] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                  - listitem [ref=e658]:
+                    - link "show questions tagged 'java-stream'" [ref=e659] [cursor=pointer]:
+                      - /url: /questions/tagged/java-stream
+                      - text: java-stream
+                - generic [ref=e660]:
+                  - link "Pinky's user avatar" [ref=e661] [cursor=pointer]:
+                    - /url: /users/21258409/pinky
+                    - img "Pinky's user avatar" [ref=e663]
+                  - generic [ref=e664]:
+                    - link "Pinky" [ref=e666] [cursor=pointer]:
+                      - /url: /users/21258409/pinky
+                    - list [ref=e667]:
+                      - listitem [ref=e668]: "17"
+                  - time [ref=e669]: asked Dec 3, 2024 at 9:07
+          - generic [ref=e671]:
+            - generic [ref=e672]:
+              - generic "Score of -3" [ref=e673]:
+                - generic [ref=e674]: "-3"
+                - generic [ref=e675]: votes
+              - generic "1 answer" [ref=e676]:
+                - generic [ref=e677]: "1"
+                - generic [ref=e678]: answer
+              - generic "75 views" [ref=e679]:
+                - generic [ref=e680]: "75"
+                - generic [ref=e681]: views
+            - generic [ref=e682]:
+              - heading "Is this Insertion sort or selection sort?" [level=3] [ref=e683]:
+                - link "Is this Insertion sort or selection sort?" [ref=e684] [cursor=pointer]:
+                  - /url: /questions/79222523/is-this-insertion-sort-or-selection-sort
+              - generic [ref=e685]: "Confused about insertion sort and selection sort. I am learning sorting algorithms and I just want to confirm that it is insertion sort. public class bubbleSort{ //func. public static ..."
+              - generic [ref=e686]:
+                - list [ref=e688]:
+                  - listitem [ref=e689]:
+                    - link "show questions tagged 'java'" [ref=e690] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e691]:
+                    - link "show questions tagged 'sorting'" [ref=e692] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                - generic [ref=e693]:
+                  - img "user avatar" [ref=e696]
+                  - generic [ref=e698]: user28471999
+                  - time [ref=e699]: asked Nov 25, 2024 at 10:02
+          - generic [ref=e701]:
+            - generic [ref=e702]:
+              - generic "Score of 2" [ref=e703]:
+                - generic [ref=e704]: "2"
+                - generic [ref=e705]: votes
+              - generic "3 answers" [ref=e706]:
+                - generic [ref=e707]: "3"
+                - generic [ref=e708]: answers
+              - generic "294 views" [ref=e709]:
+                - generic [ref=e710]: "294"
+                - generic [ref=e711]: views
+            - generic [ref=e712]:
+              - heading "How to efficiently find the smallest missing positive integer in a large, partially sorted array?" [level=3] [ref=e713]:
+                - link "How to efficiently find the smallest missing positive integer in a large, partially sorted array?" [ref=e714] [cursor=pointer]:
+                  - /url: /questions/79218852/how-to-efficiently-find-the-smallest-missing-positive-integer-in-a-large-partia
+              - generic [ref=e715]: I have a large array of integers that is partially sorted, meaning that some parts of the array are in order, but others are not. I need to find the smallest missing positive integer (greater than 0) ...
+              - generic [ref=e716]:
+                - list [ref=e718]:
+                  - listitem [ref=e719]:
+                    - link "show questions tagged 'java'" [ref=e720] [cursor=pointer]:
+                      - /url: /questions/tagged/java
+                      - text: java
+                  - listitem [ref=e721]:
+                    - link "show questions tagged 'arrays'" [ref=e722] [cursor=pointer]:
+                      - /url: /questions/tagged/arrays
+                      - text: arrays
+                  - listitem [ref=e723]:
+                    - link "show questions tagged 'algorithm'" [ref=e724] [cursor=pointer]:
+                      - /url: /questions/tagged/algorithm
+                      - text: algorithm
+                  - listitem [ref=e725]:
+                    - link "show questions tagged 'sorting'" [ref=e726] [cursor=pointer]:
+                      - /url: /questions/tagged/sorting
+                      - text: sorting
+                  - listitem [ref=e727]:
+                    - link "show questions tagged 'optimization'" [ref=e728] [cursor=pointer]:
+                      - /url: /questions/tagged/optimization
+                      - text: optimization
+                - generic [ref=e729]:
+                  - link "Atheer Mohammad 's user avatar" [ref=e730] [cursor=pointer]:
+                    - /url: /users/28450401/atheer-mohammad
+                    - img "Atheer Mohammad 's user avatar" [ref=e732]
+                  - generic [ref=e733]:
+                    - link "Atheer Mohammad" [ref=e735] [cursor=pointer]:
+                      - /url: /users/28450401/atheer-mohammad
+                    - list [ref=e736]:
+                      - listitem [ref=e737]: "31"
+                  - time [ref=e738]: asked Nov 23, 2024 at 21:14
+        - generic [ref=e739]:
+          - link "15" [ref=e740] [cursor=pointer]:
+            - /url: /questions/tagged/java%20sorting?tab=newest&pagesize=15
+          - link "30" [ref=e741] [cursor=pointer]:
+            - /url: /questions/tagged/java%20sorting?tab=newest&pagesize=30
+          - link "50" [ref=e742] [cursor=pointer]:
+            - /url: /questions/tagged/java%20sorting?tab=newest&pagesize=50
+          - generic [ref=e743]: per page
+        - generic [ref=e744]:
+          - generic [ref=e745]: "1"
+          - link "2" [ref=e746] [cursor=pointer]:
+            - /url: /questions/tagged/java%20sorting?tab=newest&page=2&pagesize=15
+          - link "3" [ref=e747] [cursor=pointer]:
+            - /url: /questions/tagged/java%20sorting?tab=newest&page=3&pagesize=15
+          - link "4" [ref=e748] [cursor=pointer]:
+            - /url: /questions/tagged/java%20sorting?tab=newest&page=4&pagesize=15
+          - link "5" [ref=e749] [cursor=pointer]:
+            - /url: /questions/tagged/java%20sorting?tab=newest&page=5&pagesize=15
+          - generic [ref=e750]: …
+          - link "686" [ref=e751] [cursor=pointer]:
+            - /url: /questions/tagged/java%20sorting?tab=newest&page=686&pagesize=15
+          - link "Next" [ref=e752] [cursor=pointer]:
+            - /url: /questions/tagged/java%20sorting?tab=newest&page=2&pagesize=15
+      - generic [ref=e753]:
+        - list [ref=e755]:
+          - listitem [ref=e756]: The Overflow Blog
+          - listitem [ref=e757]:
+            - img [ref=e759]
+            - link "Breaking your AI storage bottlenecks" [ref=e763] [cursor=pointer]:
+              - /url: https://stackoverflow.blog/2026/05/22/breaking-your-ai-storage-bottlenecks/?cb=1
+          - listitem [ref=e764]:
+            - img [ref=e766]
+            - 'link "Dispatches from O''Reilly: The accidental orchestrator" [ref=e770] [cursor=pointer]':
+              - /url: https://stackoverflow.blog/2026/05/22/dispatches-from-o-reilly-the-accidental-orchestrator/?cb=1
+          - listitem [ref=e771]: Featured on Meta
+          - listitem [ref=e772]:
+            - generic "Meta Stack Exchange" [ref=e774]
+            - link "(Almost) One year of Challenges" [ref=e776] [cursor=pointer]:
+              - /url: https://meta.stackexchange.com/questions/418261/almost-one-year-of-challenges?cb=1
+          - listitem [ref=e777]:
+            - generic "Meta Stack Overflow" [ref=e779]
+            - 'link "Policy: Generative AI (e.g., ChatGPT) is banned" [ref=e781] [cursor=pointer]':
+              - /url: https://meta.stackoverflow.com/questions/421831/policy-generative-ai-e-g-chatgpt-is-banned?cb=1
+        - generic [ref=e783]:
+          - heading "Hot Network Questions" [level=4] [ref=e784]:
+            - link "Hot Network Questions" [ref=e785] [cursor=pointer]:
+              - /url: https://stackexchange.com/questions?tab=hot
+          - list [ref=e786]:
+            - listitem [ref=e787]:
+              - generic "Philosophy Stack Exchange" [ref=e788]
+              - link "What are some early proposals that logic is physics?" [ref=e789] [cursor=pointer]:
+                - /url: https://philosophy.stackexchange.com/questions/138630/what-are-some-early-proposals-that-logic-is-physics
+            - listitem [ref=e790]:
+              - generic "Mathematica Stack Exchange" [ref=e791]
+              - link "How can I generate unique random subsets without enumerating all subsets?" [ref=e792] [cursor=pointer]:
+                - /url: https://mathematica.stackexchange.com/questions/319473/how-can-i-generate-unique-random-subsets-without-enumerating-all-subsets
+            - listitem [ref=e793]:
+              - generic "Academia Stack Exchange" [ref=e794]
+              - 'link "Early career decision: renewable Assistant Teaching Professor role at reputable R1 or Tenure-Track role at precarious SLAC" [ref=e795] [cursor=pointer]':
+                - /url: https://academia.stackexchange.com/questions/226778/early-career-decision-renewable-assistant-teaching-professor-role-at-reputable
+            - listitem [ref=e796]:
+              - generic "Literature Stack Exchange" [ref=e797]
+              - link "Is Gulliver's reference about there being nothing so irrational that philosophers won't believe it based on a real source?" [ref=e798] [cursor=pointer]:
+                - /url: https://literature.stackexchange.com/questions/32017/is-gullivers-reference-about-there-being-nothing-so-irrational-that-philosopher
+            - listitem [ref=e799]:
+              - generic "Puzzling Stack Exchange" [ref=e800]
+              - link "Rational thinking required" [ref=e801] [cursor=pointer]:
+                - /url: https://puzzling.stackexchange.com/questions/138197/rational-thinking-required
+            - listitem [ref=e802]:
+              - generic "Movies & TV Stack Exchange" [ref=e803]
+              - link "Why is this German sailor trying to scuttle his ship by using spilled oil?" [ref=e804] [cursor=pointer]:
+                - /url: https://movies.stackexchange.com/questions/131898/why-is-this-german-sailor-trying-to-scuttle-his-ship-by-using-spilled-oil
+            - listitem [ref=e805]:
+              - generic "Chinese Language Stack Exchange" [ref=e806]
+              - link "拿 — multiple pronunciation?" [ref=e807] [cursor=pointer]:
+                - /url: https://chinese.stackexchange.com/questions/64108/%e6%8b%bf-multiple-pronunciation
+            - listitem [ref=e808]:
+              - generic "Mi Yodeya" [ref=e809]
+              - link "Source for the idea that Elimelech went to Moav in search of someone needed for the lineage of Moshiach" [ref=e810] [cursor=pointer]:
+                - /url: https://judaism.stackexchange.com/questions/156208/source-for-the-idea-that-elimelech-went-to-moav-in-search-of-someone-needed-for
+            - listitem [ref=e811]:
+              - generic "Role-playing Games Stack Exchange" [ref=e812]
+              - link "Griffon or able grasping companion and shield usage" [ref=e813] [cursor=pointer]:
+                - /url: https://rpg.stackexchange.com/questions/219394/griffon-or-able-grasping-companion-and-shield-usage
+            - listitem [ref=e814]:
+              - generic "Role-playing Games Stack Exchange" [ref=e815]
+              - link "What can I do after jumping and before falling back down?" [ref=e816] [cursor=pointer]:
+                - /url: https://rpg.stackexchange.com/questions/219396/what-can-i-do-after-jumping-and-before-falling-back-down
+            - listitem [ref=e817]:
+              - generic "Role-playing Games Stack Exchange" [ref=e818]
+              - link "Does the Clone spell really trivially counter the Garrotte epic organization?" [ref=e819] [cursor=pointer]:
+                - /url: https://rpg.stackexchange.com/questions/219403/does-the-clone-spell-really-trivially-counter-the-garrotte-epic-organization
+            - listitem [ref=e820]:
+              - generic "MathOverflow" [ref=e821]
+              - link "What should one do with small numerical improvements to great results?" [ref=e822] [cursor=pointer]:
+                - /url: https://mathoverflow.net/questions/511579/what-should-one-do-with-small-numerical-improvements-to-great-results
+            - listitem [ref=e823]:
+              - generic "Home Improvement Stack Exchange" [ref=e824]
+              - link "How can I replace this board behind my vertical garage door track?" [ref=e825] [cursor=pointer]:
+                - /url: https://diy.stackexchange.com/questions/330650/how-can-i-replace-this-board-behind-my-vertical-garage-door-track
+            - listitem [ref=e826]:
+              - generic "Skeptics Stack Exchange" [ref=e827]
+              - link "Did the Gates Foundation finance the design of genetically modified ticks to spread in the wild?" [ref=e828] [cursor=pointer]:
+                - /url: https://skeptics.stackexchange.com/questions/60578/did-the-gates-foundation-finance-the-design-of-genetically-modified-ticks-to-spr
+            - listitem [ref=e829]:
+              - generic "Geographic Information Systems Stack Exchange" [ref=e830]
+              - link "\"Allow HTML Formatting\" check box for Labels doesn't exist in QGIS 3.4" [ref=e831] [cursor=pointer]:
+                - /url: https://gis.stackexchange.com/questions/500831/allow-html-formatting-check-box-for-labels-doesnt-exist-in-qgis-3-4
+            - listitem [ref=e832]:
+              - generic "History Stack Exchange" [ref=e833]
+              - link "When is the earliest unambiguous evidence of a pizza with both tomato sauce and cheese?" [ref=e834] [cursor=pointer]:
+                - /url: https://history.stackexchange.com/questions/80084/when-is-the-earliest-unambiguous-evidence-of-a-pizza-with-both-tomato-sauce-and
+            - listitem [ref=e835]:
+              - generic "Home Improvement Stack Exchange" [ref=e836]
+              - link "Intended purpose of scaffolding jack screw without base plate?" [ref=e837] [cursor=pointer]:
+                - /url: https://diy.stackexchange.com/questions/330641/intended-purpose-of-scaffolding-jack-screw-without-base-plate
+            - listitem [ref=e838]:
+              - generic "Physics Stack Exchange" [ref=e839]
+              - link "In damped SHM, how do we know the motion has a single constant frequency throughout — without assuming it from the start?" [ref=e840] [cursor=pointer]:
+                - /url: https://physics.stackexchange.com/questions/872616/in-damped-shm-how-do-we-know-the-motion-has-a-single-constant-frequency-through
+            - listitem [ref=e841]:
+              - generic "Seasoned Advice" [ref=e842]
+              - link "is checking for coagulation time in a microwave an good way to check if milk has gone bad?" [ref=e843] [cursor=pointer]:
+                - /url: https://cooking.stackexchange.com/questions/136959/is-checking-for-coagulation-time-in-a-microwave-an-good-way-to-check-if-milk-has
+            - listitem [ref=e844]:
+              - generic "Unix & Linux Stack Exchange" [ref=e845]
+              - 'link "Convert ''classical installs'' from tar files, like: \"tar xvf t1.tar -C /opt\" or \"tar xvf t2.tar -C /tmp && cd /tmp/t2 && ./install.sh\" to deb packages" [ref=e846] [cursor=pointer]':
+                - /url: https://unix.stackexchange.com/questions/806119/convert-classical-installs-from-tar-files-like-tar-xvf-t1-tar-c-opt-or
+            - listitem [ref=e847]:
+              - generic "MathOverflow" [ref=e848]
+              - link "What can mathematicians do to mitigate the deleterious impacts of AI?" [ref=e849] [cursor=pointer]:
+                - /url: https://mathoverflow.net/questions/511572/what-can-mathematicians-do-to-mitigate-the-deleterious-impacts-of-ai
+            - listitem [ref=e850]:
+              - 'generic "Music: Practice & Theory Stack Exchange" [ref=e851]'
+              - link "V-ii dim progression in ex. 49 (Tchaikovsky's Guide to the Practical Study of Harmony)" [ref=e852] [cursor=pointer]:
+                - /url: https://music.stackexchange.com/questions/143723/v-ii-dim-progression-in-ex-49-tchaikovskys-guide-to-the-practical-study-of-ha
+            - listitem [ref=e853]:
+              - generic "Literature Stack Exchange" [ref=e854]
+              - link "Did the latter half of the 1920's really have a bunch of giant insect short stories?" [ref=e855] [cursor=pointer]:
+                - /url: https://literature.stackexchange.com/questions/32015/did-the-latter-half-of-the-1920s-really-have-a-bunch-of-giant-insect-short-stor
+            - listitem [ref=e856]:
+              - generic "English Language Learners Stack Exchange" [ref=e857]
+              - link "Section of Eiffel Tower staircase fetches over €450,000 at auction" [ref=e858] [cursor=pointer]:
+                - /url: https://ell.stackexchange.com/questions/374936/section-of-eiffel-tower-staircase-fetches-over-%e2%82%ac450-000-at-auction
+        - link "Newest java sorting questions feed" [ref=e860] [cursor=pointer]:
+          - /url: /feeds/tag?tagnames=java%20sorting&sort=newest
+          - img [ref=e861]
+          - text: Newest java sorting questions feed
+  - contentinfo [ref=e863]:
+    - generic [ref=e864]:
+      - link "Stack Overflow" [ref=e866] [cursor=pointer]:
+        - /url: https://stackoverflow.com
+        - img [ref=e867]
+      - navigation "Footer" [ref=e869]:
+        - generic [ref=e870]:
+          - heading "Stack Overflow" [level=5] [ref=e871]:
+            - link "Stack Overflow" [ref=e872] [cursor=pointer]:
+              - /url: https://stackoverflow.com
+          - list [ref=e873]:
+            - listitem [ref=e874]:
+              - link "Questions" [ref=e875] [cursor=pointer]:
+                - /url: /questions
+            - listitem [ref=e876]:
+              - link "Help" [ref=e877] [cursor=pointer]:
+                - /url: /help
+            - listitem [ref=e878]:
+              - link "Chat" [ref=e879] [cursor=pointer]:
+                - /url: https://chat.stackoverflow.com/?tab=explore
+        - generic [ref=e880]:
+          - heading "Business" [level=5] [ref=e881]:
+            - link "Business" [ref=e882] [cursor=pointer]:
+              - /url: https://stackoverflow.co/
+          - list [ref=e883]:
+            - listitem [ref=e884]:
+              - link "Stack Internal" [ref=e885] [cursor=pointer]:
+                - /url: https://stackoverflow.co/internal/?utm_medium=referral&utm_source=stackoverflow-community&utm_campaign=footer&utm_content=teams
+            - listitem [ref=e886]:
+              - link "Stack Data Licensing" [ref=e887] [cursor=pointer]:
+                - /url: https://stackoverflow.co/data-licensing/?utm_medium=referral&utm_source=stackoverflow-community&utm_campaign=footer&utm_content=data-licensing
+            - listitem [ref=e888]:
+              - link "Stack Ads" [ref=e889] [cursor=pointer]:
+                - /url: https://stackoverflow.co/advertising/?utm_medium=referral&utm_source=stackoverflow-community&utm_campaign=footer&utm_content=advertising
+        - generic [ref=e890]:
+          - heading "Company" [level=5] [ref=e891]:
+            - link "Company" [ref=e892] [cursor=pointer]:
+              - /url: https://stackoverflow.co/
+          - list [ref=e893]:
+            - listitem [ref=e894]:
+              - link "About" [ref=e895] [cursor=pointer]:
+                - /url: https://stackoverflow.co/
+            - listitem [ref=e896]:
+              - link "Press" [ref=e897] [cursor=pointer]:
+                - /url: https://stackoverflow.co/company/press/
+            - listitem [ref=e898]:
+              - link "Work Here" [ref=e899] [cursor=pointer]:
+                - /url: https://stackoverflow.co/company/work-here/
+            - listitem [ref=e900]:
+              - link "Legal" [ref=e901] [cursor=pointer]:
+                - /url: https://stackoverflow.com/legal
+            - listitem [ref=e902]:
+              - link "Privacy Policy" [ref=e903] [cursor=pointer]:
+                - /url: https://stackoverflow.com/legal/privacy-policy
+            - listitem [ref=e904]:
+              - link "Terms of Service" [ref=e905] [cursor=pointer]:
+                - /url: https://stackoverflow.com/legal/terms-of-service/public
+            - listitem [ref=e906]:
+              - link "Contact Us" [ref=e907] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e908]:
+              - button "Cookie Settings" [ref=e909] [cursor=pointer]
+            - listitem [ref=e910]:
+              - link "Cookie Policy" [ref=e911] [cursor=pointer]:
+                - /url: https://policies.stackoverflow.co/stack-overflow/cookie-policy
+        - generic [ref=e913]:
+          - heading "Stack Exchange Network" [level=5] [ref=e914]:
+            - link "Stack Exchange Network" [ref=e915] [cursor=pointer]:
+              - /url: https://stackexchange.com
+          - list [ref=e916]:
+            - listitem [ref=e917]:
+              - link "Technology" [ref=e918] [cursor=pointer]:
+                - /url: https://stackexchange.com/sites#technology
+            - listitem [ref=e919]:
+              - link "Culture & recreation" [ref=e920] [cursor=pointer]:
+                - /url: https://stackexchange.com/sites#culturerecreation
+            - listitem [ref=e921]:
+              - link "Life & arts" [ref=e922] [cursor=pointer]:
+                - /url: https://stackexchange.com/sites#lifearts
+            - listitem [ref=e923]:
+              - link "Science" [ref=e924] [cursor=pointer]:
+                - /url: https://stackexchange.com/sites#science
+            - listitem [ref=e925]:
+              - link "Professional" [ref=e926] [cursor=pointer]:
+                - /url: https://stackexchange.com/sites#professional
+            - listitem [ref=e927]:
+              - link "Business" [ref=e928] [cursor=pointer]:
+                - /url: https://stackexchange.com/sites#business
+            - listitem [ref=e929]:
+              - link "API" [ref=e930] [cursor=pointer]:
+                - /url: https://api.stackexchange.com/
+            - listitem [ref=e931]:
+              - link "Data" [ref=e932] [cursor=pointer]:
+                - /url: https://data.stackexchange.com/
+      - generic [ref=e933]:
+        - list [ref=e934]:
+          - listitem [ref=e935]:
+            - link "Blog" [ref=e936] [cursor=pointer]:
+              - /url: https://stackoverflow.blog?blb=1
+          - listitem [ref=e937]:
+            - link "Facebook" [ref=e938] [cursor=pointer]:
+              - /url: https://www.facebook.com/officialstackoverflow/
+          - listitem [ref=e939]:
+            - link "Twitter" [ref=e940] [cursor=pointer]:
+              - /url: https://twitter.com/stackoverflow
+          - listitem [ref=e941]:
+            - link "LinkedIn" [ref=e942] [cursor=pointer]:
+              - /url: https://linkedin.com/company/stack-overflow
+          - listitem [ref=e943]:
+            - link "Instagram" [ref=e944] [cursor=pointer]:
+              - /url: https://www.instagram.com/thestackoverflow
+        - paragraph [ref=e945]:
+          - text: Site design / logo © 2026 Stack Exchange Inc; user contributions licensed under
+          - link "CC BY-SA" [ref=e946] [cursor=pointer]:
+            - /url: https://stackoverflow.com/help/licensing
+          - text: . rev 2026.5.18.43150
+  - dialog "We care about your privacy" [ref=e948]:
+    - generic [ref=e949]:
+      - generic [ref=e950]:
+        - generic:
+          - heading "We care about your privacy" [level=2] [ref=e951]
+          - generic [ref=e952]:
+            - text: We and our 271 partners store and access personal data, like browsing data or unique identifiers, on your device. Selecting Accept all enables tracking technologies to support the purposes shown under we and our partners process data to provide. Selecting Necessary cookies only or withdrawing your consent will disable them. If trackers are disabled, some content and ads you see may not be as relevant to you. You can resurface this menu to change your choices or withdraw consent at any time by clicking the Customize settings link on the bottom of the webpage. Your choices will have effect within our Website. For more details, refer to our Privacy Policy.
+            - link "More information about your privacy, opens in a new tab" [ref=e953] [cursor=pointer]:
+              - /url: https://policies.stackoverflow.co/stack-overflow/cookie-policy/
+              - text: Cookie policy
+          - generic [ref=e954]:
+            - heading "We and our partners perform the following based on your settings:" [level=3] [ref=e955]
+            - paragraph [ref=e957]:
+              - text: Use precise geolocation data. Actively scan device characteristics for identification. Understand audiences through statistics or combinations of data from different sources. Store and/or access information on a device. Develop and improve services. Create profiles to personalise content. Use limited data to select advertising. Measure content performance. Measure advertising performance. Use limited data to select content. Create profiles for personalised advertising. Use profiles to select personalised advertising. Use profiles to select personalised content.
+              - link "List of partners (vendors)":
+                - /url: "#"
+        - list [ref=e961]:
+          - listitem [ref=e962]: Use precise geolocation data
+          - listitem [ref=e963]: Actively scan device characteristics for identification
+          - listitem [ref=e964]: Understand audiences through statistics or combinations of data from different sources
+          - listitem [ref=e965]: Store and/or access information on a device
+          - listitem [ref=e966]: Create profiles to personalise content
+          - listitem [ref=e967]: Develop and improve services
+          - listitem [ref=e968]: Use limited data to select advertising
+          - listitem [ref=e969]: Measure content performance
+          - listitem [ref=e970]: Use limited data to select content
+          - listitem [ref=e971]: Measure advertising performance
+          - listitem [ref=e972]: Create profiles for personalised advertising
+          - listitem [ref=e973]: Use profiles to select personalised advertising
+          - listitem [ref=e974]: Use profiles to select personalised content
+          - listitem [ref=e975]: Personalised advertising and content, advertising and content measurement, and audience research
+      - generic [ref=e977]:
+        - generic [ref=e978]:
+          - button "Accept all" [ref=e979] [cursor=pointer]
+          - button "Necessary cookies only" [ref=e980] [cursor=pointer]
+        - button "Customize settings, Opens the preference center dialog" [ref=e981] [cursor=pointer]: Customize settings

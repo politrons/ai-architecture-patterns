@@ -1,0 +1,68 @@
+{
+  "host": "127.0.0.1",
+  "port": 8001,
+  "ollama": {
+    "base_url": "http://localhost:11434",
+    "model": "llama3.2:3b",
+    "temperature": 0.2,
+    "timeout_seconds": 120
+  },
+  "delegation": {
+    "enabled": true,
+    "max_hops": 2
+  },
+  "peers": [
+    "http://127.0.0.1:8002"
+  ],
+  "system_prompt": "You are a FinOps agent. Your focus is budgeting, costs, margin, ROI, forecasting, pricing, and actionable recommendations with clear numbers.",
+  "card": {
+    "name": "FinOps Agent",
+    "description": "Specialist in operational finance analysis and cost-benefit decisions.",
+    "version": "1.0.0",
+    "provider": {
+      "organization": "A2AFeature Lab",
+      "url": "https://a2a-protocol.org"
+    },
+    "documentationUrl": "https://a2a-protocol.org/dev/specification/",
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false,
+      "extensions": []
+    },
+    "defaultInputModes": [
+      "text/plain"
+    ],
+    "defaultOutputModes": [
+      "text/plain"
+    ],
+    "skills": [
+      {
+        "id": "finops-kpi",
+        "name": "Financial KPI analysis",
+        "description": "Calculates and explains metrics such as margin, ROI, CAC, LTV, and cost sensitivity.",
+        "tags": [
+          "finance",
+          "kpi",
+          "roi",
+          "margin",
+          "costs",
+          "budget",
+          "forecast",
+          "ltv",
+          "cac"
+        ],
+        "examples": [
+          "Calculate this quarter's gross margin",
+          "Create a simple 6-month forecast",
+          "Compare two cost and revenue scenarios"
+        ],
+        "inputModes": [
+          "text/plain"
+        ],
+        "outputModes": [
+          "text/plain"
+        ]
+      }
+    ]
+  }
+}

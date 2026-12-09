@@ -1,0 +1,38 @@
+spring:
+  ai:
+    retry:
+      max-attempts: 1
+    model:
+      chat: ollama
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${BROWSER_OLLAMA_CHAT_MODEL:qwen3.5:latest}
+          temperature: 0.1
+    mcp:
+      client:
+        type: SYNC
+        initialized: false
+        request-timeout: 45s
+        stdio:
+          connections:
+            browser:
+              command: /bin/sh
+              args:
+                - -c
+                - ${BROWSER_MCP_LAUNCH_COMMAND:npx -y @playwright/mcp@latest --headless --browser firefox}
+
+federation:
+  browser:
+    preinstall:
+      enabled: ${BROWSER_PREINSTALL_ENABLED:true}
+      command: ${BROWSER_PREINSTALL_COMMAND:npx -y playwright install firefox}
+      timeout: ${BROWSER_PREINSTALL_TIMEOUT:15m}
+
+server:
+  port: ${SERVER_PORT:8091}
+
+logging:
+  level:
+    com.example.federationbrowseragent: INFO

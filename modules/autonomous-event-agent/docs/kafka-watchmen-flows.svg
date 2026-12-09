@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1260" viewBox="0 0 1600 1260" role="img" aria-labelledby="title description">
+  <title id="title">Kafka Watchmen application flows</title>
+  <desc id="description">Architecture, autonomous monitoring cycle, and repeatable test flows for Kafka Watchmen.</desc>
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2374ab"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c23b3b"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#637080"/>
+    </marker>
+    <style>
+      text {
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: 0;
+      }
+      .page-title { font-size: 32px; font-weight: 700; fill: #18212b; }
+      .page-subtitle { font-size: 16px; fill: #53606d; }
+      .section-title { font-size: 20px; font-weight: 700; fill: #18212b; }
+      .zone-title { font-size: 14px; font-weight: 700; fill: #34414e; text-transform: uppercase; }
+      .node-title { font-size: 17px; font-weight: 700; fill: #18212b; }
+      .node-text { font-size: 14px; fill: #455361; }
+      .node-code { font-size: 13px; fill: #34414e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .edge-label { font-size: 12px; font-weight: 600; fill: #53606d; }
+      .lane-title { font-size: 14px; font-weight: 700; fill: #18212b; }
+      .small-title { font-size: 15px; font-weight: 700; fill: #18212b; }
+      .small-text { font-size: 12px; fill: #53606d; }
+      .section { fill: #ffffff; stroke: #cfd6dd; stroke-width: 1.5; }
+      .zone-kafka { fill: #e8f6f2; stroke: #75ad9f; stroke-width: 1.5; }
+      .zone-observe { fill: #eaf4fb; stroke: #77a9cc; stroke-width: 1.5; }
+      .zone-agent { fill: #fff5db; stroke: #d7ad4f; stroke-width: 1.5; }
+      .zone-notify { fill: #edf7e9; stroke: #88b47a; stroke-width: 1.5; }
+      .node { fill: #ffffff; stroke: #9aa6b2; stroke-width: 1.5; }
+      .node-kafka { fill: #ffffff; stroke: #3d8c7c; stroke-width: 2; }
+      .node-observe { fill: #ffffff; stroke: #2374ab; stroke-width: 2; }
+      .node-agent { fill: #ffffff; stroke: #b88416; stroke-width: 2; }
+      .node-alert { fill: #ffffff; stroke: #c23b3b; stroke-width: 2; }
+      .node-success { fill: #ffffff; stroke: #5d9850; stroke-width: 2; }
+      .arrow-blue { fill: none; stroke: #2374ab; stroke-width: 2.5; marker-end: url(#arrow-blue); }
+      .arrow-red { fill: none; stroke: #c23b3b; stroke-width: 2.5; marker-end: url(#arrow-red); }
+      .arrow-gray { fill: none; stroke: #637080; stroke-width: 2; marker-end: url(#arrow-gray); }
+      .arrow-dashed { stroke-dasharray: 7 6; }
+      .separator { stroke: #d8dde3; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1260" fill="#f5f7f9"/>
+  <text x="48" y="48" class="page-title">Kafka Watchmen - Application Flows</text>
+  <text x="48" y="76" class="page-subtitle">Autonomous Kafka monitoring with Fast-Agent, Loki, Ollama, and email alerts</text>
+
+  <!-- Runtime architecture -->
+  <rect x="40" y="105" width="1520" height="545" rx="8" class="section"/>
+  <text x="66" y="140" class="section-title">1. Runtime monitoring architecture</text>
+
+  <rect x="66" y="162" width="335" height="455" rx="8" class="zone-kafka"/>
+  <rect x="425" y="162" width="395" height="455" rx="8" class="zone-observe"/>
+  <rect x="844" y="162" width="395" height="455" rx="8" class="zone-agent"/>
+  <rect x="1263" y="162" width="271" height="455" rx="8" class="zone-notify"/>
+
+  <text x="88" y="192" class="zone-title">Kafka data plane</text>
+  <text x="447" y="192" class="zone-title">Collection and APIs</text>
+  <text x="866" y="192" class="zone-title">Autonomous agent</text>
+  <text x="1285" y="192" class="zone-title">Notification</text>
+
+  <!-- Runtime edges -->
+  <path d="M 376 286 L 458 286" class="arrow-blue"/>
+  <text x="395" y="272" class="edge-label">Kafka protocol</text>
+
+  <path d="M 376 488 C 414 488, 418 454, 458 454" class="arrow-blue"/>
+  <text x="392" y="510" class="edge-label">docker logs</text>
+
+  <path d="M 620 454 L 647 454" class="arrow-blue"/>
+  <text x="622" y="438" class="edge-label">push</text>
+
+  <path d="M 787 286 L 873 286" class="arrow-blue"/>
+  <text x="798" y="271" class="edge-label">scan result</text>
+
+  <path d="M 787 454 C 830 454, 830 385, 873 385" class="arrow-blue"/>
+  <text x="800" y="438" class="edge-label">query_range</text>
+
+  <path d="M 1210 303 L 1290 303" class="arrow-red"/>
+  <text x="1221" y="287" class="edge-label">alerts only</text>
+
+  <path d="M 1399 352 L 1399 401" class="arrow-red"/>
+  <path d="M 1399 486 L 1399 527" class="arrow-red"/>
+
+  <path d="M 958 421 L 958 467" class="arrow-gray"/>
+  <text x="967" y="451" class="edge-label">read/write</text>
+
+  <path d="M 1124 467 L 1124 421" class="arrow-gray arrow-dashed"/>
+  <text x="1133" y="451" class="edge-label">local LLM</text>
+
+  <!-- Kafka nodes -->
+  <rect x="91" y="218" width="285" height="198" rx="8" class="node-kafka"/>
+  <text x="113" y="251" class="node-title">Kafka broker(s)</text>
+  <text x="113" y="281" class="node-code">bootstrap_servers : 9092</text>
+  <line x1="113" y1="298" x2="354" y2="298" class="separator"/>
+  <text x="113" y="326" class="node-text">Broker and cluster metadata</text>
+  <text x="113" y="351" class="node-text">Required topic existence</text>
+  <text x="113" y="376" class="node-text">Configured topic records</text>
+  <text x="113" y="401" class="node-text">Error / DLQ topic discovery</text>
+
+  <rect x="91" y="448" width="285" height="129" rx="8" class="node-kafka"/>
+  <text x="113" y="480" class="node-title">Broker process logs</text>
+  <text x="113" y="509" class="node-text">Docker stdout / stderr (POC)</text>
+  <text x="113" y="534" class="node-text">server.log, controller.log (prod)</text>
+  <text x="113" y="559" class="small-text">Not available through Kafka protocol</text>
+
+  <!-- Collection nodes -->
+  <rect x="458" y="223" width="329" height="126" rx="8" class="node-observe"/>
+  <text x="480" y="255" class="node-title">Kafka MCP server</text>
+  <text x="480" y="284" class="node-code">confluent-kafka</text>
+  <text x="480" y="310" class="node-text">Admin metadata + consumer polling</text>
+  <text x="480" y="334" class="small-text">Remote network access; no broker filesystem</text>
+
+  <rect x="458" y="392" width="162" height="125" rx="8" class="node-observe"/>
+  <text x="478" y="424" class="small-title">Log shipper</text>
+  <text x="478" y="450" class="small-text">Follows one Docker</text>
+  <text x="478" y="470" class="small-text">container and pushes</text>
+  <text x="478" y="490" class="small-text">labelled log lines</text>
+
+  <rect x="647" y="392" width="140" height="125" rx="8" class="node-observe"/>
+  <text x="669" y="424" class="small-title">Loki</text>
+  <text x="669" y="450" class="node-code">:3100</text>
+  <text x="669" y="475" class="small-text">Central log API</text>
+  <text x="669" y="495" class="small-text">Persistent volume</text>
+
+  <!-- Agent nodes -->
+  <rect x="873" y="218" width="337" height="203" rx="8" class="node-agent"/>
+  <text x="895" y="251" class="node-title">Kafka Watchmen</text>
+  <text x="895" y="279" class="node-code">Fast-Agent autonomous loop</text>
+  <line x1="895" y1="296" x2="1188" y2="296" class="separator"/>
+  <text x="895" y="324" class="node-text">Calls kafka__scan_once exactly once</text>
+  <text x="895" y="349" class="node-text">Classifies deterministic findings</text>
+  <text x="895" y="374" class="node-text">Suppresses cooldown duplicates</text>
+  <text x="895" y="399" class="node-text">Calls Mail MCP only when needed</text>
+
+  <rect x="873" y="467" width="165" height="110" rx="8" class="node"/>
+  <text x="895" y="499" class="small-title">State cache</text>
+  <text x="895" y="526" class="small-text">Offsets and cursors</text>
+  <text x="895" y="548" class="small-text">Alert fingerprints</text>
+
+  <rect x="1054" y="467" width="156" height="110" rx="8" class="node-agent"/>
+  <text x="1076" y="499" class="small-title">Ollama</text>
+  <text x="1076" y="526" class="small-text">Local model</text>
+  <text x="1076" y="548" class="small-text">Unloaded on exit</text>
+
+  <!-- Notification nodes -->
+  <rect x="1290" y="218" width="219" height="134" rx="8" class="node-alert"/>
+  <text x="1312" y="251" class="node-title">Mail MCP</text>
+  <text x="1312" y="280" class="node-text">Builds incident email</text>
+  <text x="1312" y="305" class="node-text">Subject + alert details</text>
+  <text x="1312" y="330" class="small-text">No call when scan is healthy</text>
+
+  <rect x="1290" y="401" width="219" height="85" rx="8" class="node-alert"/>
+  <text x="1312" y="433" class="small-title">Gmail SMTP</text>
+  <text x="1312" y="460" class="small-text">STARTTLS + App Password</text>
+
+  <rect x="1290" y="527" width="219" height="62" rx="8" class="node-success"/>
+  <text x="1312" y="553" class="small-title">Configured recipients</text>
+  <text x="1312" y="575" class="small-text">Incident delivered by email</text>
+
+  <!-- Autonomous tick -->
+  <rect x="40" y="675" width="1520" height="205" rx="8" class="section"/>
+  <text x="66" y="710" class="section-title">2. Autonomous monitoring tick</text>
+
+  <path d="M 267 799 L 315 799" class="arrow-gray"/>
+  <path d="M 512 799 L 560 799" class="arrow-gray"/>
+  <path d="M 757 799 L 805 799" class="arrow-gray"/>
+  <path d="M 1002 799 L 1050 799" class="arrow-gray"/>
+  <path d="M 1247 799 L 1295 799" class="arrow-gray"/>
+
+  <rect x="70" y="752" width="197" height="94" rx="8" class="node"/>
+  <text x="92" y="784" class="small-title">1. Wake</text>
+  <text x="92" y="811" class="small-text">Timer or one-shot runner</text>
+  <text x="92" y="833" class="node-code">interval: 30s</text>
+
+  <rect x="315" y="752" width="197" height="94" rx="8" class="node-observe"/>
+  <text x="337" y="784" class="small-title">2. Scan once</text>
+  <text x="337" y="811" class="small-text">Kafka + topics + Loki</text>
+  <text x="337" y="833" class="small-text">Bounded time and records</text>
+
+  <rect x="560" y="752" width="197" height="94" rx="8" class="node-agent"/>
+  <text x="582" y="784" class="small-title">3. Detect</text>
+  <text x="582" y="811" class="small-text">Metadata and payload rules</text>
+  <text x="582" y="833" class="small-text">Log keyword matching</text>
+
+  <rect x="805" y="752" width="197" height="94" rx="8" class="node"/>
+  <text x="827" y="784" class="small-title">4. Deduplicate</text>
+  <text x="827" y="811" class="small-text">Fingerprint + cooldown</text>
+  <text x="827" y="833" class="small-text">Persist new cursors</text>
+
+  <rect x="1050" y="752" width="197" height="94" rx="8" class="node-alert"/>
+  <text x="1072" y="784" class="small-title">5. Act</text>
+  <text x="1072" y="811" class="small-text">Send one incident email</text>
+  <text x="1072" y="833" class="small-text">or finish with no action</text>
+
+  <rect x="1295" y="752" width="197" height="94" rx="8" class="node-success"/>
+  <text x="1317" y="784" class="small-title">6. Close / wait</text>
+  <text x="1317" y="811" class="small-text">Release Kafka resources</text>
+  <text x="1317" y="833" class="small-text">Unload Ollama on exit</text>
+
+  <!-- Test flows -->
+  <rect x="40" y="905" width="1520" height="305" rx="8" class="section"/>
+  <text x="66" y="940" class="section-title">3. Repeatable validation flows</text>
+
+  <text x="70" y="982" class="lane-title">Missing required topic</text>
+  <path d="M 277 1024 L 315 1024" class="arrow-red"/>
+  <path d="M 522 1024 L 560 1024" class="arrow-red"/>
+  <path d="M 767 1024 L 805 1024" class="arrow-red"/>
+  <path d="M 1012 1024 L 1050 1024" class="arrow-gray"/>
+  <path d="M 1257 1024 L 1295 1024" class="arrow-gray"/>
+
+  <rect x="70" y="995" width="207" height="58" rx="8" class="node"/>
+  <text x="88" y="1019" class="small-title">test-missing-topic.sh</text>
+  <text x="88" y="1040" class="small-text">Owns cleanup with an EXIT trap</text>
+  <rect x="315" y="995" width="207" height="58" rx="8" class="node-alert"/>
+  <text x="333" y="1019" class="small-title">Delete required topic</text>
+  <text x="333" y="1040" class="small-text">Autocreation remains disabled</text>
+  <rect x="560" y="995" width="207" height="58" rx="8" class="node-agent"/>
+  <text x="578" y="1019" class="small-title">Metadata scan fails</text>
+  <text x="578" y="1040" class="small-text">missing-required-topic alert</text>
+  <rect x="805" y="995" width="207" height="58" rx="8" class="node-alert"/>
+  <text x="823" y="1019" class="small-title">Mail MCP sends</text>
+  <text x="823" y="1040" class="small-text">Missing topic and reason</text>
+  <rect x="1050" y="995" width="207" height="58" rx="8" class="node-kafka"/>
+  <text x="1068" y="1019" class="small-title">Restore topic</text>
+  <text x="1068" y="1040" class="small-text">Configured normal state</text>
+  <rect x="1295" y="995" width="197" height="58" rx="8" class="node-success"/>
+  <text x="1313" y="1019" class="small-title">Test exits cleanly</text>
+  <text x="1313" y="1040" class="small-text">Kafka ready for next run</text>
+
+  <text x="70" y="1100" class="lane-title">Remote broker log alert</text>
+  <path d="M 277 1142 L 315 1142" class="arrow-red"/>
+  <path d="M 522 1142 L 560 1142" class="arrow-blue"/>
+  <path d="M 767 1142 L 805 1142" class="arrow-blue"/>
+  <path d="M 1012 1142 L 1050 1142" class="arrow-red"/>
+  <path d="M 1257 1142 L 1295 1142" class="arrow-gray"/>
+
+  <rect x="70" y="1113" width="207" height="58" rx="8" class="node"/>
+  <text x="88" y="1137" class="small-title">test-broker-logs.sh</text>
+  <text x="88" y="1158" class="small-text">Starts local observability</text>
+  <rect x="315" y="1113" width="207" height="58" rx="8" class="node-alert"/>
+  <text x="333" y="1137" class="small-title">Invalid network frame</text>
+  <text x="333" y="1158" class="small-text">Harmless closed connection</text>
+  <rect x="560" y="1113" width="207" height="58" rx="8" class="node-observe"/>
+  <text x="578" y="1137" class="small-title">Kafka writes exception</text>
+  <text x="578" y="1158" class="small-text">stdout: InvalidReceiveException</text>
+  <rect x="805" y="1113" width="207" height="58" rx="8" class="node-observe"/>
+  <text x="823" y="1137" class="small-title">Shipper -&gt; Loki</text>
+  <text x="823" y="1158" class="small-text">Polling confirms ingestion</text>
+  <rect x="1050" y="1113" width="207" height="58" rx="8" class="node-alert"/>
+  <text x="1068" y="1137" class="small-title">Watchmen + email</text>
+  <text x="1068" y="1158" class="small-text">Exception details included</text>
+  <rect x="1295" y="1113" width="197" height="58" rx="8" class="node-success"/>
+  <text x="1313" y="1137" class="small-title">Automatic cleanup</text>
+  <text x="1313" y="1158" class="small-text">Loki and shipper stopped</text>
+
+  <!-- Legend -->
+  <rect x="40" y="1228" width="14" height="14" fill="#e8f6f2" stroke="#3d8c7c"/>
+  <text x="63" y="1240" class="small-text">Kafka</text>
+  <rect x="135" y="1228" width="14" height="14" fill="#eaf4fb" stroke="#2374ab"/>
+  <text x="158" y="1240" class="small-text">Observability</text>
+  <rect x="270" y="1228" width="14" height="14" fill="#fff5db" stroke="#b88416"/>
+  <text x="293" y="1240" class="small-text">Agent / model</text>
+  <rect x="414" y="1228" width="14" height="14" fill="#ffffff" stroke="#c23b3b"/>
+  <text x="437" y="1240" class="small-text">Incident path</text>
+  <rect x="552" y="1228" width="14" height="14" fill="#edf7e9" stroke="#5d9850"/>
+  <text x="575" y="1240" class="small-text">Healthy final state</text>
+  <text x="1518" y="1240" text-anchor="end" class="small-text">Kafka Watchmen POC</text>
+</svg>

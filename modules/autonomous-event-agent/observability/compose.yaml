@@ -1,0 +1,13 @@
+services:
+  loki:
+    image: grafana/loki:3.7.0
+    container_name: kafka-watchmen-loki
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    ports:
+      - "127.0.0.1:3100:3100"
+    volumes:
+      - loki-data:/tmp/loki
+    restart: unless-stopped
+
+volumes:
+  loki-data:

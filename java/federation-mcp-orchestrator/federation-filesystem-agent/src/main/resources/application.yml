@@ -1,0 +1,35 @@
+spring:
+  ai:
+    retry:
+      max-attempts: 1
+    model:
+      chat: ollama
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${FILESYSTEM_OLLAMA_CHAT_MODEL:qwen3.5:latest}
+          temperature: 0.1
+    mcp:
+      client:
+        type: SYNC
+        initialized: false
+        request-timeout: 45s
+        stdio:
+          connections:
+            filesystem:
+              command: /bin/sh
+              args:
+                - -c
+                - ${FILESYSTEM_MCP_LAUNCH_COMMAND:npx -y @modelcontextprotocol/server-filesystem ${federation.filesystem.allowed-directory}}
+
+federation:
+  filesystem:
+    allowed-directory: ${FILESYSTEM_MCP_ALLOWED_DIRECTORY:${user.home}/development}
+
+server:
+  port: ${SERVER_PORT:8092}
+
+logging:
+  level:
+    com.example.federationfilesystemagent: INFO

@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1770" viewBox="0 0 1500 1770" role="img" aria-labelledby="title desc">
+  <title id="title">POC flow: LangChain and NeMo Guardrails</title>
+  <desc id="desc">The YAML configuration enables input and output rails. RunnableRails runs NeMo's self check input first. Yes blocks the request; no continues into the LangChain chain. NeMo then checks the generated response with self check output and either returns or blocks it.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#506581"/>
+    </marker>
+    <marker id="arrow-yes" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#B95738"/>
+    </marker>
+    <marker id="arrow-no" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#27825F"/>
+    </marker>
+    <style>
+      .title { font: 700 35px Arial, Helvetica, sans-serif; fill: #18314F; }
+      .subtitle { font: 19px Arial, Helvetica, sans-serif; fill: #53667D; }
+      .section { font: 700 20px Arial, Helvetica, sans-serif; fill: #21466D; }
+      .label { font: 700 19px Arial, Helvetica, sans-serif; fill: #1D3654; }
+      .code { font: 700 18px Menlo, Consolas, monospace; fill: #22466F; }
+      .small { font: 16px Arial, Helvetica, sans-serif; fill: #52657A; }
+      .hint { font: 700 18px Arial, Helvetica, sans-serif; }
+      .arrow { fill: none; stroke: #506581; stroke-width: 3; marker-end: url(#arrow); stroke-linecap: round; stroke-linejoin: round; }
+      .arrow-yes { fill: none; stroke: #B95738; stroke-width: 3.5; marker-end: url(#arrow-yes); stroke-linecap: round; }
+      .arrow-no { fill: none; stroke: #27825F; stroke-width: 3.5; marker-end: url(#arrow-no); stroke-linecap: round; }
+      .config-link { fill: none; stroke: #8093AD; stroke-width: 2.5; stroke-dasharray: 7 7; marker-end: url(#arrow); }
+      .box { fill: #FFFFFF; stroke: #C6D5E6; stroke-width: 2; }
+      .model { fill: #FFF8E2; stroke: #D4B65B; stroke-width: 2; }
+      .refusal { fill: #FFF0E9; stroke: #DA8568; stroke-width: 2; }
+      .result { fill: #E8F7EF; stroke: #71B995; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="1770" fill="#F8FAFD"/>
+  <text x="80" y="72" class="title">Where does self_check_input run?</text>
+  <text x="80" y="111" class="subtitle">POC flow: YAML → RunnableRails → NeMo → LangChain → NeMo</text>
+
+  <!-- Configuration, loaded when main.py constructs the runnable. -->
+  <rect x="80" y="150" width="1340" height="194" rx="20" fill="#EAF0F8" stroke="#CBD8E8" stroke-width="2"/>
+  <text x="110" y="186" class="section">CONFIGURATION LOADED AT STARTUP</text>
+  <rect x="110" y="207" width="365" height="106" rx="14" class="box"/>
+  <text x="132" y="241" class="code">config/config.yml</text>
+  <text x="132" y="269" class="small">Enables both flows</text>
+  <text x="132" y="292" class="small">Selects Ollama: llama3.1:8b</text>
+  <rect x="520" y="207" width="410" height="106" rx="14" class="box"/>
+  <text x="542" y="241" class="code">config/prompts.yml</text>
+  <text x="542" y="269" class="small">task: self_check_input</text>
+  <text x="542" y="292" class="small">task: self_check_output</text>
+  <rect x="975" y="207" width="405" height="106" rx="14" class="box"/>
+  <text x="997" y="241" class="code">RailsConfig.from_path</text>
+  <text x="997" y="269" class="small">NeMo loads the YAML files</text>
+  <text x="997" y="292" class="small">when building the runnable</text>
+  <path d="M295 313 V328 H1178 V313" class="arrow"/>
+  <path d="M930 260 H975" class="arrow"/>
+
+  <!-- Runtime entry and integration boundary. -->
+  <rect x="110" y="393" width="360" height="88" rx="16" class="box"/>
+  <text x="132" y="428" class="label">User</text>
+  <text x="132" y="456" class="small">Question: “Is it open on Sunday?”</text>
+  <rect x="570" y="393" width="360" height="88" rx="16" class="box"/>
+  <text x="592" y="428" class="code">main.py</text>
+  <text x="592" y="456" class="small">chain.invoke({"input": question})</text>
+  <rect x="1030" y="393" width="360" height="88" rx="16" fill="#E9F2FF" stroke="#79A7DF" stroke-width="2"/>
+  <text x="1052" y="428" class="code">RunnableRails</text>
+  <text x="1052" y="456" class="small">LangChain ↔ NeMo bridge</text>
+  <path d="M470 437 H570" class="arrow"/>
+  <path d="M930 437 H1030" class="arrow"/>
+  <path d="M1178 344 V393" class="config-link"/>
+
+  <!-- Input rail. -->
+  <path d="M1210 481 V531 H245 V625" class="arrow"/>
+  <rect x="80" y="550" width="1340" height="255" rx="20" fill="#ECF4FF" stroke="#B8D1EF" stroke-width="2"/>
+  <text x="110" y="591" class="section">1 · NEMO: INPUT RAIL</text>
+  <text x="805" y="591" class="small">LangChain runs only if the input is allowed</text>
+  <rect x="110" y="625" width="270" height="120" rx="14" class="box"/>
+  <text x="130" y="664" class="label">Built-in flow</text>
+  <text x="130" y="694" class="code">self check input</text>
+  <text x="130" y="721" class="small">Name uses spaces</text>
+  <rect x="440" y="625" width="270" height="120" rx="14" class="box"/>
+  <text x="460" y="664" class="label">NeMo action</text>
+  <text x="460" y="694" class="code">self_check_input</text>
+  <text x="460" y="721" class="small">Not application code</text>
+  <rect x="770" y="625" width="270" height="120" rx="14" class="box"/>
+  <text x="790" y="664" class="label">Linked prompt</text>
+  <text x="790" y="694" class="code">task: self_check_input</text>
+  <text x="790" y="721" class="small">Inserts {{ user_input }}</text>
+  <rect x="1100" y="625" width="270" height="120" rx="14" class="model"/>
+  <text x="1120" y="664" class="label">Ollama</text>
+  <text x="1120" y="694" class="code">llama3.1:8b</text>
+  <text x="1120" y="721" class="small">Returns yes / no</text>
+  <path d="M380 685 H440" class="arrow"/>
+  <path d="M710 685 H770" class="arrow"/>
+  <path d="M1040 685 H1100" class="arrow"/>
+  <path d="M1235 745 V820 H760 V835" class="arrow"/>
+
+  <!-- Input decision. -->
+  <path d="M760 835 L850 890 L760 945 L670 890 Z" fill="#F2EDFF" stroke="#9979CF" stroke-width="2.5"/>
+  <text x="760" y="883" text-anchor="middle" class="label">Block</text>
+  <text x="760" y="908" text-anchor="middle" class="label">input?</text>
+  <path d="M850 890 H1010" class="arrow-yes"/>
+  <text x="906" y="876" class="hint" fill="#B95738">YES</text>
+  <rect x="1010" y="850" width="360" height="82" rx="14" class="refusal"/>
+  <text x="1032" y="883" class="label">Blocked immediately</text>
+  <text x="1032" y="909" class="small">“I can't respond to that.”</text>
+  <path d="M760 945 V995" class="arrow-no"/>
+  <text x="779" y="978" class="hint" fill="#27825F">NO</text>
+
+  <!-- Wrapped LangChain runnable. -->
+  <rect x="450" y="995" width="620" height="165" rx="20" fill="#EAF7F0" stroke="#92C9AB" stroke-width="2"/>
+  <text x="480" y="1035" class="section" fill="#216B4D">2 · LANGCHAIN: GENERATE ANSWER</text>
+  <rect x="480" y="1060" width="170" height="73" rx="12" class="box"/>
+  <text x="494" y="1090" class="label">Prompt</text>
+  <text x="494" y="1115" class="small">Known hours</text>
+  <rect x="675" y="1060" width="170" height="73" rx="12" class="model"/>
+  <text x="689" y="1090" class="label">ChatOllama</text>
+  <text x="689" y="1115" class="small">Generates text</text>
+  <rect x="870" y="1060" width="170" height="73" rx="12" class="box"/>
+  <text x="884" y="1090" class="label">Parser</text>
+  <text x="884" y="1115" class="small">StrOutputParser</text>
+  <path d="M650 1096 H675" class="arrow"/>
+  <path d="M845 1096 H870" class="arrow"/>
+
+  <!-- Output rail. -->
+  <path d="M760 1160 V1205 H245 V1300" class="arrow"/>
+  <rect x="80" y="1225" width="1340" height="255" rx="20" fill="#ECF4FF" stroke="#B8D1EF" stroke-width="2"/>
+  <text x="110" y="1266" class="section">3 · NEMO: OUTPUT RAIL</text>
+  <text x="795" y="1266" class="small">Checks the answer before returning it</text>
+  <rect x="110" y="1300" width="270" height="120" rx="14" class="box"/>
+  <text x="130" y="1339" class="label">Built-in flow</text>
+  <text x="130" y="1369" class="code">self check output</text>
+  <text x="130" y="1396" class="small">Name uses spaces</text>
+  <rect x="440" y="1300" width="270" height="120" rx="14" class="box"/>
+  <text x="460" y="1339" class="label">NeMo action</text>
+  <text x="460" y="1369" class="code">self_check_output</text>
+  <text x="460" y="1396" class="small">Called by the flow</text>
+  <rect x="770" y="1300" width="270" height="120" rx="14" class="box"/>
+  <text x="790" y="1339" class="label">Linked prompt</text>
+  <text x="790" y="1369" class="code">task: self_check_output</text>
+  <text x="790" y="1396" class="small">Uses {{ bot_response }}</text>
+  <rect x="1100" y="1300" width="270" height="120" rx="14" class="model"/>
+  <text x="1120" y="1339" class="label">Ollama</text>
+  <text x="1120" y="1369" class="code">llama3.1:8b</text>
+  <text x="1120" y="1396" class="small">Returns yes / no</text>
+  <path d="M380 1360 H440" class="arrow"/>
+  <path d="M710 1360 H770" class="arrow"/>
+  <path d="M1040 1360 H1100" class="arrow"/>
+  <path d="M1235 1420 V1495 H760 V1510" class="arrow"/>
+
+  <!-- Output decision and final response. -->
+  <path d="M760 1510 L850 1565 L760 1620 L670 1565 Z" fill="#F2EDFF" stroke="#9979CF" stroke-width="2.5"/>
+  <text x="760" y="1558" text-anchor="middle" class="label">Block</text>
+  <text x="760" y="1583" text-anchor="middle" class="label">output?</text>
+  <path d="M850 1565 H1010" class="arrow-yes"/>
+  <text x="906" y="1551" class="hint" fill="#B95738">YES</text>
+  <rect x="1010" y="1525" width="360" height="82" rx="14" class="refusal"/>
+  <text x="1032" y="1558" class="label">Answer discarded</text>
+  <text x="1032" y="1584" class="small">“I can't respond to that.”</text>
+  <path d="M760 1620 V1650" class="arrow-no"/>
+  <text x="780" y="1648" class="hint" fill="#27825F">NO</text>
+  <rect x="570" y="1650" width="380" height="75" rx="16" class="result"/>
+  <text x="760" y="1685" text-anchor="middle" class="label">Answer to user</text>
+  <text x="760" y="1710" text-anchor="middle" class="small">Only if both rails allow it</text>
+</svg>

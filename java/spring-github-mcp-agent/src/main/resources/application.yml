@@ -1,0 +1,30 @@
+spring:
+  ai:
+    retry:
+      max-attempts: 1
+    model:
+      chat: ollama
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${OLLAMA_CHAT_MODEL:llama3.2:3b}
+          temperature: 0.1
+    mcp:
+      client:
+        type: SYNC
+        request-timeout: 30s
+        stdio:
+          connections:
+            github:
+              command: /bin/sh
+              args:
+                - -c
+                - ${GITHUB_MCP_LAUNCH_COMMAND:docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN -e GITHUB_TOOLSETS ghcr.io/github/github-mcp-server stdio}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+logging:
+  level:
+    com.example.springgithubmcpagent: INFO

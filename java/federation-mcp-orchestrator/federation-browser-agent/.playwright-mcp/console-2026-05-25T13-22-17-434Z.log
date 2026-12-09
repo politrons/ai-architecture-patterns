@@ -1,0 +1,9 @@
+[      42ms] [WARNING] [JavaScript Warning: "The value of the attribute “expires” for the cookie “_ga_FKMBFL7JWS” has been overwritten." {file: "https://www.baeldung.com/java-sorting-algorithms" line: 0}] @ https://www.baeldung.com/java-sorting-algorithms:0
+[      72ms] [LOG] JQMIGRATE: Migrate is installed, version 3.4.1 @ https://www.baeldung.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=4.9.1:1
+[      78ms] [LOG] resolved JSHandle@object @ https://www.baeldung.com/java-sorting:2143
+[     182ms] [WARNING] [JavaScript Warning: "The value of the attribute “expires” for the cookie “_ga_FKMBFL7JWS” has been overwritten." {file: "https://www.baeldung.com/java-sorting" line: 0}] @ https://www.baeldung.com/java-sorting:0
+[     235ms] [WARNING] [JavaScript Warning: "Invalid URI. Load of media resource  failed." {file: "https://www.baeldung.com/java-sorting" line: 0}] @ https://www.baeldung.com/java-sorting:0
+[     240ms] [LOG] Messaging without detection successfully executed. @ https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js:0
+[     479ms] [WARNING] [JavaScript Warning: "The value of the attribute “expires” for the cookie “_ga_FKMBFL7JWS” has been overwritten." {file: "https://www.baeldung.com/java-sorting" line: 0}] @ https://www.baeldung.com/java-sorting:0
+[   10038ms] [WARNING] [JavaScript Warning: "“tutorialspoint.com” has been classified as a bounce tracker. If it does not receive user activation within the next 3,600 seconds it will have its state purged."] @ :0
+[   10038ms] [WARNING] [JavaScript Warning: "“stackoverflow.com” has been classified as a bounce tracker. If it does not receive user activation within the next 3,600 seconds it will have its state purged."] @ :0

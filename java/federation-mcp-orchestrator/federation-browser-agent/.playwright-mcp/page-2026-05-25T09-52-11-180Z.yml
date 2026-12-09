@@ -1,0 +1,54 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - button "Ir al contenido" [ref=e3] [cursor=pointer]:
+      - generic [ref=e5]: Ir al contenido
+    - button "Comentarios de accesibilidad" [ref=e6] [cursor=pointer]:
+      - generic [ref=e8]: Comentarios de accesibilidad
+    - generic [ref=e9]:
+      - link "Volver a la búsqueda de Bing" [ref=e10] [cursor=pointer]:
+        - /url: /?FORM=Z9FD1
+        - heading "Volver a la búsqueda de Bing" [level=1] [ref=e11]
+      - search [ref=e12]:
+        - button "Buscar" [ref=e15] [cursor=pointer]
+        - searchbox "Escribe tu búsqueda aquí; irán apareciendo sugerencias de búsqueda a medida que escribes" [ref=e16]: modern Java Bubble Sort implementation patterns best practices readability
+        - button "Buscar con una imagen" [ref=e21] [cursor=pointer]
+    - complementary "Premios y preferencias de la cuenta" [ref=e23]:
+      - button "Microsoft Rewards"
+      - link "Iniciar sesión" [ref=e24] [cursor=pointer]:
+        - /url: javascript:void(0)
+        - generic "Iniciar sesión" [ref=e25]
+    - navigation "Filtro de búsqueda" [ref=e26]:
+      - list [ref=e27]:
+        - listitem [ref=e28]:
+          - link "Todo" [ref=e29] [cursor=pointer]:
+            - /url: /?scope=web&FORM=HDRSC1
+        - listitem [ref=e30]:
+          - link "Búsqueda" [ref=e31] [cursor=pointer]:
+            - /url: /copilotsearch?q=modern+Java+Bubble+Sort+implementation+patterns+best+practices+readability&FORM=CSSCOP
+            - img [ref=e32]
+            - text: Búsqueda
+        - listitem [ref=e34]:
+          - link "Imágenes" [ref=e35] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=bce88d4197775622369047a0f872a88c0ca73e665820129c216525a415291152JmltdHM9MTc3OTY2NzIwMA&ptn=3&ver=2&hsh=4&fclid=1a1425e1-d3dd-68db-31fd-3285d27169bf&u=a1L2ltYWdlcy9zZWFyY2g_cT1tb2Rlcm4rSmF2YStCdWJibGUrU29ydCtpbXBsZW1lbnRhdGlvbitwYXR0ZXJucytiZXN0K3ByYWN0aWNlcytyZWFkYWJpbGl0eSZGT1JNPUhEUlNDMg&ntb=1
+        - listitem [ref=e36]:
+          - link "Vídeos" [ref=e37] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=2d07c5b47951f03b2e0f05b10a60935e991cb9fb681554fd2935f0dff7a708adJmltdHM9MTc3OTY2NzIwMA&ptn=3&ver=2&hsh=4&fclid=1a1425e1-d3dd-68db-31fd-3285d27169bf&u=a1L3ZpZGVvcy9zZWFyY2g_cT1tb2Rlcm4rSmF2YStCdWJibGUrU29ydCtpbXBsZW1lbnRhdGlvbitwYXR0ZXJucytiZXN0K3ByYWN0aWNlcytyZWFkYWJpbGl0eSZGT1JNPUhEUlNDMw&ntb=1
+        - listitem [ref=e38]:
+          - link "Mapas" [ref=e39] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=2ab7369097a7e65d8fdd1bd049fd539a9590483a0b8ac26c45f217333864764fJmltdHM9MTc3OTY2NzIwMA&ptn=3&ver=2&hsh=4&fclid=1a1425e1-d3dd-68db-31fd-3285d27169bf&u=a1L21hcHM_cT1tb2Rlcm4rSmF2YStCdWJibGUrU29ydCtpbXBsZW1lbnRhdGlvbitwYXR0ZXJucytiZXN0K3ByYWN0aWNlcytyZWFkYWJpbGl0eSZGT1JNPUhEUlNDNA&ntb=1
+        - listitem [ref=e40]:
+          - link "Noticias" [ref=e41] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=45fc24d6c9ddc7ff899d8c8cf5ad09d98bf2011841e6898d4fead26f46c64dfdJmltdHM9MTc3OTY2NzIwMA&ptn=3&ver=2&hsh=4&fclid=1a1425e1-d3dd-68db-31fd-3285d27169bf&u=a1L25ld3Mvc2VhcmNoP3E9bW9kZXJuK0phdmErQnViYmxlK1NvcnQraW1wbGVtZW50YXRpb24rcGF0dGVybnMrYmVzdCtwcmFjdGljZXMrcmVhZGFiaWxpdHkmbnZhdWc9JTViTmV3c1ZlcnRpY2FsK0NhdGVnb3J5JTNkJTIycnRfbW9kZXJuK0phdmErQnViYmxlK1NvcnQraW1wbGVtZW50YXRpb24rcGF0dGVybnMrYmVzdCtwcmFjdGljZXMrcmVhZGFiaWxpdHklMjIlNWQmRk9STT1IRFJTQzY&ntb=1
+        - listitem [ref=e42]:
+          - button "Más" [ref=e43] [cursor=pointer]:
+            - img [ref=e45]
+            - text: Más
+  - contentinfo [ref=e47]:
+    - generic [ref=e48]:
+      - list:
+        - listitem [ref=e49]:
+          - link "Privacidad" [ref=e50] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=289905c8283da445a7315a5b874eb4bef091ff638238a1606d50e770161504c2JmltdHM9MTc3OTY2NzIwMA&ptn=3&ver=2&hsh=4&fclid=1a1425e1-d3dd-68db-31fd-3285d27169bf&u=a1aHR0cDovL2dvLm1pY3Jvc29mdC5jb20vZndsaW5rLz9MaW5rSWQ9NTIxODM5&ntb=1
+        - listitem [ref=e51]:
+          - link "Términos" [ref=e52] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=bbb98ce2f655762cdf0183a6d5676033cd9023a1b26dd1c27a4b754688e1029aJmltdHM9MTc3OTY2NzIwMA&ptn=3&ver=2&hsh=4&fclid=1a1425e1-d3dd-68db-31fd-3285d27169bf&u=a1aHR0cDovL2dvLm1pY3Jvc29mdC5jb20vZndsaW5rLz9MaW5rSUQ9MjQ2MzM4&ntb=1

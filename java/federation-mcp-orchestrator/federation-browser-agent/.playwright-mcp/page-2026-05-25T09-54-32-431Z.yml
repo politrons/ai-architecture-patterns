@@ -1,0 +1,308 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - menu [ref=e6]:
+        - listitem [ref=e7]:
+          - link "Tutorials" [ref=e8] [cursor=pointer]:
+            - /url: "#"
+            - img "Tutorials"
+        - listitem [ref=e9]:
+          - link "The Baeldung Logo" [ref=e10] [cursor=pointer]:
+            - /url: /
+            - img "The Baeldung Logo" [ref=e11]
+        - listitem [ref=e12]:
+          - link "Start Here" [ref=e13] [cursor=pointer]:
+            - /url: /start-here
+        - listitem [ref=e14]:
+          - link "Spring Courses ▼" [ref=e15] [cursor=pointer]:
+            - /url: javascript:void(0)
+        - listitem [ref=e16]:
+          - link "Java Courses ▼" [ref=e17] [cursor=pointer]:
+            - /url: javascript:void(0)
+        - listitem [ref=e18]:
+          - link "Pricing" [ref=e19] [cursor=pointer]:
+            - /url: /pricing
+        - listitem [ref=e20]:
+          - link "About ▼" [ref=e21] [cursor=pointer]:
+            - /url: javascript:void(0)
+        - listitem [ref=e22]:
+          - link "RSS" [ref=e23] [cursor=pointer]:
+            - /url: /feed
+            - img "RSS"
+        - listitem [ref=e24]:
+          - link "Pro" [ref=e25] [cursor=pointer]:
+            - /url: /members/
+            - img
+        - listitem [ref=e26]:
+          - link "search" [ref=e27] [cursor=pointer]:
+            - /url: "#search"
+            - img "search"
+    - generic [ref=e30]:
+      - main [ref=e31]:
+        - article [ref=e32]:
+          - generic [ref=e34]:
+            - heading "Bubble Sort in Java" [level=1] [ref=e35]
+            - paragraph [ref=e39]: "Last updated: January 8, 2024"
+            - generic [ref=e40]:
+              - generic [ref=e41]:
+                - generic [ref=e42]:
+                  - generic [ref=e43]: "Written by:"
+                  - link "baeldung" [ref=e45] [cursor=pointer]:
+                    - /url: https://www.baeldung.com/author/baeldung
+                - generic [ref=e46]:
+                  - generic [ref=e47]: "Reviewed by:"
+                  - link "Michal Aibin" [ref=e49] [cursor=pointer]:
+                    - /url: https://www.baeldung.com/editor/michal-author
+              - generic [ref=e50]:
+                - list [ref=e51]:
+                  - listitem [ref=e52]:
+                    - link "Algorithms" [ref=e53] [cursor=pointer]:
+                      - /url: https://www.baeldung.com/category/algorithms
+                - list [ref=e54]:
+                  - listitem [ref=e55]:
+                    - link "Sorting" [ref=e56] [cursor=pointer]:
+                      - /url: https://www.baeldung.com/tag/sorting
+            - generic [ref=e57]:
+              - generic [ref=e58]: Learn in
+              - list [ref=e59]:
+                - listitem [ref=e60]:
+                  - link "Kotlin" [ref=e61] [cursor=pointer]:
+                    - /url: https://www.baeldung.com/kotlin/bubble-sort
+          - generic [ref=e62]:
+            - heading "1. Introduction" [level=2] [ref=e63]:
+              - strong [ref=e64]: 1. Introduction
+              - link [ref=e65] [cursor=pointer]:
+                - /url: "#introduction"
+                - img [ref=e66]
+            - paragraph [ref=e69]: In this quick article, we’ll explore the Bubble Sort algorithm in detail, focusing on a Java implementation.
+            - paragraph [ref=e70]:
+              - text: This is one of the most straightforward sorting algorithms;
+              - strong [ref=e71]: the core idea is to
+              - strong [ref=e72]: keep swapping adjacent elements
+              - text: of an array if they are in an incorrect order until the collection is sorted.
+            - paragraph [ref=e73]: Small items “bubble” to the top of the list as we iterate the data structure. Hence, the technique is known as bubble sort.
+            - paragraph [ref=e74]: As sorting is performed by swapping, we can say it performs in-place sorting.
+            - paragraph [ref=e75]:
+              - text: Also,
+              - strong [ref=e76]: if two elements have same values, resulting data will have their order preserved
+              - text: – which makes it
+              - link "a stable sort" [ref=e77] [cursor=pointer]:
+                - /url: /cs/stable-sorting-algorithms
+              - text: .
+            - heading "2. Methodology" [level=2] [ref=e80]:
+              - strong [ref=e81]: 2. Methodology
+              - link [ref=e82] [cursor=pointer]:
+                - /url: "#methodology"
+                - img [ref=e83]
+            - paragraph [ref=e86]:
+              - text: As mentioned earlier, to sort an array, we iterate through it while comparing adjacent elements, and swapping them if necessary. For an array of size
+              - emphasis [ref=e87]: "n"
+              - text: ", we perform"
+              - emphasis [ref=e88]: n-1
+              - text: such iterations.
+            - paragraph [ref=e89]: "Let’s take up an example to understand the methodology. We’d like to sort the array in the ascending order:"
+            - paragraph [ref=e90]: 4 2 1 6 3 5
+            - paragraph [ref=e91]: "We start the first iteration by comparing 4 and 2; they are definitely not in the proper order. Swapping would result in:"
+            - paragraph [ref=e92]:
+              - strong [ref=e93]: "[2 4]"
+              - text: 1 6 3 5
+            - paragraph [ref=e96]: "Now, repeating the same for 4 and 1:"
+            - paragraph [ref=e97]:
+              - text: "2"
+              - strong [ref=e98]: "[1"
+              - strong [ref=e99]: 4]
+              - text: 6 3 5
+            - paragraph [ref=e100]: "We keep doing it until the end:"
+            - paragraph [ref=e101]:
+              - text: 2 1 [
+              - strong [ref=e102]: 4 6]
+              - text: 3 5
+            - paragraph [ref=e103]:
+              - text: 2 1 4
+              - strong [ref=e104]: "[3"
+              - strong [ref=e105]: 6]
+              - text: "5"
+            - paragraph [ref=e108]:
+              - text: 2 1 4 3
+              - strong [ref=e109]: "[5 6]"
+            - paragraph [ref=e110]: As we can see, at the end of the first iteration, we got the last element at its rightful place. Now, all we need to do is repeat the same procedure in further iterations. Except, we exclude the elements which are already sorted.
+            - paragraph [ref=e111]:
+              - text: In the second iteration, we’ll iterate through entire array except for the last element. Similarly, for 3rd iteration, we omit last 2 elements. In general, for k-th iteration, we iterate till index
+              - emphasis [ref=e112]: n-k
+              - text: (excluded). At the end of
+              - emphasis [ref=e113]: n-1
+              - text: iterations, we’ll get the sorted array.
+            - paragraph [ref=e114]: Now that in you understand the technique, let’s dive into the implementation.
+            - heading "3. Implementation" [level=2] [ref=e115]:
+              - strong [ref=e116]: 3. Implementation
+              - link [ref=e117] [cursor=pointer]:
+                - /url: "#implementation"
+                - img [ref=e118]
+            - paragraph [ref=e121]: "Let’s implement the sorting for the example array we discussed using the Java 8 approach:"
+            - generic [ref=e122]:
+              - code [ref=e123]: "void bubbleSort(Integer[] arr) { int n = arr.length; IntStream.range(0, n - 1) .flatMap(i -> IntStream.range(1, n - i)) .forEach(j -> { if (arr[j - 1] > arr[j]) { int temp = arr[j]; arr[j] = arr[j - 1]; arr[j - 1] = temp; } }); }"
+              - button "Copy" [ref=e124]
+            - paragraph [ref=e125]: "And a quick JUnit test for the algorithm:"
+            - generic [ref=e126]:
+              - code [ref=e127]: "@Test void whenSortedWithBubbleSort_thenGetSortedArray() { Integer[] array = { 2, 1, 4, 6, 3, 5 }; Integer[] sortedArray = { 1, 2, 3, 4, 5, 6 }; BubbleSort bubbleSort = new BubbleSort(); bubbleSort.bubbleSort(array); assertArrayEquals(array, sortedArray); }"
+              - button "Copy" [ref=e128]
+            - heading "4. Complexity and Optimization" [level=2] [ref=e129]:
+              - strong [ref=e130]: 4. Complexity and Optimization
+              - link [ref=e131] [cursor=pointer]:
+                - /url: "#complexity-and-optimization"
+                - img [ref=e132]
+            - paragraph [ref=e135]:
+              - text: As we can see,
+              - strong [ref=e136]: for the average and the worst case
+              - text: ","
+              - strong [ref=e137]: the time complexity is
+              - strong [ref=e138]: O(n^2)
+              - text: .
+            - paragraph [ref=e139]:
+              - text: In addition,
+              - strong [ref=e140]: the space complexity
+              - text: ", even in the worst scenario,"
+              - strong [ref=e141]: is O(1) as Bubble sort algorithm doesn’t require any extra memory
+              - text: and the sorting takes place in the original array.
+            - paragraph [ref=e142]:
+              - text: By analyzing the solution carefully, we can see that
+              - strong [ref=e143]: if no swaps are found in an iteration, we don’t need to iterate further
+              - text: .
+            - paragraph [ref=e144]: "In case of the example discussed earlier, after the 2nd iteration, we get:"
+            - paragraph [ref=e145]: 1 2 3 4 5 6
+            - paragraph [ref=e146]: In the third iteration, we don’t need to swap any pair of adjacent elements. So we can skip all remaining iterations.
+            - paragraph [ref=e147]:
+              - text: In case of a sorted array, swapping won’t be needed in the first iteration itself – which means we can stop the execution. This is the best case scenario and the
+              - strong [ref=e148]: time complexity of the algorithm is O(n)
+              - text: .
+            - paragraph [ref=e149]: Now, let’s implement the optimized solution.
+            - generic [ref=e150]:
+              - code [ref=e151]: "public void optimizedBubbleSort(Integer[] arr) { int i = 0, n = arr.length; boolean swapNeeded = true; while (i < n - 1 && swapNeeded) { swapNeeded = false; for (int j = 1; j < n - i; j++) { if (arr[j - 1] > arr[j]) { int temp = arr[j - 1]; arr[j - 1] = arr[j]; arr[j] = temp; swapNeeded = true; } } if(!swapNeeded) { break; } i++; } }"
+              - button "Copy" [ref=e152]
+            - paragraph [ref=e153]: "Let’s check the output for the optimized algorithm:"
+            - generic [ref=e154]:
+              - code [ref=e155]: "@Test void givenIntegerArray_whenSortedWithOptimizedBubbleSort_thenGetSortedArray() { Integer[] array = { 2, 1, 4, 6, 3, 5 }; Integer[] sortedArray = { 1, 2, 3, 4, 5, 6 }; BubbleSort bubbleSort = new BubbleSort(); bubbleSort.optimizedBubbleSort(array); assertArrayEquals(array, sortedArray); }"
+              - button "Copy" [ref=e156]
+            - heading "5. Conclusion" [level=2] [ref=e157]:
+              - strong [ref=e158]: 5. Conclusion
+              - link [ref=e159] [cursor=pointer]:
+                - /url: "#conclusion"
+                - img [ref=e160]
+            - paragraph [ref=e163]: "In this tutorial, we saw how Bubble Sort works, and it’s implementation in Java. We also saw how it can be optimized. To summarize, it’s an in-place stable algorithm, with time complexity:"
+            - list [ref=e164]:
+              - listitem [ref=e165]: "Worst and Average case: O(n*n), when the array is in reverse order"
+              - listitem [ref=e166]: "Best case: O(n), when the array is already sorted"
+            - paragraph [ref=e167]: The algorithm is popular in computer graphics, due to its capability to detect some small errors in sorting. For example, in an almost sorted array, only two elements need to be swapped, to get a completely sorted array. Bubble Sort can fix such errors (ie. sort this array) in linear time.
+            - generic [ref=e168]:
+              - text: The code backing this article is available on GitHub. Once you're
+              - strong [ref=e169]:
+                - text: logged in as a
+                - link "Baeldung Pro Member" [ref=e170] [cursor=pointer]:
+                  - /url: /members/
+              - text: ", start learning and coding on the project."
+        - list
+      - complementary [ref=e173]
+    - contentinfo [ref=e187]:
+      - generic [ref=e190]:
+        - img "The Baeldung logo" [ref=e192]
+        - generic [ref=e193]:
+          - generic [ref=e194]:
+            - heading "Courses" [level=4] [ref=e195]
+            - list [ref=e196]:
+              - listitem [ref=e197]:
+                - link "All Courses" [ref=e198] [cursor=pointer]:
+                  - /url: /courses/all-courses
+              - listitem [ref=e199]:
+                - link "Baeldung All Access" [ref=e200] [cursor=pointer]:
+                  - /url: /courses/all-access
+              - listitem [ref=e201]:
+                - link "Baeldung All Team Access" [ref=e202] [cursor=pointer]:
+                  - /url: /courses/all-access-team
+              - listitem [ref=e203]:
+                - link "Login Course Platform" [ref=e204] [cursor=pointer]:
+                  - /url: https://www.baeldung.com/members/account
+          - generic [ref=e205]:
+            - heading "Series" [level=4] [ref=e206]
+            - list [ref=e207]:
+              - listitem [ref=e208]:
+                - link "Java “Back to Basics” Tutorial" [ref=e209] [cursor=pointer]:
+                  - /url: /java-tutorial
+              - listitem [ref=e210]:
+                - link "Learn Spring Boot Series" [ref=e211] [cursor=pointer]:
+                  - /url: /spring-boot
+              - listitem [ref=e212]:
+                - link "Spring Tutorial" [ref=e213] [cursor=pointer]:
+                  - /url: /spring-tutorial
+              - listitem [ref=e214]:
+                - link "Get Started with Java" [ref=e215] [cursor=pointer]:
+                  - /url: /get-started-with-java-series
+              - listitem [ref=e216]:
+                - link "Spring Framework Introduction" [ref=e217] [cursor=pointer]:
+                  - /url: /spring-intro
+              - listitem [ref=e218]:
+                - link "All About String in Java" [ref=e219] [cursor=pointer]:
+                  - /url: /java-string
+              - listitem [ref=e220]:
+                - link "Security with Spring" [ref=e221] [cursor=pointer]:
+                  - /url: /security-spring
+          - generic [ref=e222]:
+            - heading "About" [level=4] [ref=e223]
+            - list [ref=e224]:
+              - listitem [ref=e225]:
+                - link "About Baeldung" [ref=e226] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=e227]:
+                - link "The Full Archive" [ref=e228] [cursor=pointer]:
+                  - /url: /full_archive
+              - listitem [ref=e229]:
+                - link "Editors" [ref=e230] [cursor=pointer]:
+                  - /url: /editors
+              - listitem [ref=e231]:
+                - link "Our Partners" [ref=e232] [cursor=pointer]:
+                  - /url: /partners/
+              - listitem [ref=e233]:
+                - link "Partner with Baeldung" [ref=e234] [cursor=pointer]:
+                  - /url: /partners/work-with-us
+              - listitem [ref=e235]:
+                - link "eBooks" [ref=e236] [cursor=pointer]:
+                  - /url: /library/
+              - listitem [ref=e237]:
+                - link "FAQ" [ref=e238] [cursor=pointer]:
+                  - /url: /library/faq
+              - listitem [ref=e239]:
+                - link "Baeldung Pro" [ref=e240] [cursor=pointer]:
+                  - /url: /members/
+                  - img [ref=e241]
+                  - text: Baeldung Pro
+        - generic [ref=e242]:
+          - list [ref=e244]:
+            - listitem [ref=e245]:
+              - link "Terms of Service" [ref=e246] [cursor=pointer]:
+                - /url: /terms-of-service
+            - listitem [ref=e247]:
+              - link "Privacy Policy" [ref=e248] [cursor=pointer]:
+                - /url: /privacy-policy
+            - listitem [ref=e249]:
+              - link "Company Info" [ref=e250] [cursor=pointer]:
+                - /url: /baeldung-company-info
+            - listitem [ref=e251]:
+              - link "Contact" [ref=e252] [cursor=pointer]:
+                - /url: /contact
+          - button "Privacy Manager" [ref=e255] [cursor=pointer]
+  - dialog "SP Consent Message" [ref=e256]:
+    - iframe [active] [ref=e257]:
+      - generic [ref=f43e4]:
+        - generic [ref=f43e6]:
+          - paragraph [ref=f43e7]: We value your privacy
+          - paragraph [ref=f43e8]:
+            - text: We and our partners use cookies to personalize content, serve targeted ads, and analyze site traffic. You can accept, reject, or customize your choices by clicking 'Manage My Choices'.
+            - paragraph
+            - paragraph [ref=f43e9]
+            - paragraph [ref=f43e10]:
+              - text: Our
+              - link "1618 technology partners" [ref=f43e11] [cursor=pointer]:
+                - /url: "#"
+              - text: are seeking your consent for their own data processing purposes.
+        - button "Accept" [ref=f43e14] [cursor=pointer]
+        - button "Reject All" [ref=f43e16] [cursor=pointer]
+        - button "Manage My Choices" [ref=f43e18] [cursor=pointer]

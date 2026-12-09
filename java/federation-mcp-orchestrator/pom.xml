@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.example</groupId>
+        <artifactId>AIJavaPatterns</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>federation-agent-orchestrator</artifactId>
+    <packaging>pom</packaging>
+    <name>federation-agent-orchestrator</name>
+    <description>Federated multi-agent orchestration platform with Spring Boot and local LLMs.</description>
+
+    <modules>
+        <module>federation-browser-agent</module>
+        <module>federation-filesystem-agent</module>
+        <module>federation-github-agent</module>
+        <module>federation-orchestrator-agent</module>
+    </modules>
+</project>

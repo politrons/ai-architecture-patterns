@@ -1,0 +1,67 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - link "Home" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]: Home
+      - link "Whiteboard" [ref=e7] [cursor=pointer]:
+        - /url: /whiteboard.htm
+        - generic [ref=e8]: Whiteboard
+      - link "Graphing Calculator" [ref=e9] [cursor=pointer]:
+        - /url: /online_graphing_calculator.htm
+        - generic [ref=e10]: Graphing Calculator
+      - link "Online Compilers" [ref=e11] [cursor=pointer]:
+        - /url: /codingground.htm
+        - generic [ref=e12]: Online Compilers
+      - link "Articles" [ref=e13] [cursor=pointer]:
+        - /url: /articles/index.php
+        - generic [ref=e14]: Articles
+      - link "Tools" [ref=e15] [cursor=pointer]:
+        - /url: /online_dev_tools.htm
+        - generic [ref=e16]: Tools
+    - generic [ref=e17]:
+      - link "Facebook" [ref=e18] [cursor=pointer]:
+        - /url: https://www.facebook.com/tutorialspointindia
+      - link "X" [ref=e19] [cursor=pointer]:
+        - /url: https://x.com/tutorialspoint
+      - link "YouTube" [ref=e20] [cursor=pointer]:
+        - /url: https://www.youtube.com/channel/UCVLbzhxVTiTLiVKeGV7WEBg
+      - link "LinkedIn" [ref=e21] [cursor=pointer]:
+        - /url: https://www.linkedin.com/company/tutorialspoint/
+      - link "Instagram" [ref=e22] [cursor=pointer]:
+        - /url: https://www.instagram.com/tutorialspoint_/
+  - banner [ref=e23]:
+    - generic [ref=e24]:
+      - generic [ref=e25]:
+        - link "Tutorials point" [ref=e26] [cursor=pointer]:
+          - /url: https://www.tutorialspoint.com
+          - img [ref=e27]
+        - button "Categories" [ref=e46] [cursor=pointer]:
+          - generic [ref=e47]: Categories
+      - generic [ref=e48]:
+        - link "Tutorials" [ref=e49] [cursor=pointer]:
+          - /url: /tutorialslibrary.htm
+          - text: Tutorials
+        - link "Courses" [ref=e50] [cursor=pointer]:
+          - /url: https://market.tutorialspoint.com/index.asp
+          - text: Courses
+        - link "Jobs" [ref=e51] [cursor=pointer]:
+          - /url: /jobs/index.htm
+          - text: Jobs
+        - link "Login" [ref=e52] [cursor=pointer]:
+          - /url: https://market.tutorialspoint.com/login.jsp
+  - generic [ref=e53]:
+    - generic [ref=e54]: "404"
+    - heading "Page Not Found" [level=1] [ref=e55]
+    - paragraph [ref=e56]: The page you're looking for doesn't exist or has been moved.
+    - link "Go to Homepage" [ref=e57] [cursor=pointer]:
+      - /url: /
+      - img [ref=e58]
+      - text: Go to Homepage
+    - generic [ref=e61]:
+      - link "Articles" [ref=e62] [cursor=pointer]:
+        - /url: /articles/index.php
+      - link "Tutorials" [ref=e63] [cursor=pointer]:
+        - /url: /tutorialslibrary.htm
+      - link "Online Compilers" [ref=e64] [cursor=pointer]:
+        - /url: /codingground.htm

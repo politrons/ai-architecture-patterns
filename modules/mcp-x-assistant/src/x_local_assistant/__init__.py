@@ -1,0 +1,1 @@
+"""Local X assistant package."""

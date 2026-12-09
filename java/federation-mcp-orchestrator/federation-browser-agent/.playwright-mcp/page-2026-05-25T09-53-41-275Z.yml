@@ -1,0 +1,396 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "Skip to main content" [ref=e3] [cursor=pointer]:
+      - /url: "#content"
+    - generic [ref=e4]:
+      - link "Stack Overflow" [ref=e5] [cursor=pointer]:
+        - /url: https://stackoverflow.com
+        - img [ref=e6]
+      - link "About" [ref=e8] [cursor=pointer]:
+        - /url: https://stackoverflow.co/
+        - generic [ref=e9]: About
+      - button "Products" [ref=e10] [cursor=pointer]:
+        - generic [ref=e11]: Products
+      - link "For Teams" [ref=e12] [cursor=pointer]:
+        - /url: https://stackoverflow.co/internal/
+        - generic [ref=e13]: For Teams
+      - search [ref=e14]:
+        - generic [ref=e15]:
+          - combobox "Search" [ref=e16]: "[java] [sorting] [bubble]"
+          - img
+      - navigation "Topbar" [ref=e17]:
+        - list [ref=e18]:
+          - listitem [ref=e19]:
+            - link "Help Center and other resources" [ref=e20] [cursor=pointer]:
+              - /url: /help
+              - img [ref=e21]
+          - listitem [ref=e23]:
+            - link "Site switcher" [ref=e24] [cursor=pointer]:
+              - /url: https://stackexchange.com
+              - img [ref=e25]
+          - listitem
+          - listitem
+          - listitem [ref=e27]:
+            - link "Log in" [ref=e28] [cursor=pointer]:
+              - /url: https://stackoverflow.com/users/login?ssrc=head&returnurl=https%3a%2f%2fstackoverflow.com%2fquestions%2ftagged%2fjava%2520sorting%2520bubble%3ftab%3dNewest
+          - listitem [ref=e29]:
+            - link "Sign up" [ref=e30] [cursor=pointer]:
+              - /url: https://stackoverflow.com/users/signup?ssrc=head&returnurl=https%3a%2f%2fstackoverflow.com%2fquestions%2ftagged%2fjava%2520sorting%2520bubble%3ftab%3dNewest
+  - generic [ref=e31]:
+    - navigation "Primary" [ref=e34]:
+      - list [ref=e35]:
+        - listitem [ref=e36]:
+          - list [ref=e37]:
+            - listitem [ref=e38]:
+              - link "Home" [ref=e39] [cursor=pointer]:
+                - /url: /
+                - generic [ref=e40]:
+                  - img [ref=e41]
+                  - generic [ref=e43]: Home
+            - listitem [ref=e44]:
+              - link "Questions" [ref=e45] [cursor=pointer]:
+                - /url: /questions
+                - generic [ref=e46]:
+                  - img [ref=e47]
+                  - generic [ref=e49]: Questions
+            - listitem [ref=e50]:
+              - link "AI Assist" [ref=e51] [cursor=pointer]:
+                - /url: https://stackoverflow.com/ai-assist
+                - generic [ref=e52]:
+                  - img [ref=e54]
+                  - generic [ref=e56]: AI Assist
+            - listitem [ref=e57]:
+              - link "Tags" [ref=e58] [cursor=pointer]:
+                - /url: /tags
+                - generic [ref=e59]:
+                  - img [ref=e60]
+                  - generic [ref=e63]: Tags
+            - listitem [ref=e64]
+            - listitem [ref=e65]:
+              - link "Challenges" [ref=e66] [cursor=pointer]:
+                - /url: /beta/challenges
+                - generic [ref=e67]:
+                  - img [ref=e68]
+                  - generic [ref=e70]: Challenges
+            - listitem [ref=e71]:
+              - link "Chat" [expanded] [ref=e72] [cursor=pointer]:
+                - /url: https://chat.stackoverflow.com/?tab=explore
+                - img [ref=e75]
+                - generic [ref=e80]: Chat
+            - listitem [ref=e81]:
+              - link "Articles" [ref=e82] [cursor=pointer]:
+                - /url: https://stackoverflow.blog/contributed?utm_medium=referral&utm_source=stackoverflow-community&utm_campaign=so-blog&utm_content=experiment-articles
+                - generic [ref=e83]:
+                  - img [ref=e84]
+                  - generic [ref=e87]: Articles
+            - listitem [ref=e88]:
+              - link "Users" [ref=e89] [cursor=pointer]:
+                - /url: /users
+                - generic [ref=e90]:
+                  - img [ref=e91]
+                  - generic [ref=e93]: Users
+            - listitem [ref=e94]
+            - listitem [ref=e95]:
+              - link "Companies" [ref=e96] [cursor=pointer]:
+                - /url: https://stackoverflow.com/jobs/companies?so_medium=stackoverflow&so_source=SiteNav
+                - generic [ref=e97]:
+                  - img [ref=e98]
+                  - generic [ref=e100]: Companies
+            - listitem [ref=e101]:
+              - button "Collectives" [ref=e103] [cursor=pointer]:
+                - generic [ref=e104]: Collectives
+                - img [ref=e106]
+            - listitem [ref=e108]:
+              - paragraph [ref=e109]:
+                - text: Communities for your favorite technologies.
+                - link "Explore all Collectives" [ref=e110] [cursor=pointer]:
+                  - /url: /collectives-all
+        - listitem [ref=e111]:
+          - generic [ref=e112]: Stack Internal
+          - generic [ref=e113]:
+            - img [ref=e114]
+            - paragraph [ref=e128]:
+              - text: Stack Overflow for Teams is now called
+              - strong [ref=e129]: Stack Internal
+              - text: . Bring the best of human thought and AI automation together at your work.
+            - link "Try for free" [ref=e130] [cursor=pointer]:
+              - /url: https://stackoverflowteams.com/teams/create/free/?utm_medium=referral&utm_source=stackoverflow-community&utm_campaign=side-bar&utm_content=explore-teams
+            - link "Learn more" [ref=e131] [cursor=pointer]:
+              - /url: https://stackoverflow.co/internal/?utm_medium=referral&utm_source=stackoverflow-community&utm_campaign=side-bar&utm_content=explore-teams
+    - generic [ref=e132]:
+      - generic [ref=e133]:
+        - generic [ref=e134]:
+          - heading "All Questions" [level=1] [ref=e136]
+          - link "Ask Question" [ref=e138] [cursor=pointer]:
+            - /url: /questions/ask
+        - generic [ref=e139]:
+          - text: Tagged with
+          - link "show questions tagged 'java'" [ref=e140] [cursor=pointer]:
+            - /url: /questions/tagged/java
+            - text: java
+          - link "show questions tagged 'sorting'" [ref=e141] [cursor=pointer]:
+            - /url: /questions/tagged/sorting
+            - text: sorting
+          - link "show questions tagged 'bubble'" [ref=e142] [cursor=pointer]:
+            - /url: /questions/tagged/bubble
+            - text: bubble
+        - generic [ref=e144]:
+          - generic [ref=e145]: 0 questions
+          - generic [ref=e147]:
+            - generic [ref=e148]:
+              - link "Newest" [ref=e149] [cursor=pointer]:
+                - /url: /questions/tagged/java%20sorting%20bubble?tab=Newest
+                - generic [ref=e150]: Newest
+              - link "Active" [ref=e151] [cursor=pointer]:
+                - /url: /questions/tagged/java%20sorting%20bubble?tab=Active
+                - generic [ref=e152]: Active
+              - link "Bountied" [ref=e153] [cursor=pointer]:
+                - /url: /questions/tagged/java%20sorting%20bubble?tab=Bounties
+                - generic [ref=e154]: Bountied
+              - link "Unanswered" [ref=e155] [cursor=pointer]:
+                - /url: /questions/tagged/java%20sorting%20bubble?tab=Unanswered
+                - generic [ref=e156]: Unanswered
+              - button "More" [ref=e157] [cursor=pointer]:
+                - generic [ref=e158]: More
+            - button "Filter" [ref=e160] [cursor=pointer]:
+              - img [ref=e161]
+              - text: Filter
+        - generic [ref=e165]:
+          - text: There are no questions tagged
+          - link "show questions tagged 'bubble'" [ref=e166] [cursor=pointer]:
+            - /url: /questions/tagged/bubble
+            - text: bubble
+          - text: .
+          - link "View available tags for this site." [ref=e167] [cursor=pointer]:
+            - /url: /tags
+      - generic [ref=e168]:
+        - list [ref=e170]:
+          - listitem [ref=e171]: The Overflow Blog
+          - listitem [ref=e172]:
+            - img [ref=e174]
+            - link "Breaking your AI storage bottlenecks" [ref=e178] [cursor=pointer]:
+              - /url: https://stackoverflow.blog/2026/05/22/breaking-your-ai-storage-bottlenecks/?cb=1
+          - listitem [ref=e179]:
+            - img [ref=e181]
+            - 'link "Dispatches from O''Reilly: The accidental orchestrator" [ref=e185] [cursor=pointer]':
+              - /url: https://stackoverflow.blog/2026/05/22/dispatches-from-o-reilly-the-accidental-orchestrator/?cb=1
+          - listitem [ref=e186]: Featured on Meta
+          - listitem [ref=e187]:
+            - generic "Meta Stack Exchange" [ref=e189]
+            - link "(Almost) One year of Challenges" [ref=e191] [cursor=pointer]:
+              - /url: https://meta.stackexchange.com/questions/418261/almost-one-year-of-challenges?cb=1
+          - listitem [ref=e192]:
+            - generic "Meta Stack Overflow" [ref=e194]
+            - 'link "Policy: Generative AI (e.g., ChatGPT) is banned" [ref=e196] [cursor=pointer]':
+              - /url: https://meta.stackoverflow.com/questions/421831/policy-generative-ai-e-g-chatgpt-is-banned?cb=1
+        - generic [ref=e198]:
+          - heading "Hot Network Questions" [level=4] [ref=e199]:
+            - link "Hot Network Questions" [ref=e200] [cursor=pointer]:
+              - /url: https://stackexchange.com/questions?tab=hot
+          - list [ref=e201]:
+            - listitem [ref=e202]:
+              - generic "Physics Stack Exchange" [ref=e203]
+              - link "Similarity between Triple product and baryon singlet color wave function?" [ref=e204] [cursor=pointer]:
+                - /url: https://physics.stackexchange.com/questions/872586/similarity-between-triple-product-and-baryon-singlet-color-wave-function
+            - listitem [ref=e205]:
+              - generic "TeX - LaTeX Stack Exchange" [ref=e206]
+              - 'link "Sequence of functions: easing package" [ref=e207] [cursor=pointer]':
+                - /url: https://tex.stackexchange.com/questions/763046/sequence-of-functions-easing-package
+            - listitem [ref=e208]:
+              - generic "English Language & Usage Stack Exchange" [ref=e209]
+              - link "What's the deeper reason behind the distinction of coordination and subordination?" [ref=e210] [cursor=pointer]:
+                - /url: https://english.stackexchange.com/questions/639797/whats-the-deeper-reason-behind-the-distinction-of-coordination-and-subordinatio
+            - listitem [ref=e211]:
+              - generic "Science Fiction & Fantasy Stack Exchange" [ref=e212]
+              - link "A woman travels to an asteroid to investigate an alien artifact" [ref=e213] [cursor=pointer]:
+                - /url: https://scifi.stackexchange.com/questions/304572/a-woman-travels-to-an-asteroid-to-investigate-an-alien-artifact
+            - listitem [ref=e214]:
+              - generic "Role-playing Games Stack Exchange" [ref=e215]
+              - link "What can I do after jumping and before falling back down?" [ref=e216] [cursor=pointer]:
+                - /url: https://rpg.stackexchange.com/questions/219396/what-can-i-do-after-jumping-and-before-falling-back-down
+            - listitem [ref=e217]:
+              - generic "Unix & Linux Stack Exchange" [ref=e218]
+              - 'link "Convert ''classical installs'' from tar files, like: \"tar xvf t1.tar -C /opt\" or \"tar xvf t2.tar -C /tmp && cd /tmp/t2 && ./install.sh\" to deb packages" [ref=e219] [cursor=pointer]':
+                - /url: https://unix.stackexchange.com/questions/806119/convert-classical-installs-from-tar-files-like-tar-xvf-t1-tar-c-opt-or
+            - listitem [ref=e220]:
+              - generic "Home Improvement Stack Exchange" [ref=e221]
+              - link "Intended purpose of scaffolding jack screw without base plate?" [ref=e222] [cursor=pointer]:
+                - /url: https://diy.stackexchange.com/questions/330641/intended-purpose-of-scaffolding-jack-screw-without-base-plate
+            - listitem [ref=e223]:
+              - generic "Game Development Stack Exchange" [ref=e224]
+              - link "Why right-clicking on the map in an RPG-Maker tutorial looks like this?" [ref=e225] [cursor=pointer]:
+                - /url: https://gamedev.stackexchange.com/questions/217256/why-right-clicking-on-the-map-in-an-rpg-maker-tutorial-looks-like-this
+            - listitem [ref=e226]:
+              - generic "Blender Stack Exchange" [ref=e227]
+              - link "Is there a way to Boolean union several objects at once?" [ref=e228] [cursor=pointer]:
+                - /url: https://blender.stackexchange.com/questions/346841/is-there-a-way-to-boolean-union-several-objects-at-once
+            - listitem [ref=e229]:
+              - generic "Mathematics Stack Exchange" [ref=e230]
+              - link "Prove a set of rational numbers is dense" [ref=e231] [cursor=pointer]:
+                - /url: https://math.stackexchange.com/questions/5138116/prove-a-set-of-rational-numbers-is-dense
+            - listitem [ref=e232]:
+              - generic "Mathematics Stack Exchange" [ref=e233]
+              - link "Homotopy type of a sphere union a punctured disk" [ref=e234] [cursor=pointer]:
+                - /url: https://math.stackexchange.com/questions/5138139/homotopy-type-of-a-sphere-union-a-punctured-disk
+            - listitem [ref=e235]:
+              - generic "MathOverflow" [ref=e236]
+              - link "Incentivizing mathematics in an era of AI-accelerated proof abundance" [ref=e237] [cursor=pointer]:
+                - /url: https://mathoverflow.net/questions/511562/incentivizing-mathematics-in-an-era-of-ai-accelerated-proof-abundance
+          - link "more hot questions" [ref=e238] [cursor=pointer]:
+            - /url: "#"
+        - link "Newest java sorting bubble questions feed" [ref=e240] [cursor=pointer]:
+          - /url: /feeds/tag?tagnames=java%20sorting%20bubble&sort=newest
+          - img [ref=e241]
+          - text: Newest java sorting bubble questions feed
+  - contentinfo [ref=e243]:
+    - generic [ref=e244]:
+      - link "Stack Overflow" [ref=e246] [cursor=pointer]:
+        - /url: https://stackoverflow.com
+        - img [ref=e247]
+      - navigation "Footer" [ref=e249]:
+        - generic [ref=e250]:
+          - heading "Stack Overflow" [level=5] [ref=e251]:
+            - link "Stack Overflow" [ref=e252] [cursor=pointer]:
+              - /url: https://stackoverflow.com
+          - list [ref=e253]:
+            - listitem [ref=e254]:
+              - link "Questions" [ref=e255] [cursor=pointer]:
+                - /url: /questions
+            - listitem [ref=e256]:
+              - link "Help" [ref=e257] [cursor=pointer]:
+                - /url: /help
+            - listitem [ref=e258]:
+              - link "Chat" [ref=e259] [cursor=pointer]:
+                - /url: https://chat.stackoverflow.com/?tab=explore
+        - generic [ref=e260]:
+          - heading "Business" [level=5] [ref=e261]:
+            - link "Business" [ref=e262] [cursor=pointer]:
+              - /url: https://stackoverflow.co/
+          - list [ref=e263]:
+            - listitem [ref=e264]:
+              - link "Stack Internal" [ref=e265] [cursor=pointer]:
+                - /url: https://stackoverflow.co/internal/?utm_medium=referral&utm_source=stackoverflow-community&utm_campaign=footer&utm_content=teams
+            - listitem [ref=e266]:
+              - link "Stack Data Licensing" [ref=e267] [cursor=pointer]:
+                - /url: https://stackoverflow.co/data-licensing/?utm_medium=referral&utm_source=stackoverflow-community&utm_campaign=footer&utm_content=data-licensing
+            - listitem [ref=e268]:
+              - link "Stack Ads" [ref=e269] [cursor=pointer]:
+                - /url: https://stackoverflow.co/advertising/?utm_medium=referral&utm_source=stackoverflow-community&utm_campaign=footer&utm_content=advertising
+        - generic [ref=e270]:
+          - heading "Company" [level=5] [ref=e271]:
+            - link "Company" [ref=e272] [cursor=pointer]:
+              - /url: https://stackoverflow.co/
+          - list [ref=e273]:
+            - listitem [ref=e274]:
+              - link "About" [ref=e275] [cursor=pointer]:
+                - /url: https://stackoverflow.co/
+            - listitem [ref=e276]:
+              - link "Press" [ref=e277] [cursor=pointer]:
+                - /url: https://stackoverflow.co/company/press/
+            - listitem [ref=e278]:
+              - link "Work Here" [ref=e279] [cursor=pointer]:
+                - /url: https://stackoverflow.co/company/work-here/
+            - listitem [ref=e280]:
+              - link "Legal" [ref=e281] [cursor=pointer]:
+                - /url: https://stackoverflow.com/legal
+            - listitem [ref=e282]:
+              - link "Privacy Policy" [ref=e283] [cursor=pointer]:
+                - /url: https://stackoverflow.com/legal/privacy-policy
+            - listitem [ref=e284]:
+              - link "Terms of Service" [ref=e285] [cursor=pointer]:
+                - /url: https://stackoverflow.com/legal/terms-of-service/public
+            - listitem [ref=e286]:
+              - link "Contact Us" [ref=e287] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e288]:
+              - button "Cookie Settings" [ref=e289] [cursor=pointer]
+            - listitem [ref=e290]:
+              - link "Cookie Policy" [ref=e291] [cursor=pointer]:
+                - /url: https://policies.stackoverflow.co/stack-overflow/cookie-policy
+        - generic [ref=e293]:
+          - heading "Stack Exchange Network" [level=5] [ref=e294]:
+            - link "Stack Exchange Network" [ref=e295] [cursor=pointer]:
+              - /url: https://stackexchange.com
+          - list [ref=e296]:
+            - listitem [ref=e297]:
+              - link "Technology" [ref=e298] [cursor=pointer]:
+                - /url: https://stackexchange.com/sites#technology
+            - listitem [ref=e299]:
+              - link "Culture & recreation" [ref=e300] [cursor=pointer]:
+                - /url: https://stackexchange.com/sites#culturerecreation
+            - listitem [ref=e301]:
+              - link "Life & arts" [ref=e302] [cursor=pointer]:
+                - /url: https://stackexchange.com/sites#lifearts
+            - listitem [ref=e303]:
+              - link "Science" [ref=e304] [cursor=pointer]:
+                - /url: https://stackexchange.com/sites#science
+            - listitem [ref=e305]:
+              - link "Professional" [ref=e306] [cursor=pointer]:
+                - /url: https://stackexchange.com/sites#professional
+            - listitem [ref=e307]:
+              - link "Business" [ref=e308] [cursor=pointer]:
+                - /url: https://stackexchange.com/sites#business
+            - listitem [ref=e309]:
+              - link "API" [ref=e310] [cursor=pointer]:
+                - /url: https://api.stackexchange.com/
+            - listitem [ref=e311]:
+              - link "Data" [ref=e312] [cursor=pointer]:
+                - /url: https://data.stackexchange.com/
+      - generic [ref=e313]:
+        - list [ref=e314]:
+          - listitem [ref=e315]:
+            - link "Blog" [ref=e316] [cursor=pointer]:
+              - /url: https://stackoverflow.blog?blb=1
+          - listitem [ref=e317]:
+            - link "Facebook" [ref=e318] [cursor=pointer]:
+              - /url: https://www.facebook.com/officialstackoverflow/
+          - listitem [ref=e319]:
+            - link "Twitter" [ref=e320] [cursor=pointer]:
+              - /url: https://twitter.com/stackoverflow
+          - listitem [ref=e321]:
+            - link "LinkedIn" [ref=e322] [cursor=pointer]:
+              - /url: https://linkedin.com/company/stack-overflow
+          - listitem [ref=e323]:
+            - link "Instagram" [ref=e324] [cursor=pointer]:
+              - /url: https://www.instagram.com/thestackoverflow
+        - paragraph [ref=e325]:
+          - text: Site design / logo © 2026 Stack Exchange Inc; user contributions licensed under
+          - link "CC BY-SA" [ref=e326] [cursor=pointer]:
+            - /url: https://stackoverflow.com/help/licensing
+          - text: . rev 2026.5.18.43150
+  - dialog "We care about your privacy" [ref=e328]:
+    - generic [ref=e329]:
+      - generic [ref=e330]:
+        - generic:
+          - heading "We care about your privacy" [level=2] [ref=e331]
+          - generic [ref=e332]:
+            - text: We and our 271 partners store and access personal data, like browsing data or unique identifiers, on your device. Selecting Accept all enables tracking technologies to support the purposes shown under we and our partners process data to provide. Selecting Necessary cookies only or withdrawing your consent will disable them. If trackers are disabled, some content and ads you see may not be as relevant to you. You can resurface this menu to change your choices or withdraw consent at any time by clicking the Customize settings link on the bottom of the webpage. Your choices will have effect within our Website. For more details, refer to our Privacy Policy.
+            - link "More information about your privacy, opens in a new tab" [ref=e333] [cursor=pointer]:
+              - /url: https://policies.stackoverflow.co/stack-overflow/cookie-policy/
+              - text: Cookie policy
+          - generic [ref=e334]:
+            - heading "We and our partners perform the following based on your settings:" [level=3] [ref=e335]
+            - paragraph [ref=e337]:
+              - text: Use precise geolocation data. Actively scan device characteristics for identification. Understand audiences through statistics or combinations of data from different sources. Store and/or access information on a device. Develop and improve services. Create profiles to personalise content. Use limited data to select advertising. Measure content performance. Measure advertising performance. Use limited data to select content. Create profiles for personalised advertising. Use profiles to select personalised advertising. Use profiles to select personalised content.
+              - link "List of partners (vendors)":
+                - /url: "#"
+        - list [ref=e341]:
+          - listitem [ref=e342]: Use precise geolocation data
+          - listitem [ref=e343]: Actively scan device characteristics for identification
+          - listitem [ref=e344]: Understand audiences through statistics or combinations of data from different sources
+          - listitem [ref=e345]: Store and/or access information on a device
+          - listitem [ref=e346]: Create profiles to personalise content
+          - listitem [ref=e347]: Develop and improve services
+          - listitem [ref=e348]: Use limited data to select advertising
+          - listitem [ref=e349]: Measure content performance
+          - listitem [ref=e350]: Use limited data to select content
+          - listitem [ref=e351]: Measure advertising performance
+          - listitem [ref=e352]: Create profiles for personalised advertising
+          - listitem [ref=e353]: Use profiles to select personalised advertising
+          - listitem [ref=e354]: Use profiles to select personalised content
+          - listitem [ref=e355]: Personalised advertising and content, advertising and content measurement, and audience research
+      - generic [ref=e357]:
+        - generic [ref=e358]:
+          - button "Accept all" [ref=e359] [cursor=pointer]
+          - button "Necessary cookies only" [ref=e360] [cursor=pointer]
+        - button "Customize settings, Opens the preference center dialog" [ref=e361] [cursor=pointer]: Customize settings

@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1570" viewBox="0 0 1600 1570" role="img" aria-labelledby="title description">
+  <title id="title">Kafka Watchmen agent internals</title>
+  <desc id="description">How configuration reaches Fast-Agent and the MCP servers, how tools are exposed, and how an autonomous tick invokes them.</desc>
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2778ad"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c43d3d"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#667381"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4f8f56"/>
+    </marker>
+    <style>
+      text {
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: 0;
+      }
+      .page-title { font-size: 32px; font-weight: 700; fill: #18212b; }
+      .page-subtitle { font-size: 16px; fill: #53606d; }
+      .section-title { font-size: 20px; font-weight: 700; fill: #18212b; }
+      .zone-title { font-size: 13px; font-weight: 700; fill: #3c4854; text-transform: uppercase; }
+      .node-title { font-size: 17px; font-weight: 700; fill: #18212b; }
+      .node-text { font-size: 14px; fill: #455361; }
+      .small-title { font-size: 15px; font-weight: 700; fill: #18212b; }
+      .small-text { font-size: 12px; fill: #53606d; }
+      .code { font-size: 12px; fill: #34414e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .edge-label { font-size: 12px; font-weight: 600; fill: #53606d; }
+      .section { fill: #ffffff; stroke: #cfd6dd; stroke-width: 1.5; }
+      .zone-input { fill: #f2f4f7; stroke: #a3adb8; stroke-width: 1.5; }
+      .zone-config { fill: #eaf4fb; stroke: #77a9cc; stroke-width: 1.5; }
+      .zone-agent { fill: #fff5db; stroke: #d7ad4f; stroke-width: 1.5; }
+      .zone-mcp { fill: #eaf7f3; stroke: #70a99b; stroke-width: 1.5; }
+      .zone-action { fill: #fceded; stroke: #d47a7a; stroke-width: 1.5; }
+      .node { fill: #ffffff; stroke: #9aa6b2; stroke-width: 1.5; }
+      .node-blue { fill: #ffffff; stroke: #2778ad; stroke-width: 2; }
+      .node-gold { fill: #ffffff; stroke: #ba8315; stroke-width: 2; }
+      .node-teal { fill: #ffffff; stroke: #348d78; stroke-width: 2; }
+      .node-red { fill: #ffffff; stroke: #c43d3d; stroke-width: 2; }
+      .node-green { fill: #ffffff; stroke: #4f8f56; stroke-width: 2; }
+      .arrow-blue { fill: none; stroke: #2778ad; stroke-width: 2.5; marker-end: url(#arrow-blue); }
+      .arrow-red { fill: none; stroke: #c43d3d; stroke-width: 2.5; marker-end: url(#arrow-red); }
+      .arrow-gray { fill: none; stroke: #667381; stroke-width: 2; marker-end: url(#arrow-gray); }
+      .arrow-green { fill: none; stroke: #4f8f56; stroke-width: 2.5; marker-end: url(#arrow-green); }
+      .dashed { stroke-dasharray: 7 6; }
+      .lifeline { stroke: #b4bdc6; stroke-width: 1.5; stroke-dasharray: 5 6; }
+      .separator { stroke: #d8dde3; stroke-width: 1; }
+      .badge { fill: #eef1f4; stroke: #c6cdd5; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1570" fill="#f5f7f9"/>
+  <text x="48" y="48" class="page-title">Kafka Watchmen - Agent Internals</text>
+  <text x="48" y="76" class="page-subtitle">Configuration loading, Fast-Agent orchestration, MCP tool discovery, and autonomous invocation</text>
+
+  <!-- Configuration planes -->
+  <rect x="40" y="105" width="1520" height="380" rx="8" class="section"/>
+  <text x="66" y="140" class="section-title">1. Two configuration planes</text>
+
+  <rect x="66" y="162" width="322" height="290" rx="8" class="zone-input"/>
+  <rect x="420" y="162" width="350" height="290" rx="8" class="zone-config"/>
+  <rect x="802" y="162" width="312" height="290" rx="8" class="zone-agent"/>
+  <rect x="1146" y="162" width="388" height="290" rx="8" class="zone-mcp"/>
+
+  <text x="88" y="192" class="zone-title">Configuration sources</text>
+  <text x="442" y="192" class="zone-title">Application config loader</text>
+  <text x="824" y="192" class="zone-title">Fast-Agent config</text>
+  <text x="1168" y="192" class="zone-title">Effective consumers</text>
+
+  <!-- Configuration arrows -->
+  <path d="M 225 256 C 340 256, 340 238, 448 238" class="arrow-blue"/>
+  <path d="M 225 256 C 505 256, 585 223, 830 223" class="arrow-gray"/>
+  <path d="M 366 256 L 448 256" class="arrow-blue"/>
+  <path d="M 225 369 C 505 369, 585 315, 830 315" class="arrow-gray"/>
+  <path d="M 366 369 C 405 369, 410 349, 448 349" class="arrow-blue"/>
+
+  <path d="M 742 316 C 860 316, 1030 235, 1173 235" class="arrow-blue"/>
+  <path d="M 742 332 C 870 332, 1020 327, 1173 327" class="arrow-blue"/>
+  <path d="M 742 349 C 875 349, 1025 419, 1173 419" class="arrow-blue"/>
+  <path d="M 1086 276 C 1125 276, 1132 235, 1173 235" class="arrow-gray"/>
+
+  <!-- Configuration source nodes -->
+  <rect x="88" y="211" width="137" height="90" rx="8" class="node"/>
+  <text x="108" y="241" class="small-title">.env</text>
+  <text x="108" y="266" class="small-text">Secrets and runtime</text>
+  <text x="108" y="286" class="small-text">environment values</text>
+
+  <rect x="239" y="211" width="127" height="90" rx="8" class="node-blue"/>
+  <text x="257" y="241" class="small-title">watchmen.yaml</text>
+  <text x="257" y="266" class="small-text">Kafka, Loki,</text>
+  <text x="257" y="286" class="small-text">detection, email</text>
+
+  <rect x="88" y="324" width="137" height="90" rx="8" class="node-gold"/>
+  <text x="106" y="354" class="small-title">fast-agent.yaml</text>
+  <text x="106" y="379" class="small-text">Model provider and</text>
+  <text x="106" y="399" class="small-text">MCP process commands</text>
+
+  <rect x="239" y="324" width="127" height="90" rx="8" class="node"/>
+  <text x="257" y="354" class="small-title">CLI arguments</text>
+  <text x="257" y="379" class="small-text">Config path, once,</text>
+  <text x="257" y="399" class="small-text">interval, iterations</text>
+
+  <!-- Application loader -->
+  <rect x="448" y="211" width="294" height="203" rx="8" class="node-blue"/>
+  <text x="470" y="243" class="node-title">config.py :: load_config()</text>
+  <line x1="470" y1="260" x2="720" y2="260" class="separator"/>
+  <text x="470" y="289" class="node-text">1. python-dotenv loads .env</text>
+  <text x="470" y="316" class="node-text">2. PyYAML safe_load()</text>
+  <text x="470" y="343" class="node-text">3. Expand ${VAR:default}</text>
+  <text x="470" y="370" class="node-text">4. Validate and coerce types</text>
+  <text x="470" y="397" class="code">-&gt; immutable WatchmenConfig</text>
+
+  <!-- Fast-Agent config -->
+  <rect x="830" y="211" width="256" height="203" rx="8" class="node-gold"/>
+  <text x="852" y="243" class="node-title">FastAgent config_path</text>
+  <line x1="852" y1="260" x2="1064" y2="260" class="separator"/>
+  <text x="852" y="289" class="node-text">Ollama-compatible base URL</text>
+  <text x="852" y="316" class="node-text">Default model and retries</text>
+  <text x="852" y="343" class="node-text">Kafka MCP stdio command</text>
+  <text x="852" y="370" class="node-text">Mail MCP stdio command</text>
+  <text x="852" y="397" class="small-text">Passes KAFKA_WATCHMEN_CONFIG</text>
+
+  <!-- Effective consumers -->
+  <rect x="1173" y="205" width="334" height="61" rx="8" class="node-gold"/>
+  <text x="1193" y="231" class="small-title">app.py / Fast-Agent runtime</text>
+  <text x="1193" y="251" class="small-text">Interval + model + MCP server definitions</text>
+
+  <rect x="1173" y="297" width="334" height="61" rx="8" class="node-teal"/>
+  <text x="1193" y="323" class="small-title">Kafka MCP process</text>
+  <text x="1193" y="343" class="small-text">Reloads WatchmenConfig for every tool call</text>
+
+  <rect x="1173" y="389" width="334" height="61" rx="8" class="node-red"/>
+  <text x="1193" y="415" class="small-title">Mail MCP process</text>
+  <text x="1193" y="435" class="small-text">Reloads WatchmenConfig before SMTP delivery</text>
+
+  <!-- Tool exposure -->
+  <rect x="40" y="510" width="1520" height="340" rx="8" class="section"/>
+  <text x="66" y="545" class="section-title">2. How Fast-Agent exposes and routes MCP tools</text>
+
+  <rect x="66" y="570" width="335" height="242" rx="8" class="zone-agent"/>
+  <rect x="433" y="570" width="335" height="242" rx="8" class="zone-config"/>
+  <rect x="800" y="570" width="350" height="242" rx="8" class="zone-mcp"/>
+  <rect x="1182" y="570" width="352" height="242" rx="8" class="zone-action"/>
+
+  <text x="88" y="600" class="zone-title">Agent declaration in app.py</text>
+  <text x="455" y="600" class="zone-title">Fast-Agent runtime</text>
+  <text x="822" y="600" class="zone-title">Kafka MCP subprocess</text>
+  <text x="1204" y="600" class="zone-title">Mail MCP subprocess</text>
+
+  <path d="M 376 686 L 461 686" class="arrow-gray"/>
+  <text x="393" y="671" class="edge-label">register</text>
+
+  <path d="M 740 650 L 828 650" class="arrow-blue"/>
+  <path d="M 740 743 L 780 743 L 780 800 L 1170 800 L 1170 743 L 1210 743" class="arrow-red"/>
+  <text x="784" y="637" text-anchor="middle" class="edge-label">Kafka stdio</text>
+  <text x="975" y="793" text-anchor="middle" class="edge-label">start + discover Mail MCP over stdio</text>
+
+  <rect x="92" y="623" width="283" height="159" rx="8" class="node-gold"/>
+  <text x="114" y="653" class="node-title">@fast.agent(...)</text>
+  <text x="114" y="681" class="code">servers = ["kafka", "mail"]</text>
+  <text x="114" y="706" class="code">kafka: ["scan_once"]</text>
+  <text x="114" y="731" class="code">mail: ["send_alert_email"]</text>
+  <text x="114" y="758" class="small-text">Instruction + model + request limits</text>
+
+  <rect x="461" y="623" width="279" height="159" rx="8" class="node-blue"/>
+  <text x="483" y="653" class="node-title">FastAgent("Kafka Watchmen")</text>
+  <text x="483" y="681" class="node-text">Starts configured MCP processes</text>
+  <text x="483" y="706" class="node-text">Discovers tool JSON schemas</text>
+  <text x="483" y="731" class="node-text">Routes tool calls and results</text>
+  <text x="483" y="758" class="small-text">Only the two whitelisted tools reach the LLM</text>
+
+  <rect x="828" y="623" width="294" height="159" rx="8" class="node-teal"/>
+  <text x="850" y="653" class="node-title">FastMCP("... Kafka")</text>
+  <text x="850" y="681" class="code">@mcp.tool() scan_once(...)</text>
+  <text x="850" y="706" class="node-text">Type hints define arguments</text>
+  <text x="850" y="731" class="node-text">Docstring describes behavior</text>
+  <text x="850" y="758" class="small-text">Returns structured checked/alerts/state JSON</text>
+
+  <rect x="1210" y="623" width="296" height="159" rx="8" class="node-red"/>
+  <text x="1232" y="653" class="node-title">FastMCP("... Mail")</text>
+  <text x="1232" y="681" class="code">@mcp.tool() send_alert_email(...)</text>
+  <text x="1232" y="706" class="node-text">Type hints define alert payload</text>
+  <text x="1232" y="731" class="node-text">Docstring describes delivery</text>
+  <text x="1232" y="758" class="small-text">Returns sent/skipped/error status JSON</text>
+
+  <rect x="66" y="821" width="1468" height="18" rx="8" class="badge"/>
+  <text x="800" y="835" text-anchor="middle" class="small-text">Fast-Agent, not FastAPI: there is no HTTP application endpoint; MCP transport is local stdio in this project.</text>
+
+  <!-- Autonomous invocation sequence -->
+  <rect x="40" y="875" width="1520" height="640" rx="8" class="section"/>
+  <text x="66" y="910" class="section-title">3. How one autonomous tick decides and invokes tools</text>
+
+  <rect x="64" y="939" width="184" height="55" rx="8" class="node"/>
+  <text x="156" y="963" text-anchor="middle" class="small-title">app.py loop</text>
+  <text x="156" y="983" text-anchor="middle" class="small-text">scheduled runner</text>
+
+  <rect x="310" y="939" width="184" height="55" rx="8" class="node-blue"/>
+  <text x="402" y="963" text-anchor="middle" class="small-title">Fast-Agent</text>
+  <text x="402" y="983" text-anchor="middle" class="small-text">orchestrator</text>
+
+  <rect x="556" y="939" width="184" height="55" rx="8" class="node-gold"/>
+  <text x="648" y="963" text-anchor="middle" class="small-title">Ollama model</text>
+  <text x="648" y="983" text-anchor="middle" class="small-text">tool-call decision</text>
+
+  <rect x="802" y="939" width="184" height="55" rx="8" class="node-teal"/>
+  <text x="894" y="963" text-anchor="middle" class="small-title">Kafka MCP</text>
+  <text x="894" y="983" text-anchor="middle" class="small-text">deterministic scan</text>
+
+  <rect x="1048" y="939" width="184" height="55" rx="8" class="node-red"/>
+  <text x="1140" y="963" text-anchor="middle" class="small-title">Mail MCP</text>
+  <text x="1140" y="983" text-anchor="middle" class="small-text">SMTP owner</text>
+
+  <rect x="1294" y="939" width="240" height="55" rx="8" class="node-green"/>
+  <text x="1414" y="963" text-anchor="middle" class="small-title">Kafka / Loki / Gmail</text>
+  <text x="1414" y="983" text-anchor="middle" class="small-text">external systems</text>
+
+  <line x1="156" y1="994" x2="156" y2="1478" class="lifeline"/>
+  <line x1="402" y1="994" x2="402" y2="1478" class="lifeline"/>
+  <line x1="648" y1="994" x2="648" y2="1478" class="lifeline"/>
+  <line x1="894" y1="994" x2="894" y2="1478" class="lifeline"/>
+  <line x1="1140" y1="994" x2="1140" y2="1478" class="lifeline"/>
+  <line x1="1414" y1="994" x2="1414" y2="1478" class="lifeline"/>
+
+  <path d="M 156 1030 L 402 1030" class="arrow-gray"/>
+  <text x="279" y="1019" text-anchor="middle" class="edge-label">1. send(tick_prompt)</text>
+
+  <path d="M 402 1072 L 648 1072" class="arrow-blue"/>
+  <text x="525" y="1061" text-anchor="middle" class="edge-label">2. instruction + tick + two tool schemas</text>
+
+  <path d="M 648 1114 L 402 1114" class="arrow-blue"/>
+  <text x="525" y="1103" text-anchor="middle" class="code">3. tool_call kafka__scan_once {}</text>
+
+  <path d="M 402 1156 L 894 1156" class="arrow-blue"/>
+  <text x="648" y="1145" text-anchor="middle" class="edge-label">4. MCP request over stdio</text>
+
+  <path d="M 894 1198 L 1414 1198" class="arrow-blue"/>
+  <text x="1154" y="1187" text-anchor="middle" class="edge-label">5. metadata + topic polling + Loki query</text>
+
+  <path d="M 1414 1240 L 894 1240" class="arrow-gray"/>
+  <text x="1154" y="1229" text-anchor="middle" class="edge-label">broker metadata, records, and log lines</text>
+
+  <path d="M 894 1282 L 402 1282" class="arrow-green"/>
+  <text x="648" y="1271" text-anchor="middle" class="edge-label">6. typed detection + dedupe -&gt; structured scan result</text>
+
+  <path d="M 402 1324 L 648 1324" class="arrow-blue"/>
+  <text x="525" y="1313" text-anchor="middle" class="edge-label">7. return tool result to model</text>
+
+  <path d="M 648 1340 L 692 1368 L 648 1396 L 604 1368 Z" fill="#fff5db" stroke="#ba8315" stroke-width="2"/>
+  <text x="648" y="1372" text-anchor="middle" class="small-text">alerts?</text>
+
+  <path d="M 692 1368 L 1140 1368" class="arrow-red"/>
+  <text x="916" y="1357" text-anchor="middle" class="code">8. yes: tool_call mail__send_alert_email(alerts)</text>
+
+  <path d="M 1140 1448 L 1414 1448" class="arrow-red"/>
+  <text x="1277" y="1437" text-anchor="middle" class="edge-label">9. load email config + SMTP send</text>
+
+  <path d="M 604 1368 C 555 1368, 555 1464, 648 1464" class="arrow-gray dashed"/>
+  <text x="554" y="1453" text-anchor="middle" class="edge-label">no: skip Mail MCP</text>
+
+  <path d="M 1414 1482 L 1140 1482 L 1140 1488 L 648 1488" class="arrow-green"/>
+  <text x="1031" y="1474" text-anchor="middle" class="edge-label">10. SMTP outcome -&gt; Mail MCP result</text>
+
+  <path d="M 648 1502 L 156 1502" class="arrow-green"/>
+  <text x="402" y="1495" text-anchor="middle" class="edge-label">11. model-composed operational summary</text>
+
+  <rect x="66" y="1528" width="1468" height="24" rx="8" class="badge"/>
+  <text x="800" y="1545" text-anchor="middle" class="small-text">The LLM selects tools from the explicit instruction, the two exposed schemas, and the previous tool result. Kafka detection and SMTP execution remain deterministic MCP code.</text>
+</svg>

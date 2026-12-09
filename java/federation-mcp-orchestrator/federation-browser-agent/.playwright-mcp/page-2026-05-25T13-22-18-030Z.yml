@@ -1,0 +1,750 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - menu [ref=e6]:
+        - listitem [ref=e7]:
+          - link "Tutorials" [ref=e8] [cursor=pointer]:
+            - /url: "#"
+            - img "Tutorials"
+        - listitem [ref=e9]:
+          - link "The Baeldung Logo" [ref=e10] [cursor=pointer]:
+            - /url: /
+            - img "The Baeldung Logo" [ref=e11]
+        - listitem [ref=e12]:
+          - link "Start Here" [ref=e13] [cursor=pointer]:
+            - /url: /start-here
+        - listitem [ref=e14]:
+          - link "Spring Courses ▼" [ref=e15] [cursor=pointer]:
+            - /url: javascript:void(0)
+        - listitem [ref=e16]:
+          - link "Java Courses ▼" [ref=e17] [cursor=pointer]:
+            - /url: javascript:void(0)
+        - listitem [ref=e18]:
+          - link "Pricing" [ref=e19] [cursor=pointer]:
+            - /url: /pricing
+        - listitem [ref=e20]:
+          - link "About ▼" [ref=e21] [cursor=pointer]:
+            - /url: javascript:void(0)
+        - listitem [ref=e22]:
+          - link "RSS" [ref=e23] [cursor=pointer]:
+            - /url: /feed
+            - img "RSS"
+        - listitem [ref=e24]:
+          - link "Pro" [ref=e25] [cursor=pointer]:
+            - /url: /members/
+            - img
+        - listitem [ref=e26]:
+          - link "search" [ref=e27] [cursor=pointer]:
+            - /url: "#search"
+            - img "search"
+    - generic [ref=e30]:
+      - main [ref=e31]:
+        - article [ref=e32]:
+          - generic [ref=e34]:
+            - heading "Sorting in Java" [level=1] [ref=e35]
+            - paragraph [ref=e39]: "Last updated: February 3, 2026"
+            - generic [ref=e40]:
+              - generic [ref=e42]:
+                - generic [ref=e43]: "Written by:"
+                - link "baeldung" [ref=e45] [cursor=pointer]:
+                  - /url: https://www.baeldung.com/author/baeldung
+              - generic [ref=e46]:
+                - list [ref=e47]:
+                  - listitem [ref=e48]:
+                    - link "Java Collections" [ref=e49] [cursor=pointer]:
+                      - /url: https://www.baeldung.com/category/java/java-collections
+                - list [ref=e50]:
+                  - listitem [ref=e51]:
+                    - generic [ref=e52]: reference
+                  - listitem [ref=e53]:
+                    - link "Sorting" [ref=e54] [cursor=pointer]:
+                      - /url: https://www.baeldung.com/tag/sorting
+            - generic [ref=e55]:
+              - generic [ref=e56]: Learn in
+              - list [ref=e57]:
+                - listitem [ref=e58]:
+                  - link "Scala" [ref=e59] [cursor=pointer]:
+                    - /url: https://www.baeldung.com/scala/sorting
+                - listitem [ref=e60]:
+                  - link "Kotlin" [ref=e61] [cursor=pointer]:
+                    - /url: https://www.baeldung.com/kotlin/sort
+          - generic [ref=e62]:
+            - heading "1. Overview" [level=2] [ref=e63]:
+              - strong [ref=e64]: 1. Overview
+              - link [ref=e65] [cursor=pointer]:
+                - /url: "#overview"
+                - img [ref=e66]
+            - paragraph [ref=e69]:
+              - text: This article will illustrate how to apply sorting to
+              - emphasis [ref=e70]: Array
+              - text: ","
+              - emphasis [ref=e71]: List
+              - text: ","
+              - emphasis [ref=e72]: Set
+              - text: and
+              - emphasis [ref=e73]: Map
+              - text: in Java 7 and Java 8.
+            - heading "2. Sorting With Array" [level=2] [ref=e74]:
+              - strong [ref=e75]:
+                - text: 2. Sorting With
+                - emphasis [ref=e76]: Array
+              - link [ref=e77] [cursor=pointer]:
+                - /url: "#point3"
+                - img [ref=e78]
+            - paragraph [ref=e81]:
+              - text: Let’s start by sorting integer arrays first using
+              - emphasis [ref=e82]:
+                - link "Arrays.sort()" [ref=e83] [cursor=pointer]:
+                  - /url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html#sort(byte%5B%5D)
+              - text: method.
+            - paragraph [ref=e84]:
+              - text: We’ll define the following
+              - emphasis [ref=e85]: int
+              - text: arrays in a
+              - emphasis [ref=e86]: "@Before"
+              - text: "jUnit method:"
+            - generic [ref=e87]:
+              - code [ref=e88]: "@Before public void initVariables () { toSort = new int[] { 5, 1, 89, 255, 7, 88, 200, 123, 66 }; sortedInts = new int[] {1, 5, 7, 66, 88, 89, 123, 200, 255}; sortedRangeInts = new int[] {5, 1, 89, 7, 88, 200, 255, 123, 66}; ... }"
+              - button "Copy" [ref=e89]
+            - heading "2.1. Sorting Complete Array" [level=3] [ref=e90]:
+              - strong [ref=e91]: 2.1. Sorting Complete Array
+              - link [ref=e92] [cursor=pointer]:
+                - /url: "#1-sorting-complete-array"
+                - img [ref=e93]
+            - paragraph [ref=e96]:
+              - text: Let’s now use the simple
+              - emphasis [ref=e97]: Array.sort()
+              - text: "API:"
+            - generic [ref=e98]:
+              - code [ref=e99]: "@Test public void givenIntArray_whenUsingSort_thenSortedArray() { Arrays.sort(toSort); assertTrue(Arrays.equals(toSort, sortedInts)); }"
+              - button "Copy" [ref=e100]
+            - paragraph [ref=e101]: "The unsorted array is now fully sorted:"
+            - generic [ref=e104]:
+              - code [ref=e105]: "[1, 5, 7, 66, 88, 89, 123, 200, 255]"
+              - button "Copy" [ref=e106]
+            - paragraph [ref=e107]:
+              - link "As mentioned in the official JavaDoc" [ref=e108] [cursor=pointer]:
+                - /url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html#sort(int%5B%5D)
+              - text: ","
+              - emphasis [ref=e109]: Arrays.sort
+              - text: uses dual-pivot Quicksort on
+              - strong [ref=e110]: primitives
+              - text: . It offers O(n log(n)) performance and is typically faster than traditional (one-pivot) Quicksort implementations. However, it uses a stable, adaptive, iterative implementation of
+              - link "mergesort algorithm for Array of Objects" [ref=e111] [cursor=pointer]:
+                - /url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html#sort(java.lang.Object%5B%5D)
+                - text: mergesort algorithm for
+                - emphasis [ref=e112]: Array
+                - text: of Objects
+              - text: .
+            - heading "2.2. Sorting Part of an Array" [level=3] [ref=e113]:
+              - strong [ref=e114]: 2.2. Sorting Part of an Array
+              - link [ref=e115] [cursor=pointer]:
+                - /url: "#2-sorting-part-of-an-array"
+                - img [ref=e116]
+            - paragraph [ref=e119]:
+              - emphasis [ref=e120]: Arrays.sort
+              - text: has one more
+              - emphasis [ref=e121]: sort
+              - text: "APIs – which we’ll discuss here:"
+            - generic [ref=e122]:
+              - code [ref=e123]: Arrays.sort(int[] a, int fromIndex, int toIndex)
+              - button "Copy" [ref=e124]
+            - paragraph [ref=e125]: This will only sort a portion of the array, between the two indices.
+            - paragraph [ref=e126]: "Let’s have a look at a quick example:"
+            - generic [ref=e127]:
+              - code [ref=e128]: "@Test public void givenIntArray_whenUsingRangeSort_thenRangeSortedArray() { Arrays.sort(toSort, 3, 7); assertTrue(Arrays.equals(toSort, sortedRangeInts)); }"
+              - button "Copy" [ref=e129]
+            - paragraph [ref=e130]:
+              - text: The sorting will be done only on following sub-array elements (
+              - emphasis [ref=e131]: toIndex
+              - text: "would be exclusive):"
+            - generic [ref=e134]:
+              - code [ref=e135]: "[255, 7, 88, 200]"
+              - button "Copy" [ref=e136]
+            - paragraph [ref=e137]: "The resultant sorted sub-array inclusive with the main array would be:"
+            - generic [ref=e138]:
+              - code [ref=e139]: "[5, 1, 89, 7, 88, 200, 255, 123, 66]"
+              - button "Copy" [ref=e140]
+            - heading "2.3. Java 8 Arrays.sort vs Arrays.parallelSort" [level=3] [ref=e141]:
+              - strong [ref=e142]:
+                - text: 2.3. Java 8
+                - emphasis [ref=e143]: Arrays.sort
+                - text: vs
+                - emphasis [ref=e144]: Arrays.parallelSort
+              - link [ref=e145] [cursor=pointer]:
+                - /url: "#3-java-8-arrayssort-vs-arraysparallelsort"
+                - img [ref=e146]
+            - paragraph [ref=e149]:
+              - text: Java 8 comes with a new API –
+              - emphasis [ref=e150]: parallelSort
+              - text: – with a similar signature to the
+              - emphasis [ref=e151]: Arrays.sort()
+              - text: "API:"
+            - generic [ref=e152]:
+              - code [ref=e153]: "@Test public void givenIntArray_whenUsingParallelSort_thenArraySorted() { Arrays.parallelSort(toSort); assertTrue(Arrays.equals(toSort, sortedInts)); }"
+              - button "Copy" [ref=e154]
+            - paragraph [ref=e155]:
+              - text: Behind the scenes of
+              - emphasis [ref=e156]: parallelSort(),
+              - text: it breaks the array into different sub-arrays (as per granularity in the algorithm of
+              - emphasis [ref=e157]: parallelSort
+              - text: ). Each sub-array is sorted with
+              - emphasis [ref=e158]: Arrays.sort()
+              - text: in different threads so that
+              - emphasis [ref=e159]: sort
+              - text: can be executed in a parallel fashion and are merged finally as a sorted array.
+            - paragraph [ref=e160]:
+              - text: Note that the
+              - link "ForkJoin common pool" [ref=e161] [cursor=pointer]:
+                - /url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ForkJoinPool.html#commonPool()
+              - text: is used for executing these parallel tasks and then merging the results.
+            - paragraph [ref=e162]:
+              - strong [ref=e163]:
+                - text: The result of the
+                - emphasis [ref=e164]: Arrays.parallelSort
+                - text: is going to be the same as
+                - emphasis [ref=e165]: Array.sort
+                - text: of course, it’s just a matter of leveraging multi-threading.
+            - paragraph [ref=e168]:
+              - text: Finally, there are similar variants of API
+              - emphasis [ref=e169]: Arrays.sort
+              - text: in
+              - emphasis [ref=e170]: Arrays.parallelSort
+              - text: "as well:"
+            - generic [ref=e171]:
+              - code [ref=e172]: Arrays.parallelSort (int [] a, int fromIndex, int toIndex);
+              - button "Copy" [ref=e173]
+            - heading "3. Sorting a List" [level=2] [ref=e174]:
+              - strong [ref=e175]:
+                - text: 3. Sorting a
+                - emphasis [ref=e176]: List
+              - link [ref=e177] [cursor=pointer]:
+                - /url: "#sorting-a-list"
+                - img [ref=e178]
+            - paragraph [ref=e181]:
+              - text: Let’s now use the
+              - emphasis [ref=e182]:
+                - link "Collections.sort()" [ref=e183] [cursor=pointer]:
+                  - /url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html#sort(java.util.List)
+              - text: API in
+              - emphasis [ref=e184]:
+                - link "java.utils.Collections" [ref=e185] [cursor=pointer]:
+                  - /url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html
+              - text: – to sort a
+              - emphasis [ref=e186]: List
+              - text: "of Integers:"
+            - generic [ref=e187]:
+              - code [ref=e188]: "@Test public void givenList_whenUsingSort_thenSortedList() { List<Integer> toSortList = Ints.asList(toSort); Collections.sort(toSortList); assertTrue(Arrays.equals(toSortList.toArray(), ArrayUtils.toObject(sortedInts))); }"
+              - button "Copy" [ref=e189]
+            - paragraph [ref=e190]:
+              - text: The
+              - emphasis [ref=e191]: List
+              - text: "before sorting will contain the following elements:"
+            - generic [ref=e192]:
+              - code [ref=e193]: "[5, 1, 89, 255, 7, 88, 200, 123, 66]"
+              - button "Copy" [ref=e194]
+            - paragraph [ref=e195]: "And naturally, after sorting:"
+            - generic [ref=e196]:
+              - code [ref=e197]: "[1, 5, 7, 66, 88, 89, 123, 200, 255]"
+              - button "Copy" [ref=e198]
+            - paragraph [ref=e199]:
+              - link "As mentioned in Oracle JavaDoc" [ref=e200] [cursor=pointer]:
+                - /url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html#sort(java.util.List)
+              - text: for
+              - emphasis [ref=e201]: Collections.Sort
+              - text: ", it uses a modified mergesort and offers guaranteed"
+              - emphasis [ref=e202]: n log(n)
+              - text: performance.
+            - heading "4. Sorting a Set" [level=2] [ref=e203]:
+              - strong [ref=e204]:
+                - text: 4. Sorting a
+                - emphasis [ref=e205]: Set
+              - link [ref=e206] [cursor=pointer]:
+                - /url: "#sorting-a-set"
+                - img [ref=e207]
+            - paragraph [ref=e210]:
+              - text: Next, let’s use
+              - emphasis [ref=e211]:
+                - link "Collections.sort()" [ref=e212] [cursor=pointer]:
+                  - /url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html#sort(java.util.List)
+              - text: to sort a
+              - emphasis [ref=e213]: LinkedHashSet
+              - text: .
+            - paragraph [ref=e214]:
+              - text: We’re using the
+              - emphasis [ref=e215]: LinkedHashSet
+              - text: because it maintains insertion order.
+            - paragraph [ref=e216]:
+              - text: Notice how, in order to use the
+              - emphasis [ref=e217]: sort
+              - text: API in
+              - emphasis [ref=e218]: Collections
+              - text: –
+              - strong [ref=e219]: we’re first wrapping the set in a list
+              - text: ":"
+            - generic [ref=e220]:
+              - code [ref=e221]: "@Test public void givenSet_whenUsingSort_thenSortedSet() { Set<Integer> integersSet = new LinkedHashSet<>(Ints.asList(toSort)); Set<Integer> descSortedIntegersSet = new LinkedHashSet<>( Arrays.asList(new Integer[] {255, 200, 123, 89, 88, 66, 7, 5, 1})); List<Integer> list = new ArrayList<Integer>(integersSet); Collections.sort(Comparator.reverseOrder()); integersSet = new LinkedHashSet<>(list); assertTrue(Arrays.equals( integersSet.toArray(), descSortedIntegersSet.toArray())); }"
+              - button "Copy" [ref=e222]
+            - paragraph [ref=e223]:
+              - text: The
+              - emphasis [ref=e224]:
+                - link "Comparator.reverseOrder()" [ref=e225] [cursor=pointer]:
+                  - /url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html#reverseOrder()
+              - text: method reverses the ordering imposed by the natural ordering.
+            - heading "5. Sorting Map" [level=2] [ref=e226]:
+              - strong [ref=e227]:
+                - text: 5. Sorting
+                - emphasis [ref=e228]: Map
+              - link [ref=e229] [cursor=pointer]:
+                - /url: "#point6"
+                - img [ref=e230]
+            - paragraph [ref=e233]:
+              - text: In this section, we’ll start looking at
+              - strong [ref=e234]: sorting a Map – both by keys and by values.
+            - paragraph [ref=e235]: "Let’s first define the map we’ll be sorting:"
+            - generic [ref=e236]:
+              - code [ref=e237]: "@Before public void initVariables () { .... HashMap<Integer, String> map = new HashMap<>(); map.put(55, \"John\"); map.put(22, \"Apple\"); map.put(66, \"Earl\"); map.put(77, \"Pearl\"); map.put(12, \"George\"); map.put(6, \"Rocky\"); .... }"
+              - button "Copy" [ref=e238]
+            - heading "5.1. Sorting Map by Keys" [level=3] [ref=e239]:
+              - strong [ref=e240]:
+                - text: 5.1. Sorting
+                - emphasis [ref=e241]: Map
+                - text: by Keys
+              - link [ref=e242] [cursor=pointer]:
+                - /url: "#point6.1"
+                - img [ref=e243]
+            - paragraph [ref=e246]:
+              - text: We’ll now extract
+              - strong [ref=e247]: keys
+              - text: and
+              - strong [ref=e248]: values
+              - text: entries from the
+              - emphasis [ref=e249]: HashMap
+              - text: "and sort it based on the values of the keys in this example:"
+            - generic [ref=e250]:
+              - code [ref=e251]: "@Test public void givenMap_whenSortingByKeys_thenSortedMap() { Integer[] sortedKeys = new Integer[] { 6, 12, 22, 55, 66, 77 }; List<Map.Entry<Integer, String>> entries = new ArrayList<>(map.entrySet()); Collections.sort(entries, new Comparator<Entry<Integer, String>>() { @Override public int compare( Entry<Integer, String> o1, Entry<Integer, String> o2) { return o1.getKey().compareTo(o2.getKey()); } }); Map<Integer, String> sortedMap = new LinkedHashMap<>(); for (Map.Entry<Integer, String> entry : entries) { sortedMap.put(entry.getKey(), entry.getValue()); } assertTrue(Arrays.equals(sortedMap.keySet().toArray(), sortedKeys)); }"
+              - button "Copy" [ref=e252]
+            - paragraph [ref=e253]:
+              - text: Note how we used the
+              - emphasis [ref=e254]: LinkedHashMap
+              - text: while copying the sorted
+              - emphasis [ref=e255]: Entries
+              - text: based on keys (because
+              - emphasis [ref=e256]: HashSet
+              - text: doesn’t guarantee the order of keys).
+            - paragraph [ref=e257]:
+              - text: The
+              - emphasis [ref=e258]: Map
+              - text: "before sorting :"
+            - generic [ref=e259]:
+              - code [ref=e260]: "[Key: 66 , Value: Earl] [Key: 22 , Value: Apple] [Key: 6 , Value: Rocky] [Key: 55 , Value: John] [Key: 12 , Value: George] [Key: 77 , Value: Pearl]"
+              - button "Copy" [ref=e261]
+            - paragraph [ref=e262]:
+              - text: The
+              - emphasis [ref=e263]: Map
+              - text: after sorting
+              - strong [ref=e264]: by keys
+              - text: ":"
+            - generic [ref=e265]:
+              - code [ref=e266]: "[Key: 6 , Value: Rocky] [Key: 12 , Value: George] [Key: 22 , Value: Apple] [Key: 55 , Value: John] [Key: 66 , Value: Earl] [Key: 77 , Value: Pearl]"
+              - button "Copy" [ref=e267]
+            - heading "5.2. Sorting Map by Values" [level=3] [ref=e268]:
+              - strong [ref=e269]:
+                - text: 5.2. Sorting
+                - emphasis [ref=e270]: Map
+                - text: by Values
+              - link [ref=e271] [cursor=pointer]:
+                - /url: "#point6.2"
+                - img [ref=e272]
+            - paragraph [ref=e275]:
+              - text: Here we will be comparing values of
+              - emphasis [ref=e276]: HashMap
+              - text: entries for sorting based on values of
+              - emphasis [ref=e277]: HashMap
+              - text: ":"
+            - generic [ref=e278]:
+              - code [ref=e279]: "@Test public void givenMap_whenSortingByValues_thenSortedMap() { String[] sortedValues = new String[] { \"Apple\", \"Earl\", \"George\", \"John\", \"Pearl\", \"Rocky\" }; List<Map.Entry<Integer, String>> entries = new ArrayList<>(map.entrySet()); Collections.sort(entries, new Comparator<Entry<Integer, String>>() { @Override public int compare( Entry<Integer, String> o1, Entry<Integer, String> o2) { return o1.getValue().compareTo(o2.getValue()); } }); Map<Integer, String> sortedMap = new LinkedHashMap<>(); for (Map.Entry<Integer, String> entry : entries) { sortedMap.put(entry.getKey(), entry.getValue()); } assertTrue(Arrays.equals(sortedMap.values().toArray(), sortedValues)); }"
+              - button "Copy" [ref=e280]
+            - paragraph [ref=e281]:
+              - text: The
+              - emphasis [ref=e282]: Map
+              - text: "before sorting:"
+            - generic [ref=e283]:
+              - code [ref=e284]: "[Key: 66 , Value: Earl] [Key: 22 , Value: Apple] [Key: 6 , Value: Rocky] [Key: 55 , Value: John] [Key: 12 , Value: George] [Key: 77 , Value: Pearl]"
+              - button "Copy" [ref=e285]
+            - paragraph [ref=e286]:
+              - text: The
+              - emphasis [ref=e287]: Map
+              - text: after sorting
+              - strong [ref=e288]: by values
+              - text: ":"
+            - generic [ref=e289]:
+              - code [ref=e290]: "[Key: 22 , Value: Apple] [Key: 66 , Value: Earl] [Key: 12 , Value: George] [Key: 55 , Value: John] [Key: 77 , Value: Pearl] [Key: 6 , Value: Rocky]"
+              - button "Copy" [ref=e291]
+            - heading "6. Sorting Custom Objects" [level=2] [ref=e292]:
+              - strong [ref=e293]: 6. Sorting Custom Objects
+              - link [ref=e294] [cursor=pointer]:
+                - /url: "#sorting-custom-objects"
+                - img [ref=e295]
+            - paragraph [ref=e298]: "Let’s now work with a custom object:"
+            - generic [ref=e299]:
+              - code [ref=e300]:
+                - text: "public class Employee implements Comparable { private String name; private int age; private double salary; public Employee"
+                - generic [ref=e301]: (String name, int age, double salary)
+                - text: "{ ... } // standard getters, setters and toString }"
+              - button "Copy" [ref=e302]
+            - paragraph [ref=e303]:
+              - text: We’ll be using the following
+              - emphasis [ref=e304]: Employee
+              - text: "Array for sorting example in the following sections:"
+            - generic [ref=e305]:
+              - code [ref=e306]: "@Before public void initVariables () { .... employees = new Employee[] { new Employee(\"John\", 23, 5000), new Employee(\"Steve\", 26, 6000), new Employee(\"Frank\", 33, 7000), new Employee(\"Earl\", 43, 10000), new Employee(\"Jessica\", 23, 4000), new Employee(\"Pearl\", 33, 6000)}; employeesSorted = new Employee[] { new Employee(\"Earl\", 43, 10000), new Employee(\"Frank\", 33, 70000), new Employee(\"Jessica\", 23, 4000), new Employee(\"John\", 23, 5000), new Employee(\"Pearl\", 33, 4000), new Employee(\"Steve\", 26, 6000)}; employeesSortedByAge = new Employee[] { new Employee(\"John\", 23, 5000), new Employee(\"Jessica\", 23, 4000), new Employee(\"Steve\", 26, 6000), new Employee(\"Frank\", 33, 70000), new Employee(\"Pearl\", 33, 4000), new Employee(\"Earl\", 43, 10000)}; }"
+              - button "Copy" [ref=e307]
+            - paragraph [ref=e308]: "We can sort arrays or collections of custom objects either:"
+            - list [ref=e309]:
+              - listitem [ref=e310]:
+                - text: in the natural order (Using the
+                - emphasis [ref=e311]: Comparable
+                - text: Interface) or
+              - listitem [ref=e312]:
+                - text: in the order provided by a
+                - emphasis [ref=e313]: Comparator
+                - emphasis [ref=e314]: Interface
+            - heading "6.1. Using Comparable" [level=3] [ref=e315]:
+              - strong [ref=e316]:
+                - text: 6.1. U
+                - emphasis [ref=e317]: sing Comparable
+              - link [ref=e318] [cursor=pointer]:
+                - /url: "#1-using-comparable"
+                - img [ref=e319]
+            - paragraph [ref=e322]:
+              - link "The natural order in java" [ref=e323] [cursor=pointer]:
+                - /url: https://docs.oracle.com/javase/tutorial/collections/interfaces/order.html
+              - text: means an order in which primitive or Object should be orderly sorted in a given array or collection.
+            - paragraph [ref=e324]:
+              - text: Both
+              - emphasis [ref=e325]:
+                - link "java.util.Arrays" [ref=e326] [cursor=pointer]:
+                  - /url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html
+              - text: and
+              - link "java.util.Collections" [ref=e327] [cursor=pointer]:
+                - /url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html
+                - emphasis [ref=e328]: java.util.Collections
+              - text: have a
+              - emphasis [ref=e329]: sort()
+              - text: method, and
+              - strong [ref=e330]:
+                - text: It’s highly recommended that natural orders should be consistent with the semantics of
+                - emphasis [ref=e331]: equals
+                - text: .
+            - paragraph [ref=e332]:
+              - text: In this example, we will consider employees with the same
+              - emphasis [ref=e333]: name
+              - text: "as equal:"
+            - generic [ref=e334]:
+              - code [ref=e335]: "@Test public void givenEmpArray_SortEmpArray_thenSortedArrayinNaturalOrder() { Arrays.sort(employees); assertTrue(Arrays.equals(employees, employeesSorted)); }"
+              - button "Copy" [ref=e336]
+            - paragraph [ref=e337]:
+              - text: You can define the natural order for elements by implementing a
+              - emphasis [ref=e338]: Comparable
+              - text: interface which has
+              - emphasis [ref=e339]: compareTo()
+              - text: method for comparing current object and object passed as an argument.
+            - paragraph [ref=e340]:
+              - text: To understand this clearly, let’s see an example
+              - emphasis [ref=e341]: Employee
+              - text: class which implements
+              - emphasis [ref=e342]: Comparable
+              - text: "Interface:"
+            - generic [ref=e343]:
+              - code [ref=e344]: "public class Employee implements Comparable { ... @Override public boolean equals(Object obj) { return ((Employee) obj).getName().equals(getName()); } @Override public int compareTo(Object o) { Employee e = (Employee) o; return getName().compareTo(e.getName()); } }"
+              - button "Copy" [ref=e345]
+            - paragraph [ref=e346]:
+              - text: Generally, the logic for comparison will be written the method
+              - emphasis [ref=e347]: compareTo
+              - text: . Here we are comparing the employee order or
+              - emphasis [ref=e348]: name
+              - text: of the employee field. Two employees will be equal if they have the same name.
+            - paragraph [ref=e349]:
+              - text: Now when
+              - emphasis [ref=e350]: Arrays.sort(employees);
+              - text: "is called in the above code, we now know what is the logic and order which goes in sorting the employees as per the age :"
+            - generic [ref=e351]:
+              - code [ref=e352]: "[(\"Earl\", 43, 10000),(\"Frank\", 33, 70000), (\"Jessica\", 23, 4000), (\"John\", 23, 5000),(\"Pearl\", 33, 4000), (\"Steve\", 26, 6000)]"
+              - button "Copy" [ref=e353]
+            - paragraph [ref=e354]:
+              - text: We can see the array is sorted by name of the employee – which now becomes a natural order for
+              - emphasis [ref=e355]: Employee
+              - text: Class.
+            - heading "6.2. Using Comparator" [level=3] [ref=e356]:
+              - strong [ref=e357]:
+                - text: 6.2. Using
+                - emphasis [ref=e358]: Comparator
+              - link [ref=e359] [cursor=pointer]:
+                - /url: "#point2"
+                - img [ref=e360]
+            - paragraph [ref=e363]:
+              - text: Now, let’s sort the elements using a
+              - emphasis [ref=e364]: Comparator
+              - text: interface implementation – where we pass the anonymous inner class on-the-fly to the
+              - emphasis [ref=e365]: Arrays.sort()
+              - text: "API:"
+            - generic [ref=e366]:
+              - code [ref=e367]: "@Test public void givenIntegerArray_whenUsingSort_thenSortedArray() { Integer [] integers = ArrayUtils.toObject(toSort); Arrays.sort(integers, new Comparator<Integer>() { @Override public int compare(Integer a, Integer b) { return Integer.compare(a, b); } }); assertTrue(Arrays.equals(integers, ArrayUtils.toObject(sortedInts))); }"
+              - button "Copy" [ref=e368]
+            - paragraph [ref=e369]:
+              - text: Now lets sort employees based on
+              - emphasis [ref=e370]: salary
+              - text: "– and pass in another comparator implementation:"
+            - generic [ref=e371]:
+              - code [ref=e372]: "Arrays.sort(employees, new Comparator<Employee>() { @Override public int compare(Employee o1, Employee o2) { return Double.compare(o1.getSalary(), o2.getSalary()); } });"
+              - button "Copy" [ref=e373]
+            - paragraph [ref=e374]:
+              - text: The sorted Employees arrays based on
+              - emphasis [ref=e375]: salary
+              - text: "will be:"
+            - generic [ref=e376]:
+              - code [ref=e377]: "[(Jessica,23,4000.0), (John,23,5000.0), (Pearl,33,6000.0), (Steve,26,6000.0), (Frank,33,7000.0), (Earl,43,10000.0)]"
+              - button "Copy" [ref=e378]
+            - paragraph [ref=e379]:
+              - text: Note that we can use
+              - emphasis [ref=e380]: Collections.sort()
+              - text: in a similar fashion to sort
+              - emphasis [ref=e381]: List
+              - text: and
+              - emphasis [ref=e382]: Set
+              - text: of Objects in Natural or Custom order as described above for Arrays.
+            - heading "7. Sorting With Lambdas" [level=2] [ref=e383]:
+              - strong [ref=e384]: 7. Sorting With Lambdas
+              - link [ref=e385] [cursor=pointer]:
+                - /url: "#sorting-with-lambdas"
+                - img [ref=e386]
+            - paragraph [ref=e389]:
+              - text: Start with Java 8, we can use Lambdas to implement the
+              - emphasis [ref=e390]: Comparator
+              - text: Functional Interface.
+            - paragraph [ref=e391]:
+              - text: You can have a look at the
+              - link "Lambdas in Java 8" [ref=e392] [cursor=pointer]:
+                - /url: /java-streams#lambda
+              - text: writeup to brush up on the syntax.
+            - paragraph [ref=e393]: "Let’s replace the old comparator:"
+            - generic [ref=e394]:
+              - code [ref=e395]: "Comparator<Integer> c = new Comparator<>() { @Override public int compare(Integer a, Integer b) { return Integer.compare(a, b); } }"
+              - button "Copy" [ref=e396]
+            - paragraph [ref=e397]: "With the equivalent implementation, using Lambda expression:"
+            - generic [ref=e398]:
+              - code [ref=e399]: Comparator<Integer> c = (a, b) -> Integer.compare(a, b);
+              - button "Copy" [ref=e400]
+            - paragraph [ref=e401]: "Finally, let’s write the test:"
+            - generic [ref=e402]:
+              - code [ref=e403]: "@Test public void givenArray_whenUsingSortWithLambdas_thenSortedArray() { Integer [] integersToSort = ArrayUtils.toObject(toSort); Arrays.sort(integersToSort, (a, b) -> { return Integer.compare(a, b); }); assertTrue(Arrays.equals(integersToSort, ArrayUtils.toObject(sortedInts))); }"
+              - button "Copy" [ref=e404]
+            - paragraph [ref=e405]: As you can see, a much cleaner and more concise logic here.
+            - heading "8. Using Comparator.comparing and Comparator.thenComparing" [level=2] [ref=e406]:
+              - strong [ref=e407]:
+                - text: 8. Using
+                - emphasis [ref=e408]: Comparator.comparing
+                - text: and
+                - emphasis [ref=e409]: Comparator.thenComparing
+              - link [ref=e410] [cursor=pointer]:
+                - /url: "#using-comparatorcomparing-and-comparatorthencomparing"
+                - img [ref=e411]
+            - paragraph [ref=e414]:
+              - text: Java 8 comes with two new APIs useful for sorting –
+              - emphasis [ref=e415]:
+                - link "comparing()" [ref=e416] [cursor=pointer]:
+                  - /url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html#comparing(java.util.function.Function)
+              - text: and
+              - emphasis [ref=e417]:
+                - link "thenComparing()" [ref=e418] [cursor=pointer]:
+                  - /url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html#thenComparing(java.util.Comparator)
+              - text: in the
+              - emphasis [ref=e419]: Comparator
+              - text: interface.
+            - paragraph [ref=e420]:
+              - text: These are quite handy for the chaining of multiple conditions of the
+              - emphasis [ref=e421]: Comparator
+              - text: .
+            - paragraph [ref=e422]:
+              - text: Let’s consider a scenario where we may want to compare
+              - emphasis [ref=e423]: Employee
+              - text: by
+              - emphasis [ref=e424]: age
+              - text: and then by
+              - emphasis [ref=e425]: name
+              - text: ":"
+            - generic [ref=e426]:
+              - code [ref=e427]: "@Test public void givenArrayObjects_whenUsingComparing_thenSortedArrayObjects() { List<Employee> employeesList = Arrays.asList(employees); employees.sort(Comparator.comparing(Employee::getAge)); assertTrue(Arrays.toString(employees.toArray()) .equals(sortedArrayString)); }"
+              - button "Copy" [ref=e428]
+            - paragraph [ref=e429]:
+              - text: In this example,
+              - emphasis [ref=e430]: Employee::getAge
+              - text: is the sorting key for
+              - emphasis [ref=e431]: Comparator
+              - text: interface implementing a functional interface with compare function.
+            - paragraph [ref=e432]: "Here’s the array of Employees after sorting:"
+            - generic [ref=e433]:
+              - code [ref=e434]: "[(John,23,5000.0), (Jessica,23,4000.0), (Steve,26,6000.0), (Frank,33,7000.0), (Pearl,33,6000.0), (Earl,43,10000.0)]"
+              - button "Copy" [ref=e435]
+            - paragraph [ref=e436]:
+              - text: Here the employees are sorted based on
+              - emphasis [ref=e437]: age
+              - text: .
+            - paragraph [ref=e438]:
+              - text: We can see
+              - emphasis [ref=e439]: John
+              - text: and
+              - emphasis [ref=e440]: Jessica
+              - text: are of same age – which means that the order logic should now take their names into account- which we can achieve with
+              - emphasis [ref=e441]: thenComparing()
+              - text: ":"
+            - generic [ref=e442]:
+              - code [ref=e443]: ... employees.sort(Comparator.comparing(Employee::getAge) .thenComparing(Employee::getName)); ...
+              - button "Copy" [ref=e444]
+            - paragraph [ref=e445]: "After sorting with above code snippet, the elements in employee array would be sorted as:"
+            - generic [ref=e446]:
+              - code [ref=e447]: "[(Jessica,23,4000.0), (John,23,5000.0), (Steve,26,6000.0), (Frank,33,7000.0), (Pearl,33,6000.0), (Earl,43,10000.0) ]"
+              - button "Copy" [ref=e448]
+            - paragraph [ref=e449]:
+              - text: Thus
+              - emphasis [ref=e450]: comparing()
+              - text: and
+              - emphasis [ref=e451]: thenComparing()
+              - text: definitely make more complex sorting scenarios a lot cleaner to implement.
+            - heading "9. Conclusion" [level=2] [ref=e452]:
+              - text: 9. Conclusion
+              - link [ref=e453] [cursor=pointer]:
+                - /url: "#conclusion"
+                - img [ref=e454]
+            - paragraph [ref=e457]:
+              - text: In this article, we saw how we can apply sorting to
+              - emphasis [ref=e458]: Array
+              - text: ","
+              - emphasis [ref=e459]: List
+              - text: ","
+              - emphasis [ref=e460]: Set
+              - text: ", and"
+              - emphasis [ref=e461]: Map
+              - text: .
+            - paragraph [ref=e462]:
+              - text: We also saw a brief introduction about how features of Java 8 could be useful in sorting like usage of Lambdas,
+              - emphasis [ref=e463]: comparing()
+              - text: and
+              - emphasis [ref=e464]: thenComparing()
+              - text: and
+              - emphasis [ref=e465]: parallelSort()
+              - text: .
+            - generic [ref=e466]:
+              - text: The code backing this article is available on GitHub. Once you're
+              - strong [ref=e467]:
+                - text: logged in as a
+                - link "Baeldung Pro Member" [ref=e468] [cursor=pointer]:
+                  - /url: /members/
+              - text: ", start learning and coding on the project."
+        - list
+      - complementary [ref=e471]
+    - contentinfo [ref=e485]:
+      - generic [ref=e488]:
+        - img "The Baeldung logo" [ref=e490]
+        - generic [ref=e491]:
+          - generic [ref=e492]:
+            - heading "Courses" [level=4] [ref=e493]
+            - list [ref=e494]:
+              - listitem [ref=e495]:
+                - link "All Courses" [ref=e496] [cursor=pointer]:
+                  - /url: /courses/all-courses
+              - listitem [ref=e497]:
+                - link "Baeldung All Access" [ref=e498] [cursor=pointer]:
+                  - /url: /courses/all-access
+              - listitem [ref=e499]:
+                - link "Baeldung All Team Access" [ref=e500] [cursor=pointer]:
+                  - /url: /courses/all-access-team
+              - listitem [ref=e501]:
+                - link "Login Course Platform" [ref=e502] [cursor=pointer]:
+                  - /url: https://www.baeldung.com/members/account
+          - generic [ref=e503]:
+            - heading "Series" [level=4] [ref=e504]
+            - list [ref=e505]:
+              - listitem [ref=e506]:
+                - link "Java “Back to Basics” Tutorial" [ref=e507] [cursor=pointer]:
+                  - /url: /java-tutorial
+              - listitem [ref=e508]:
+                - link "Learn Spring Boot Series" [ref=e509] [cursor=pointer]:
+                  - /url: /spring-boot
+              - listitem [ref=e510]:
+                - link "Spring Tutorial" [ref=e511] [cursor=pointer]:
+                  - /url: /spring-tutorial
+              - listitem [ref=e512]:
+                - link "Get Started with Java" [ref=e513] [cursor=pointer]:
+                  - /url: /get-started-with-java-series
+              - listitem [ref=e514]:
+                - link "Spring Framework Introduction" [ref=e515] [cursor=pointer]:
+                  - /url: /spring-intro
+              - listitem [ref=e516]:
+                - link "All About String in Java" [ref=e517] [cursor=pointer]:
+                  - /url: /java-string
+              - listitem [ref=e518]:
+                - link "Security with Spring" [ref=e519] [cursor=pointer]:
+                  - /url: /security-spring
+          - generic [ref=e520]:
+            - heading "About" [level=4] [ref=e521]
+            - list [ref=e522]:
+              - listitem [ref=e523]:
+                - link "About Baeldung" [ref=e524] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=e525]:
+                - link "The Full Archive" [ref=e526] [cursor=pointer]:
+                  - /url: /full_archive
+              - listitem [ref=e527]:
+                - link "Editors" [ref=e528] [cursor=pointer]:
+                  - /url: /editors
+              - listitem [ref=e529]:
+                - link "Our Partners" [ref=e530] [cursor=pointer]:
+                  - /url: /partners/
+              - listitem [ref=e531]:
+                - link "Partner with Baeldung" [ref=e532] [cursor=pointer]:
+                  - /url: /partners/work-with-us
+              - listitem [ref=e533]:
+                - link "eBooks" [ref=e534] [cursor=pointer]:
+                  - /url: /library/
+              - listitem [ref=e535]:
+                - link "FAQ" [ref=e536] [cursor=pointer]:
+                  - /url: /library/faq
+              - listitem [ref=e537]:
+                - link "Baeldung Pro" [ref=e538] [cursor=pointer]:
+                  - /url: /members/
+                  - img [ref=e539]
+                  - text: Baeldung Pro
+        - generic [ref=e540]:
+          - list [ref=e542]:
+            - listitem [ref=e543]:
+              - link "Terms of Service" [ref=e544] [cursor=pointer]:
+                - /url: /terms-of-service
+            - listitem [ref=e545]:
+              - link "Privacy Policy" [ref=e546] [cursor=pointer]:
+                - /url: /privacy-policy
+            - listitem [ref=e547]:
+              - link "Company Info" [ref=e548] [cursor=pointer]:
+                - /url: /baeldung-company-info
+            - listitem [ref=e549]:
+              - link "Contact" [ref=e550] [cursor=pointer]:
+                - /url: /contact
+          - button "Privacy Manager" [ref=e553] [cursor=pointer]
+  - dialog "SP Consent Message" [ref=e554]:
+    - iframe [active] [ref=e555]:
+      - generic [ref=f26e4]:
+        - generic [ref=f26e6]:
+          - paragraph [ref=f26e7]: We value your privacy
+          - paragraph [ref=f26e8]:
+            - text: We and our partners use cookies to personalize content, serve targeted ads, and analyze site traffic. You can accept, reject, or customize your choices by clicking 'Manage My Choices'.
+            - paragraph
+            - paragraph [ref=f26e9]
+            - paragraph [ref=f26e10]:
+              - text: Our
+              - link "1618 technology partners" [ref=f26e11] [cursor=pointer]:
+                - /url: "#"
+              - text: are seeking your consent for their own data processing purposes.
+        - button "Accept" [ref=f26e14] [cursor=pointer]
+        - button "Reject All" [ref=f26e16] [cursor=pointer]
+        - button "Manage My Choices" [ref=f26e18] [cursor=pointer]

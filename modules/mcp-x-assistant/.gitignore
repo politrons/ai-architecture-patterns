@@ -1,0 +1,24 @@
+# Sensitive credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Optional private/local data exports
+data/*private*.jsonl
+data/*secret*.jsonl
+data/*dm*.jsonl
+data/*likes*.jsonl
+
+# Python caches
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Local OS/IDE files
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,30 @@
+spring:
+  ai:
+    retry:
+      max-attempts: 1
+    model:
+      chat: ollama
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${ORCHESTRATOR_OLLAMA_CHAT_MODEL:qwen3.5:latest}
+          temperature: 0.1
+
+federation:
+  local-repositories:
+    base-dir: ${FEDERATION_LOCAL_REPOSITORIES_BASE_DIR:${user.home}/development}
+  agents:
+    browser:
+      base-url: ${BROWSER_AGENT_BASE_URL:http://localhost:8091}
+    filesystem:
+      base-url: ${FILESYSTEM_AGENT_BASE_URL:http://localhost:8092}
+    github:
+      base-url: ${GITHUB_AGENT_BASE_URL:http://localhost:8093}
+
+server:
+  port: ${SERVER_PORT:8090}
+
+logging:
+  level:
+    com.example.federationorchestratoragent: INFO
