@@ -16,5 +16,5 @@ mcp:
   servers:
     sequential_thinking:
       transport: "stdio"
-      command: "/Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_sequential_thinking_agent/node_modules/.bin/mcp-server-sequential-thinking"
+      command: "/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_sequential_thinking_agent/node_modules/.bin/mcp-server-sequential-thinking"
       read_timeout_seconds: 45

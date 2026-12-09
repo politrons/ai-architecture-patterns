@@ -54,7 +54,7 @@ environment uses Python 3.12, while `fast-agent-mcp` requires Python `>=3.13.5`.
 IDE interpreter:
 
 ```text
-/Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_memory_agent/.venv/bin/python
+/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_memory_agent/.venv/bin/python
 ```
 
 By default, `fast-agent.yaml` writes memory to:
@@ -80,7 +80,7 @@ python agent.py
 Absolute command:
 
 ```bash
-/Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_memory_agent/.venv/bin/python /Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_memory_agent/agent.py
+/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_memory_agent/.venv/bin/python /Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_memory_agent/agent.py
 ```
 
 `agent.py` loads the `fast-agent.yaml` file from this folder explicitly, so the

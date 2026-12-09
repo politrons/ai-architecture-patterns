@@ -61,7 +61,7 @@ You can use another Ollama model with the `--model` option.
 All commands in this README assume your current directory is:
 
 ```bash
-/Users/politrons/development/AI_Architect/java/agentic-rag-workflow
+/Users/politrons/development/ai-architecture-patterns/java/agentic-rag-workflow
 ```
 
 If you are in the repository root instead, either `cd` into this module first or use `-pl agentic-rag-workflow`.

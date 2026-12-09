@@ -61,7 +61,7 @@ Your exact permissions depend on what you want the agent to do. For read-only si
 
 ## Configuration
 
-Main configuration lives in [application.yml](/Users/politrons/development/AI_Architect/java/spring-cloudflare-mcp-agent/src/main/resources/application.yml).
+Main configuration lives in [application.yml](/Users/politrons/development/ai-architecture-patterns/java/spring-cloudflare-mcp-agent/src/main/resources/application.yml).
 
 Important environment variables:
 
@@ -76,7 +76,7 @@ export OLLAMA_CHAT_MODEL=gpt-oss:20b
 Run the application from the module directory:
 
 ```bash
-cd /Users/politrons/development/AI_Architect/java/spring-cloudflare-mcp-agent
+cd /Users/politrons/development/ai-architecture-patterns/java/spring-cloudflare-mcp-agent
 mvn spring-boot:run
 ```
 

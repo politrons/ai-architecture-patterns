@@ -85,7 +85,7 @@ environment uses Python 3.12, while `fast-agent-mcp` requires Python `>=3.13.5`.
 IDE interpreter:
 
 ```text
-/Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_git_agent/.venv/bin/python
+/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_git_agent/.venv/bin/python
 ```
 
 ## Run
@@ -99,7 +99,7 @@ python agent.py
 Absolute command:
 
 ```bash
-/Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_git_agent/.venv/bin/python /Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_git_agent/agent.py
+/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_git_agent/.venv/bin/python /Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_git_agent/agent.py
 ```
 
 One-shot prompt:
@@ -161,7 +161,7 @@ This is the flow that GitHub MCP cannot do by itself because it needs local
 filesystem access and local Git access.
 
 ```bash
-python agent.py --message "Use Filesystem MCP and Git MCP to read /Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_github_agent/hello.txt, clone https://github.com/politrons/AgentCode into /Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_git_agent/workspace/AgentCode if it is not already cloned, write hello.txt at the repository root, show status and diff, commit it with message 'Add hello file from MCP POC', and push the current branch to origin."
+python agent.py --message "Use Filesystem MCP and Git MCP to read /Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_github_agent/hello.txt, clone https://github.com/politrons/AgentCode into /Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_git_agent/workspace/AgentCode if it is not already cloned, write hello.txt at the repository root, show status and diff, commit it with message 'Add hello file from MCP POC', and push the current branch to origin."
 ```
 
 Expected behavior:
@@ -178,7 +178,7 @@ For a Git deletion, the practical flow is to move the file out of the target
 repository into this POC's ignored workspace and then stage the deletion with Git.
 
 ```bash
-python agent.py --message "Use Filesystem MCP and Git MCP to remove package.json from /Users/politrons/development/Dive-into-Python/AgentCode and push the deletion. First inspect status, branch, remote, and log. If package.json exists, move it to /Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_git_agent/workspace/deleted/AgentCode/package.json instead of emptying it. Then verify git status and diff show package.json as deleted, stage package.json, commit with message 'Remove package.json', and push main to origin."
+python agent.py --message "Use Filesystem MCP and Git MCP to remove package.json from /Users/politrons/development/Dive-into-Python/AgentCode and push the deletion. First inspect status, branch, remote, and log. If package.json exists, move it to /Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_git_agent/workspace/deleted/AgentCode/package.json instead of emptying it. Then verify git status and diff show package.json as deleted, stage package.json, commit with message 'Remove package.json', and push main to origin."
 ```
 
 Expected behavior:

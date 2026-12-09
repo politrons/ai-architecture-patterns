@@ -61,7 +61,7 @@ ollama pull llama3.2:3b
 All commands in this README assume your current directory is:
 
 ```bash
-/Users/politrons/development/AI_Architect/java/kafka-llm-agent
+/Users/politrons/development/ai-architecture-patterns/java/kafka-llm-agent
 ```
 
 If you are in the repository root instead, either `cd` into this module first or use `-pl kafka-llm-agent`.
@@ -148,7 +148,7 @@ mvn exec:java \
 
 ## Example Input Event
 
-See [support-ticket.json](/Users/politrons/development/AI_Architect/java/kafka-llm-agent/src/main/resources/sample/support-ticket.json).
+See [support-ticket.json](/Users/politrons/development/ai-architecture-patterns/java/kafka-llm-agent/src/main/resources/sample/support-ticket.json).
 
 ## Main Classes
 

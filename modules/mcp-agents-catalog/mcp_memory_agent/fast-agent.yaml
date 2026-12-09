@@ -16,7 +16,7 @@ mcp:
   servers:
     memory:
       transport: "stdio"
-      command: "/Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_memory_agent/node_modules/.bin/mcp-server-memory"
+      command: "/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_memory_agent/node_modules/.bin/mcp-server-memory"
       env:
-        MEMORY_FILE_PATH: "${MCP_MEMORY_FILE_PATH:/Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_memory_agent/data/memory.jsonl}"
+        MEMORY_FILE_PATH: "${MCP_MEMORY_FILE_PATH:/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_memory_agent/data/memory.jsonl}"
       read_timeout_seconds: 45

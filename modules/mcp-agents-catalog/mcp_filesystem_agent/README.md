@@ -20,7 +20,7 @@ Filesystem MCP exposes controlled access to local directories. It is useful for:
 This POC is intentionally scoped to this folder by default:
 
 ```text
-/Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_filesystem_agent/workspace
+/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_filesystem_agent/workspace
 ```
 
 You can change the allowed root without editing Python code:
@@ -56,7 +56,7 @@ environment uses Python 3.12, while `fast-agent-mcp` requires Python `>=3.13.5`.
 IDE interpreter:
 
 ```text
-/Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_filesystem_agent/.venv/bin/python
+/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_filesystem_agent/.venv/bin/python
 ```
 
 ## Run
@@ -70,7 +70,7 @@ python agent.py
 Absolute command:
 
 ```bash
-/Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_filesystem_agent/.venv/bin/python /Users/politrons/development/AI_Architect/modules/mcp-agents-catalog/mcp_filesystem_agent/agent.py
+/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_filesystem_agent/.venv/bin/python /Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_filesystem_agent/agent.py
 ```
 
 One-shot prompt:

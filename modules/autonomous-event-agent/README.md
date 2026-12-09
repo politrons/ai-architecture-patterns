@@ -73,7 +73,7 @@ SMTP_PASSWORD=tu-password-de-aplicacion-de-16-caracteres
 Python 3.14 is installed on this machine and is compatible with the project.
 
 ```bash
-cd "/Users/politrons/development/KafkaWatchmen"
+cd "/Users/politrons/development/ai-architecture-patterns/modules/autonomous-event-agent"
 scripts/setup.sh
 ```
 

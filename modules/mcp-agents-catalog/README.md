@@ -33,6 +33,9 @@ own virtual environment because `fast-agent-mcp` requires Python `>=3.13.5`.
 | `mcp_github_agent` | GitHub MCP | GitHub repository, issue, pull request, branch, commit, and code inspection | None | Active POC |
 | `mcp_memory_agent` | Memory MCP | Persistent agent memory as a local knowledge graph | `data/memory.jsonl` | Active POC |
 | `mcp_sequential_thinking_agent` | Sequential Thinking MCP | Prompt decomposition, structured planning, assumptions, and risks | None | Active POC |
+| `mcp_gmail_assistant` | Google Workspace MCP (Gmail) | Search, read and send email with local RAG and DSPy-optimized prompts; see its README | Local RAG index under `data/` | Active POC |
+| `mcp_x_assistant` | X (Twitter) MCP | Read posts, likes and DMs and publish posts, with a local router; see its README | None | Active POC |
+| `mcp_web_research_rag` | Firecrawl MCP | Web search and reading with TF-IDF RAG and DSPy-optimized prompts; see its README | Local RAG index under `data/` | Active POC |
 
 ## Module Details
 

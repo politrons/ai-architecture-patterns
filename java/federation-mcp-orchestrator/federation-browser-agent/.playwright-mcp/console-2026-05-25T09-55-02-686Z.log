@@ -1,7 +1,0 @@
-[      58ms] [WARNING] [JavaScript Warning: "The value of the attribute “expires” for the cookie “_ga_FKMBFL7JWS” has been overwritten." {file: "https://www.baeldung.com/java-bubble-sort" line: 0}] @ https://www.baeldung.com/java-bubble-sort:0
-[     193ms] [LOG] JQMIGRATE: Migrate is installed, version 3.4.1 @ https://www.baeldung.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=4.9.1:1
-[     228ms] [LOG] resolved JSHandle@object @ https://www.baeldung.com/java-streams:1636
-[     248ms] [WARNING] [JavaScript Warning: "The value of the attribute “expires” for the cookie “_ga_FKMBFL7JWS” has been overwritten." {file: "https://www.baeldung.com/java-streams" line: 0}] @ https://www.baeldung.com/java-streams:0
-[     328ms] [WARNING] [JavaScript Warning: "Invalid URI. Load of media resource  failed." {file: "https://www.baeldung.com/java-streams" line: 0}] @ https://www.baeldung.com/java-streams:0
-[     360ms] [LOG] Messaging without detection successfully executed. @ https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js:0
-[     597ms] [WARNING] [JavaScript Warning: "The value of the attribute “expires” for the cookie “_ga_FKMBFL7JWS” has been overwritten." {file: "https://www.baeldung.com/java-streams" line: 0}] @ https://www.baeldung.com/java-streams:0
