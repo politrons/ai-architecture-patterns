@@ -26,25 +26,26 @@ as the base to make the patterns production-ready.
 
 ## Running a module
 
-To install every Python and Node module in one go (requires `uv` and Node 22.22+):
+All Python modules share one environment: `.venv` at the repository root (Python 3.14),
+built from `requirements.txt` (third-party packages) and `requirements-local.txt` (the
+repository's own packages, in editable mode). Install everything once (requires `uv` and Node 22.22+):
 
 ```bash
-scripts/setup_all.sh                  # all modules
-scripts/setup_all.sh guardrails       # only the ones named
+scripts/setup_all.sh                  # Python environment, Node dependencies and .env files
 PULL_MODELS=1 scripts/setup_all.sh    # also pull the Ollama models
+source .venv/bin/activate
 ```
 
-To run one:
+Then run a module from its own folder: `cd modules/<module>` and use the commands in its
+README. Where a module README says `.venv/bin/python`, use `python` from the activated
+root environment.
 
-1. `cd modules/<module>` (or `cd java/<module>`).
-2. Follow that module's README: it creates its own virtual environment, installs its
-   dependencies and explains its `.env`.
-3. Start Ollama and pull the models the README lists.
-
-Each module keeps its own `.env` (ignored by git); copy `.env.example` when it has one.
-`node_modules`, virtual environments and model weights are not part of the repository:
-the module README installs or downloads them. `confidence-router` downloads its model
-with `scripts/setup_openjev.sh`.
+- Each module keeps its own `.env` (ignored by git); the setup creates it from
+  `.env.example` when it is missing.
+- `confidence-router` runs its MLX model server in a separate `.openjev-venv`, created by
+  `scripts/setup_openjev.sh` (about 15 GB, Apple Silicon).
+- The Java modules need JDK 17+ and Maven: `cd java && mvn -q test`.
+- In PyCharm, use `.venv/bin/python` as the project interpreter.
 
 ## Changing the model
 

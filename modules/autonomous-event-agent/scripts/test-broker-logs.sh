@@ -3,7 +3,7 @@
 set -euo pipefail
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/_kafka.sh"
 
-python="${PROJECT_ROOT}/.venv/bin/python"
+python="${PROJECT_ROOT}/../../.venv/bin/python"
 base_url="${LOKI_BASE_URL:-http://127.0.0.1:3100}"
 query='{job="kafka"} |= "InvalidReceiveException"'
 pid_file="${PROJECT_ROOT}/data/docker-log-shipper.pid"

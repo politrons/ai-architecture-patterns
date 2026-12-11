@@ -70,7 +70,7 @@ SMTP_PASSWORD=tu-password-de-aplicacion-de-16-caracteres
 
 ## Setup
 
-Python 3.14 is installed on this machine and is compatible with the project.
+The module uses the repository-wide Python environment (`.venv` at the repository root, Python 3.14).
 
 ```bash
 cd "/Users/politrons/development/ai-architecture-patterns/modules/autonomous-event-agent"
@@ -246,6 +246,6 @@ opens broker files or Docker directly.
 ## Validation
 
 ```bash
-.venv/bin/python -m compileall src tests
-PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
+../../.venv/bin/python -m compileall src tests
+PYTHONPATH=src ../../.venv/bin/python -m unittest discover -s tests
 ```

@@ -7,7 +7,7 @@ compose_file="${PROJECT_ROOT}/observability/compose.yaml"
 loki_url="${LOKI_BASE_URL:-http://127.0.0.1:3100}"
 pid_file="${PROJECT_ROOT}/data/docker-log-shipper.pid"
 shipper_log="${PROJECT_ROOT}/data/docker-log-shipper.log"
-python="${PROJECT_ROOT}/.venv/bin/python"
+python="${PROJECT_ROOT}/../../.venv/bin/python"
 
 docker compose -f "${compose_file}" up -d
 
