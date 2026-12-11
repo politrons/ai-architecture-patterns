@@ -1,86 +1,21 @@
-# Main Workflow
+# Gmail assistant workflow
 
-This document describes the core runtime flow of the local Gmail assistant.
+1. From this module's directory, `../../../.venv/bin/python -m gmail_assistant` uses the repository's shared interpreter and loads the agent from `src/gmail_assistant/agent.py`. For `--message`, the application defers execution until the permission hook is installed; FastAgent 0.7.22 would otherwise execute that message before yielding from `run()`.
+2. `python-dotenv` reads the existing module `.env`; `fast-agent.yaml` configures Ollama and the pinned Google Workspace MCP subprocess.
+3. FastAgent connects over **MCP stdio**, discovers the server's tools, and exposes only this agent's Gmail allowlist.
+4. The user request and available tool schemas go to Ollama's **OpenAI-compatible HTTP endpoint**. The model chooses a tool or answers from conversation context.
+5. Before each MCP call, FastAgent invokes our permission hook: reject unknown tools/accounts or a missing/different `delegateFor`, allow scoped reads with `delegateFor: "me"`, and require terminal `APPROVE` for writes. Noninteractive writes are rejected.
+6. Google Workspace MCP loads credentials using the `account` label, passes `delegateFor: "me"` as Gmail's `userId`, and calls Gmail over HTTPS. This selects the authenticated user's own mailbox, avoiding MCP 2.4.0's fallback to an invalid label when no email is stored. FastAgent returns the tool result to the model until it produces its answer.
 
-## 1. Entry Point
+For new mail, the requested sequence is `createGmailDraft` then `sendGmailDraft`, with a separate approval for each. Existing drafts should be read with `readGmailDraft` before sending. The permission hook checks each tool call; it does not independently reconstruct or compare message contents across calls, so inspect the displayed arguments before approving.
 
-1. The launcher starts with:
-   - `python3 main.py run -- --mcp-server-command "npx -y google-workspace-mcp serve" --mcp-account "<account>"`
-2. `main.py` forwards execution to:
-   - `src.email_local_assistant.ask_email`
+## Ownership
 
-## 2. Runtime Initialization
+| Responsibility | Owner |
+| --- | --- |
+| MCP framing, lifecycle, tool discovery, schema forwarding | FastAgent and its MCP SDK |
+| Model calls and the model → tool → model loop | FastAgent |
+| Account authentication, Gmail queries, draft/send APIs | Google Workspace MCP |
+| Selected tools, selected account, local write approval | This small application |
 
-1. `ask_email.main()` parses CLI + `.env` values.
-2. It loads prompt configuration:
-   - System policy from `config/email_llm_system_prompt.txt`
-   - Prompt artifact (DSPy optimized prompt if available, otherwise built-in defaults)
-3. It builds the local LLM generator (`_build_generator`) using the configured HF model/task.
-
-## 3. Email Acquisition (Local Index)
-
-1. If `data/gmail_chunks.jsonl` does not exist or is empty, runtime triggers sync:
-   - `_sync_email_window(...)`
-2. `_sync_email_window(...)` calls `sync_gmail_via_mcp(...)`.
-3. MCP backend writes normalized JSONL chunks locally for retrieval.
-
-## 4. Retriever Build (RAG)
-
-1. `_load_retriever_and_rows(...)` loads local email rows from JSONL.
-2. `TfidfRagRetriever.from_jsonl_paths(...)` builds the in-memory TF-IDF index from:
-   - Email chunks
-   - Optional knowledge chunks
-
-## 5. Chat Turn Routing
-
-For each user message:
-
-1. `_plan_chat_action_with_llm(...)` asks the LLM to return a JSON action:
-   - `search`, `send_last`, `compose_send`, `help`, or `none`
-2. Runtime validates the JSON schema and executes the selected branch.
-
-## 6. Search Flow (Prompt Injection + Retrieval)
-
-When action is `search`:
-
-1. `_plan_query_with_llm(...)` generates a structured JSON retrieval plan.
-2. Runtime derives a retrieval query from that plan.
-3. Retriever returns top candidate chunks (`retriever.retrieve(...)`).
-4. `_build_prompt(...)` injects into the final generation prompt:
-   - System policy
-   - DSPy instructions and demos
-   - LLM query plan
-   - Retrieved evidence snippets
-   - Corpus stats
-5. `_generate_answer(...)` calls the local LLM to produce the grounded answer.
-6. Runtime returns:
-   - `answer`
-   - `evidence`
-   - `send_candidates`
-   - `llm_plan`
-
-## 7. Auto-Pagination on Zero Hits
-
-1. If `query_hit_count == 0` and more history may exist:
-   - Runtime syncs the next Gmail page (default batch: 250)
-2. It rebuilds the retriever and retries the same search once.
-
-## 8. Send Flows
-
-1. `send_last`:
-   - Sends based on the last search result candidate.
-2. `compose_send`:
-   - Sends a newly composed email using recipient + subject + body from action plan.
-3. Actual send is executed by MCP tool call.
-   - With `google-workspace-mcp` defaults, send flow is `createGmailDraft` -> `sendGmailDraft`.
-
-## 9. Design Principle
-
-Search behavior is LLM-first:
-
-1. LLM decides chat action and query plan.
-2. Code executes infrastructure concerns:
-   - Email sync
-   - Index/retrieval
-   - Prompt assembly
-   - MCP tool delivery
+There is no FastAPI layer, local mailbox index, custom transport fallback, manual query planner, or DSPy optimizer. Live Gmail search replaces the old indexed-search path; it is not equivalent to exhaustive offline RAG.

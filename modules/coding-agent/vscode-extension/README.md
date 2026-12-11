@@ -2,6 +2,12 @@
 
 VS Code chat UI for the Agent Smith Coding FastAgent assistant.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## What It Does
 
 - Adds an `Agent Smith` Activity Bar icon.

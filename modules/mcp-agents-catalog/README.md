@@ -11,6 +11,12 @@ The common goal is to mirror the Spring AI style used in the Java project:
 - Run MCP servers through stdio.
 - Let FastAgent own the CLI, interactive chat, one-shot messages, and optional server modes.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Common Stack
 
 - Python: `>=3.13.5`
@@ -20,8 +26,8 @@ The common goal is to mirror the Spring AI style used in the Java project:
 - MCP transport: `stdio`
 - MCP runtime dependencies: installed per POC through `package.json` or run as Docker images
 
-The repository root virtual environment uses Python `3.12`, so each POC has its
-own virtual environment because `fast-agent-mcp` requires Python `>=3.13.5`.
+The repository shares a root `.venv` using Python `3.14`, which supports these
+FastAgent examples. Activate it before following a module's run instructions.
 
 ## Modules
 
@@ -33,11 +39,17 @@ own virtual environment because `fast-agent-mcp` requires Python `>=3.13.5`.
 | `mcp_github_agent` | GitHub MCP | GitHub repository, issue, pull request, branch, commit, and code inspection | None | Active POC |
 | `mcp_memory_agent` | Memory MCP | Persistent agent memory as a local knowledge graph | `data/memory.jsonl` | Active POC |
 | `mcp_sequential_thinking_agent` | Sequential Thinking MCP | Prompt decomposition, structured planning, assumptions, and risks | None | Active POC |
-| `mcp_gmail_assistant` | Google Workspace MCP (Gmail) | Search, read and send email with local RAG and DSPy-optimized prompts; see its README | Local RAG index under `data/` | Active POC |
+| `mcp_gmail_assistant` | Google Workspace MCP (Gmail) | FastAgent + Ollama live search/read; draft/send with terminal approval | No local mailbox index | Active POC |
 | `mcp_x_assistant` | X (Twitter) MCP | Read posts, likes and DMs and publish posts, with a local router; see its README | None | Active POC |
 | `mcp_web_research_rag` | Firecrawl MCP | Web search and reading with TF-IDF RAG and DSPy-optimized prompts; see its README | Local RAG index under `data/` | Active POC |
 
 ## Module Details
+
+### `mcp_gmail_assistant`
+
+A small FastAgent agent configured in `fast-agent.yaml`, with Python application code under `src/gmail_assistant/`. Google Workspace MCP owns Gmail authentication and API operations; FastAgent owns MCP transport and the model/tool loop. Our only runtime policy is an account-scoped tool allowlist and explicit terminal approval for Gmail writes.
+
+From its folder, install with `uv pip install --python ../../../.venv -e .` and run `../../../.venv/bin/python -m gmail_assistant` to select the shared environment explicitly. The previous custom client, local mailbox RAG, and DSPy optimizer are retired; existing data and credentials are left untouched. See its README for setup and the updated flow diagram.
 
 ### `mcp_browser_agent`
 

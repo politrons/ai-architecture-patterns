@@ -3,6 +3,12 @@
 Autonomous FastAgent service that monitors Kafka over the network and sends
 incident email through a Mail MCP server. It is a background agent, not a chat.
 
+## Architecture flow
+
+[![Architecture flow](docs/architecture-flow.png)](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Architecture and flows
 
 [![Kafka Watchmen application flows](docs/kafka-watchmen-flows.png)](docs/kafka-watchmen-flows.svg)

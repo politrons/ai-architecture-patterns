@@ -2,6 +2,12 @@
 
 A tiny library-hours assistant whose only facts are: **Monday-Friday 09:00-17:00; closed on weekends**. The goal is to see how NVIDIA NeMo Guardrails checks both a user's input and the model's output around a normal LangChain chain. There is no RAG, agent, API, or database.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Flow diagram
 
 ![NeMo Guardrails and LangChain request flow](docs/nemo-guardrails-flow.png)

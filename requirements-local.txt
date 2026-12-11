@@ -1,0 +1,8 @@
+# The repository's own Python packages, installed in editable mode into the root .venv.
+# Paths are relative to the repository root: run from there (scripts/setup_all.sh does).
+-e ./modules/governed-decision-support
+-e ./modules/adversarial-testing
+-e ./modules/coding-agent
+-e ./modules/autonomous-event-agent
+-e ./modules/confidence-router
+-e ./modules/mcp-agents-catalog/mcp_gmail_assistant

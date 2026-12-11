@@ -6,6 +6,12 @@ Python agents, MCP servers configured in YAML, local Ollama through an
 OpenAI-compatible endpoint, and MCP servers launched through stdio.
 ![Agent Smith Coding](img/agent.png)
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Agents
 
 | Agent | Purpose | MCP access |

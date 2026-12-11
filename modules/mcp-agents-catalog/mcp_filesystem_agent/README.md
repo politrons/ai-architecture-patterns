@@ -6,6 +6,12 @@
 - `fast-agent.yaml` defines the MCP server, allowed filesystem root, and Ollama endpoint.
 - The agent can inspect and modify files through Filesystem MCP when the user asks.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## What This MCP Does
 
 Filesystem MCP exposes controlled access to local directories. It is useful for:

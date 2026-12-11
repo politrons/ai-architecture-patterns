@@ -4,6 +4,12 @@ FastAPI and LangGraph implementation of a local underwriting/claims
 decision-support flow. Ollama runs every model operation on the same machine;
 the service makes recommendations only and records approved local outcomes.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Reference documentation
 
 - [System architecture](docs/architecture.md)

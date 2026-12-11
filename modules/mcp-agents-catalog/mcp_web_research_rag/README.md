@@ -7,6 +7,12 @@ A local chat assistant for internet research using:
 - Local RAG (TF-IDF) over indexed pages plus knowledge-base chunks.
 - Optional DSPy prompt optimization.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Setup (one-time)
 
 1. Install dependencies:

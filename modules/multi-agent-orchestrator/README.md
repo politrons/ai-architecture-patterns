@@ -6,6 +6,12 @@ Proof of concept for orchestrating 3 local agents:
 - `filesystem_agent` (creates/reads/writes files in local sandbox)
 - `gmail_agent` (searches/reads/sends emails via Gmail MCP)
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## 1) Requirements
 
 ### Ollama and local model

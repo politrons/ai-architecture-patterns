@@ -7,6 +7,12 @@
 - The agent can read or create files through Filesystem MCP.
 - The agent can perform local Git operations, including `git_push`, when explicitly requested.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## What These MCPs Do
 
 This POC wires two MCP servers into one FastAgent agent:

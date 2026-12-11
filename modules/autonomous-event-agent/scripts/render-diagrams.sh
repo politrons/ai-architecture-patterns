@@ -55,3 +55,4 @@ require_command sips
 render_svg "kafka-watchmen-flows" 1600 1260
 render_svg "kafka-watchmen-agent-internals" 1600 1570
 render_svg "kafka-watchmen-mcp-io-flow" 2000 1660
+render_svg "architecture-flow" 1280 1146

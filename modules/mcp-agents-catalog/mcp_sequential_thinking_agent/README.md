@@ -7,6 +7,12 @@
 - The agent uses Sequential Thinking MCP before answering, then returns
   subtasks, assumptions, risks, and a practical plan when the prompt requires it.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## What This MCP Does
 
 Sequential Thinking MCP exposes a tool for structured reasoning. It does not

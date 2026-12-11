@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="958" viewBox="0 0 1280 958" role="img" aria-labelledby="title desc">
+<title id="title">Python · A2A skill-based delegation</title>
+<desc id="desc">Discover Agent Cards, choose an entry agent, and delegate when a peer is a better skill match.. This pattern routes and delegates; it does not imply MCP tools or production authentication. Sources: README.md, a2a_poc/agent_runtime.py, configs/finops_agent.json</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#536b86"/></marker></defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#19344f">
+<text x="54" y="58" font-size="30" font-weight="700">Python · A2A skill-based delegation</text>
+<text x="54" y="92" font-size="17" fill="#50657b">Discover Agent Cards, choose an entry agent, and delegate when a peer is a better skill match.</text>
+<path d="M54 118 H1226" stroke="#d7e0eb"/>
+<path d="M394 223 L470 223" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="432" y="215" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">HTTP</text>
+<path d="M640 286 L640 317 L640 348" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M640 474 L640 505 L224 505 L224 536" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="432" y="497" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">own skill</text>
+<path d="M640 474 L640 505 L1056 505 L1056 536" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="848" y="497" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">better peer</text>
+<path d="M1056 536 L1056 511 L224 511 L224 536" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="640" y="503" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">HTTP</text>
+<path d="M224 662 L224 693 L640 693 L640 724" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g data-node="client"><rect x="54" y="160" width="340" height="126" rx="14" fill="#f0f3f7" stroke="#acb8c8" stroke-width="1.6"/>
+<text x="72" y="209.5" font-size="19" font-weight="700" fill="#19344f">User / demo client</text>
+<text x="72" y="232.5" font-size="16" font-weight="400" fill="#304f6d">Python · A2A SDK</text>
+<text x="72" y="252.5" font-size="14" font-weight="400" fill="#52667b">run_demo.py</text>
+</g>
+<g data-node="cards"><rect x="470" y="160" width="340" height="126" rx="14" fill="#f1edfc" stroke="#b3a5d5" stroke-width="1.6"/>
+<text x="488" y="209.5" font-size="19" font-weight="700" fill="#19344f">Discover peer capabilities</text>
+<text x="488" y="232.5" font-size="16" font-weight="400" fill="#304f6d">HTTP Agent Card lookup</text>
+<text x="488" y="252.5" font-size="14" font-weight="400" fill="#52667b">/.well-known/agent-card.json</text>
+</g>
+<g data-node="entry"><rect x="470" y="348" width="340" height="126" rx="14" fill="#eef5ff" stroke="#99b6d7" stroke-width="1.6"/>
+<text x="488" y="397.5" font-size="19" font-weight="700" fill="#19344f">Entry agent + skill scoring</text>
+<text x="488" y="420.5" font-size="16" font-weight="400" fill="#304f6d">FastAPI · A2A Python SDK</text>
+<text x="488" y="440.5" font-size="14" font-weight="400" fill="#52667b">FinOps :8001 / Comms :8002</text>
+</g>
+<g data-node="model"><rect x="54" y="536" width="340" height="126" rx="14" fill="#fff7dd" stroke="#d8bd73" stroke-width="1.6"/>
+<text x="72" y="585.5" font-size="19" font-weight="700" fill="#19344f">Answer using local model</text>
+<text x="72" y="608.5" font-size="16" font-weight="400" fill="#304f6d">Ollama HTTP · :11434</text>
+<text x="72" y="628.5" font-size="14" font-weight="400" fill="#52667b">FinOps / Comms model per config</text>
+</g>
+<g data-node="peer"><rect x="886" y="536" width="340" height="126" rx="14" fill="#eef5ff" stroke="#99b6d7" stroke-width="1.6"/>
+<text x="904" y="585.5" font-size="19" font-weight="700" fill="#19344f">Delegate to peer agent</text>
+<text x="904" y="608.5" font-size="16" font-weight="400" fill="#304f6d">A2A HTTP + JSON / REST</text>
+<text x="904" y="628.5" font-size="14" font-weight="400" fill="#52667b">POST /message:send</text>
+</g>
+<g data-node="answer"><rect x="470" y="724" width="340" height="126" rx="14" fill="#e8f5ec" stroke="#8eb79c" stroke-width="1.6"/>
+<text x="488" y="773.5" font-size="19" font-weight="700" fill="#19344f">Return agent response</text>
+<text x="488" y="796.5" font-size="16" font-weight="400" fill="#304f6d">A2A message / task metadata</text>
+<text x="488" y="816.5" font-size="14" font-weight="400" fill="#52667b">servedBy + delegation scores</text>
+</g>
+<text x="54" y="893" font-size="14" fill="#50657b">Solid arrows: execution / data flow. Dashed arrows: configuration or supporting dependency.</text>
+<text x="54" y="917" font-size="14" fill="#50657b">This pattern routes and delegates; it does not imply MCP tools or production authentication.</text>
+</g></svg>

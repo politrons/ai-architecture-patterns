@@ -9,6 +9,12 @@ Local X (Twitter) assistant with these capabilities:
 
 The runtime uses MCP with a community X server plus a local Qwen 3.5 router.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Selected MCP Server
 
 `rafaljanicki/x-twitter-mcp-server` is used as the MCP base because it had the highest star count among the 3 candidate repositories evaluated during this migration.

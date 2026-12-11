@@ -4,6 +4,12 @@ Java PoC with two local Ollama-backed agents that communicate with each other th
 
 This module belongs to the `AIJavaPatterns` Maven multi-module repository.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Agents
 
 - `Filesystem Agent` (`llama3.2:3b`, port `8001`): reasoning about files, paths, directories, read/write operations, and future filesystem MCP integration.

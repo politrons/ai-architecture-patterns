@@ -9,6 +9,12 @@
 - The LLM automatically sees the MCP tools declared for the agent.
 - The current agent instruction asks the model to use Browser MCP before answering every user request.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Files
 
 - `fast-agent.yaml`: equivalent of Spring's `application.yml` for the POC.

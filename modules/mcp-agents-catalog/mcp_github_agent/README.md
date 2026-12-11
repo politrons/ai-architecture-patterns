@@ -8,6 +8,12 @@
 - This POC is not the right tool for local `git push` from your checked-out repository.
   Use `../mcp_git_agent` for local Git status, commits, pulls, and pushes.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## What This MCP Does
 
 GitHub MCP exposes GitHub API operations as MCP tools. It is useful for:

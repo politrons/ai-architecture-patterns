@@ -4,6 +4,12 @@ A minimal POC for learning **Promptfoo**, a framework for evaluating LLM applica
 
 Promptfoo sends the same questions to the bot **with and without NeMo Guardrails**, checks the responses, and shows the results side by side. All model calls use local Ollama.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Setup
 
 Install Python 3.12+, Node.js 22.22.0+ (24 LTS recommended), npm, and Ollama. The bot and its adapter are Python; Node.js runs the Promptfoo engine.

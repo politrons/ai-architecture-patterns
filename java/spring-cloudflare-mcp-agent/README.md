@@ -9,6 +9,12 @@ Spring Boot module that uses:
 
 The module exposes a small HTTP API that lets an LLM answer questions about a Cloudflare site, zone, Pages project, Worker, or account scope by calling Cloudflare MCP tools under the hood.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Pattern
 
 This module demonstrates a practical AI-native Java pattern:

@@ -4,6 +4,12 @@ This module implements an Ollama-backed Kafka agent in Java.
 
 The PoC demonstrates one of the most common current patterns between LLMs and Kafka: consume business events from an input topic, enrich them with an LLM, and publish the enriched event to a downstream topic.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Standard Pattern
 
 The concrete use case in this module is support ticket enrichment:

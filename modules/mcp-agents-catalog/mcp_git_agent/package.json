@@ -1,0 +1,10 @@
+{
+  "name": "mcp-git-agent-poc",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local Filesystem and Git MCP runtime dependencies for the Python Git MCP Agent POC.",
+  "devDependencies": {
+    "@cyanheads/git-mcp-server": "2.15.1",
+    "@modelcontextprotocol/server-filesystem": "2026.1.14"
+  }
+}

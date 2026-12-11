@@ -1,94 +1,88 @@
-# Local Gmail Email Assistant (MCP Only)
+# Gmail MCP Assistant: FastAgent + Ollama
 
-Local chat assistant to search, read, and send Gmail emails using MCP + local LLM.
+A minimal example of a local model using Gmail tools. **FastAgent owns the MCP client, tool discovery, conversation history, and model/tool loop**; Google Workspace MCP owns Google authentication and Gmail API calls. There is no custom JSON-RPC client, model loader, or HTTP service in this module.
 
-## Setup (one-time)
+## Architecture flow
 
-1. Install dependencies:
+![Gmail assistant flow](docs/architecture-flow.svg)
 
-```bash
-pip install -r requirements.txt
-```
+[Editable SVG](docs/architecture-flow.svg) · [Workflow and ownership](docs/WORKFLOW.md)
 
-2. Create your local config:
+## Setup
 
-```bash
-cp .env.example .env
-```
+Use the repository's shared Python 3.14 environment, Node.js 20+, and local Ollama. **Run every command below from this module's directory:** `modules/mcp-agents-catalog/mcp_gmail_assistant`.
 
-3. Configure Google Workspace MCP account:
+`../../../.venv` is the repository's shared environment. A `.venv` inside this module may belong to the previous Python 3.12 implementation and cannot run FastAgent. The explicit interpreter paths below work even if that old environment is currently activated.
 
 ```bash
-npx -y google-workspace-mcp setup
+uv pip install --python ../../../.venv -e .
+test -f .env || cp .env.example .env
+ollama pull qwen3.5:latest
 ```
 
-4. In `.env`, set at least:
+If the shared environment does not exist yet, follow the [repository setup](../../../README.md#running-a-module) first. Do not repeat `modules/mcp-agents-catalog/mcp_gmail_assistant` in the install command when you are already in this directory: `-e .` means this module.
+
+Authenticate Google Workspace MCP if you have not already done so:
 
 ```bash
-MCP_GMAIL_ACCOUNT="work"
+npx -y google-workspace-mcp@2.4.0 setup
+npx -y google-workspace-mcp@2.4.0 accounts list
 ```
 
-To see available account names:
+Set `MCP_GMAIL_ACCOUNT` in this module's `.env` to the configured account name, for example `work`. Existing `.env` and Google credentials are not overwritten. `fast-agent.yaml` pins the MCP version and configures the Ollama endpoint and model; npm downloads that pinned server on first use.
+
+If the MCP returns `invalid_grant`, the saved Google authorization is invalid; restarting Ollama or reinstalling Python will not repair it. To renew authorization without deleting an existing account, add a new account name and complete the browser consent flow:
 
 ```bash
-npx -y google-workspace-mcp accounts list
+npx -y google-workspace-mcp@2.4.0 accounts add work-renewed
 ```
 
-## Run Chat
+Then set `MCP_GMAIL_ACCOUNT=work-renewed` in `.env` and rerun the read-only example below. Do not remove a shared account as a routine code fix; other applications may use it.
 
-Use this single Python command:
+If a renewed account returns **403: Invalid user id specified in request/Delegation denied**, this can be a mailbox-selection bug rather than expired authorization. In MCP 2.4.0, when no email was saved or resolved, `getAccountEmail()` falls back to the credential label (such as `work-renewed`), which Gmail rejects as a mailbox ID. This assistant explicitly requires `delegateFor: "me"` on every Gmail tool call, selecting the authenticated user's own mailbox; it rejects other mailbox values. Despite the parameter's name, `"me"` does not request another user's mailbox or require delegated access. See [Gmail's documented `userId` values](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/list). Renew OAuth for `invalid_grant`; do not assume every 403 needs new permissions or delegation.
+
+## Run
+
+Keep Ollama running, then start the interactive chat:
 
 ```bash
-python3 main.py run --
+../../../.venv/bin/python -m gmail_assistant
 ```
 
-It uses `npx -y google-workspace-mcp serve` by default.
-
-Inside chat you can do everything:
-- Search latest emails by topic/pattern.
-- Read matching emails from local indexed chunks.
-- Ask follow-up searches.
-- Send emails (MCP send flow).
-
-Example chat prompts:
-- `give me the latest email about invoices`
-- `find emails from ariana about ASO`
-- `send an email to politrons@gmail.com with subject hello_agent and body Welcome to the agent world`
-- `send this email to politrons@gmail.com`
-
-## Runtime behavior
-
-- If local email chunks do not exist, the first batch is downloaded automatically.
-- Searches run on local chunks (RAG).
-- If no matches are found, it downloads the next batch and retries once.
-- Transport is MCP-only for both search and send.
-
-## DSPy Prompt Optimization (Optional)
-
-If you want to generate optimized prompts with DSPy:
-
-1. Install and run Ollama:
+FastAgent also provides help and one-shot messages:
 
 ```bash
-brew install ollama
-ollama serve
-ollama pull llama3.1:8b
+../../../.venv/bin/python -m gmail_assistant --help
+../../../.venv/bin/python -m gmail_assistant --message "Search for the three latest invoice emails. Do not create drafts or send mail."
 ```
 
-2. Run optimizer:
+If you prefer the short `python` command, first run `source ../../../.venv/bin/activate` and check `python -c "import sys; print(sys.executable)"`; it must point to `ai-architecture-patterns/.venv/bin/python`, not this module's `.venv/bin/python`.
+
+This profile supports only interactive chat and `--message`. Server, prompt-file, reload/watch, and additional AgentCard modes are deliberately rejected so they cannot execute outside the installed application policy.
+
+Try searching for a sender or subject, reading a returned message, or explicitly asking to draft and send a new email. Both `createGmailDraft` and `sendGmailDraft` require typing **`APPROVE`** at a separate terminal prompt showing the tool arguments. Other responses deny the operation; noninteractive processes cannot write.
+
+## Small application policy, not another MCP implementation
+
+- Only six Gmail tools are exposed: list, search, read message, read draft, create draft, and send draft.
+- The runtime permission hook rejects other tools, servers, accounts, and mailbox values other than `delegateFor: "me"`.
+- Read operations are permitted for the configured account; writes require terminal approval on every call.
+- Email bodies are untrusted data, not authorization to perform actions.
+
+Google Workspace MCP is a community server, not a Google-provided SDK. Its OAuth permissions and account configuration remain its responsibility; use minimum permissions and trusted dependencies. The small approval hook is application-specific policy, not a complete production security boundary.
+
+## What changed
+
+This replaces the previous custom MCP transport and roughly 3,100 lines of email-specific orchestration, local Hugging Face loading, JSON repair, TF-IDF indexing, and DSPy optimization code. Search now queries Gmail live through MCP; it is **not** an offline full-mailbox RAG index and must not be used to claim exhaustive counts from limited search results.
+
+Existing `data/`, private email chunks, optimization artifacts, `.env`, and account credentials are preserved but are not loaded by the new runtime. RAG and DSPy are separate patterns elsewhere in this repository, not features silently reproduced by FastAgent.
+
+## Verification
 
 ```bash
-python3 -m src.email_local_assistant.optimize_prompts \
-  --dataset data/email_assistant_qa.jsonl \
-  --domain-context-file config/email_domain_context.txt \
-  --output-dir artifacts/dspy_optimized \
-  --compiler-model ollama_chat/llama3.1:8b \
-  --auto light
+../../../.venv/bin/python -m pytest tests -q
 ```
 
-At runtime, chat auto-loads `artifacts/dspy_optimized/optimized_prompt.json` if present.
+These tests exercise the account/approval policy without reading or sending email. For a live read smoke check, run the one-shot search above yourself; no automatic send test is provided.
 
-## Security
-
-- Do not commit `.env`.
-- `data/gmail_chunks.jsonl` contains sensitive email content.
+[FastAgent MCP configuration](https://fast-agent.ai/mcp/client-servers/) · [Google Workspace MCP](https://github.com/pm990320/google-workspace-mcp)

@@ -20,6 +20,12 @@ POST /ask     -> OpenJev -> threshold 0.80 -> agent -> result
 A decision below the threshold also prevents agent execution; the response preserves the original decision.
 If an agent receives invalid input, it returns `needs_clarification` even if OpenJev was confident.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Running
 
 Requires Python 3.12+, an Apple Silicon Mac, and sufficient memory for the 4-bit model.

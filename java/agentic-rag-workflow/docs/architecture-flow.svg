@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1146" viewBox="0 0 1280 1146" role="img" aria-labelledby="title desc">
+<title id="title">Java · Evidence-grounded RAG workflow</title>
+<desc id="desc">A plain Java workflow retrieves traceable chunks before constructing a prompt for the local model.. The implemented retriever is keyword-based; this module is a Java CLI, not a Spring HTTP service. Sources: README.md, src/main/java/com/example/agenticrag/business/RagWorkflow.java</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#536b86"/></marker></defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#19344f">
+<text x="54" y="58" font-size="30" font-weight="700">Java · Evidence-grounded RAG workflow</text>
+<text x="54" y="92" font-size="17" fill="#50657b">A plain Java workflow retrieves traceable chunks before constructing a prompt for the local model.</text>
+<path d="M54 118 H1226" stroke="#d7e0eb"/>
+<path d="M224 286 L224 317 L640 317 L640 348" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1056 286 L1056 317 L1056 348" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1056 474 L1056 505 L640 505 L640 536" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="848" y="497" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">evidence</text>
+<path d="M640 474 L640 505 L640 536" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M640 662 L640 693 L640 724" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M810 787 L886 787" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="848" y="779" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">HTTP</text>
+<path d="M1056 850 L1056 881 L640 881 L640 912" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g data-node="cli"><rect x="54" y="160" width="340" height="126" rx="14" fill="#f0f3f7" stroke="#acb8c8" stroke-width="1.6"/>
+<text x="72" y="218.5" font-size="19" font-weight="700" fill="#19344f">User question</text>
+<text x="72" y="241.5" font-size="16" font-weight="400" fill="#304f6d">Java CLI · DemoClient</text>
+</g>
+<g data-node="docs"><rect x="886" y="160" width="340" height="126" rx="14" fill="#f1edfc" stroke="#b3a5d5" stroke-width="1.6"/>
+<text x="904" y="218.5" font-size="19" font-weight="700" fill="#19344f">Trusted documents</text>
+<text x="904" y="241.5" font-size="16" font-weight="400" fill="#304f6d">Markdown / text files</text>
+</g>
+<g data-node="workflow"><rect x="470" y="348" width="340" height="126" rx="14" fill="#eef5ff" stroke="#99b6d7" stroke-width="1.6"/>
+<text x="488" y="406.5" font-size="19" font-weight="700" fill="#19344f">RagWorkflow</text>
+<text x="488" y="429.5" font-size="16" font-weight="400" fill="#304f6d">Java · orchestration</text>
+</g>
+<g data-node="index"><rect x="886" y="348" width="340" height="126" rx="14" fill="#f1edfc" stroke="#b3a5d5" stroke-width="1.6"/>
+<text x="904" y="406.5" font-size="19" font-weight="700" fill="#19344f">Chunk and hold evidence</text>
+<text x="904" y="429.5" font-size="16" font-weight="400" fill="#304f6d">TextChunker + in-memory KB</text>
+</g>
+<g data-node="retrieve"><rect x="470" y="536" width="340" height="126" rx="14" fill="#eef5ff" stroke="#99b6d7" stroke-width="1.6"/>
+<text x="488" y="585.5" font-size="19" font-weight="700" fill="#19344f">Select relevant chunks</text>
+<text x="488" y="608.5" font-size="16" font-weight="400" fill="#304f6d">KeywordRetriever</text>
+<text x="488" y="628.5" font-size="14" font-weight="400" fill="#52667b">Lexical scoring; no vector DB</text>
+</g>
+<g data-node="compose"><rect x="470" y="724" width="340" height="126" rx="14" fill="#eef5ff" stroke="#99b6d7" stroke-width="1.6"/>
+<text x="488" y="773.5" font-size="19" font-weight="700" fill="#19344f">Build grounded prompt</text>
+<text x="488" y="796.5" font-size="16" font-weight="400" fill="#304f6d">GroundedAnswerComposer</text>
+<text x="488" y="816.5" font-size="14" font-weight="400" fill="#52667b">Question + selected evidence</text>
+</g>
+<g data-node="model"><rect x="886" y="724" width="340" height="126" rx="14" fill="#fff7dd" stroke="#d8bd73" stroke-width="1.6"/>
+<text x="904" y="773.5" font-size="19" font-weight="700" fill="#19344f">Generate constrained answer</text>
+<text x="904" y="796.5" font-size="16" font-weight="400" fill="#304f6d">Java HttpClient → Ollama HTTP</text>
+<text x="904" y="816.5" font-size="14" font-weight="400" fill="#52667b">POST /api/generate</text>
+</g>
+<g data-node="result"><rect x="470" y="912" width="340" height="126" rx="14" fill="#e8f5ec" stroke="#8eb79c" stroke-width="1.6"/>
+<text x="488" y="970.5" font-size="19" font-weight="700" fill="#19344f">Answer + citations + previews</text>
+<text x="488" y="993.5" font-size="16" font-weight="400" fill="#304f6d">GroundedAnswer → CLI</text>
+</g>
+<text x="54" y="1081" font-size="14" fill="#50657b">Solid arrows: execution / data flow. Dashed arrows: configuration or supporting dependency.</text>
+<text x="54" y="1105" font-size="14" fill="#50657b">The implemented retriever is keyword-based; this module is a Java CLI, not a Spring HTTP service.</text>
+</g></svg>

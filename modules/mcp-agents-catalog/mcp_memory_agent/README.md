@@ -6,6 +6,12 @@
 - `fast-agent.yaml` defines the MCP server, Ollama endpoint, and memory file path.
 - Memory is persisted locally as a knowledge graph file in `data/memory.jsonl`.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## What Memory Stores
 
 Memory MCP stores a local knowledge graph:

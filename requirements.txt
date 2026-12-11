@@ -1,0 +1,53 @@
+# Python dependencies of every module, installed together in the root .venv (Python 3.14).
+# Install with scripts/setup_all.sh (or the IDE's sync). Resolved and tested for macOS on Apple Silicon.
+# The repository's own packages are in requirements-local.txt.
+# Kept out on purpose: confidence-router's MLX model server, which uses its own
+# .openjev-venv (scripts/setup_openjev.sh), and the Java modules.
+
+# a2a-agents
+a2a-sdk[http-server]>=1.0.2
+protobuf>=5.29.5,<7
+
+# Shared web and test tooling
+fastapi>=0.136.1
+uvicorn[standard]>=0.35.0
+httpx>=0.28.1
+pydantic>=2.10,<3
+pydantic-settings>=2.7,<3
+pytest>=8.3,<9
+pytest-asyncio>=0.25,<1
+ruff>=0.11,<1
+pre-commit>=4,<5
+
+# guardrails, adversarial-testing
+nemoguardrails==0.24.1
+langchain-core==1.7.0
+langchain-ollama==1.1.0
+
+# coding-agent, autonomous-event-agent, mcp-agents-catalog agents
+fast-agent-mcp>=0.7.12,<0.8.0
+pydantic-evals>=1.107.0,<2.0.0
+confluent-kafka>=2.8.0,<3.0.0
+PyYAML>=6.0.2,<7.0.0
+python-dotenv>=1.2.2,<2.0.0
+
+# confidence-router
+typesafe-sdk==0.7.2
+
+# governed-decision-support
+langgraph>=1.0,<2
+PyJWT[crypto]>=2.10,<3
+langgraph-checkpoint-postgres>=2,<4
+psycopg[binary]>=3.2,<4
+
+# mcp_x_assistant, mcp_web_research_rag, prompt-optimization-dspy
+dspy-ai>=2.6.0
+transformers>=4.40.0
+torch>=2.1.0
+sentencepiece>=0.1.99
+requests>=2.31.0
+requests-oauthlib>=2.0.0
+x-twitter-mcp
+mlflow>=2.16.0
+databricks-sdk>=0.44.0
+pandas>=2.0.0

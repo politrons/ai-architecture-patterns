@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="958" viewBox="0 0 1280 958" role="img" aria-labelledby="title desc">
+<title id="title">Python · GitHub MCP agent</title>
+<desc id="desc">The local model requests tools; FastAgent executes them and feeds their results into the conversation.. Configured read-only by default; this is GitHub API access, not local git commit or push. Sources: README.md, agent.py, fast-agent.yaml</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#536b86"/></marker></defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#19344f">
+<text x="54" y="58" font-size="30" font-weight="700">Python · GitHub MCP agent</text>
+<text x="54" y="92" font-size="17" fill="#50657b">The local model requests tools; FastAgent executes them and feeds their results into the conversation.</text>
+<path d="M54 118 H1226" stroke="#d7e0eb"/>
+<path d="M394 223 L470 223" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M810 223 L886 223" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="848" y="215" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">HTTP</text>
+<path d="M394 411 L470 411" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="432" y="403" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">configure</text>
+<path d="M640 286 L640 317 L640 348" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="648" y="301.5" text-anchor="start" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">MCP stdio</text>
+<path d="M640 474 L640 505 L640 536" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M640 662 L640 693 L640 724" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g data-node="cli"><rect x="54" y="160" width="340" height="126" rx="14" fill="#f0f3f7" stroke="#acb8c8" stroke-width="1.6"/>
+<text x="72" y="218.5" font-size="19" font-weight="700" fill="#19344f">User task</text>
+<text x="72" y="241.5" font-size="16" font-weight="400" fill="#304f6d">Python CLI · agent.py</text>
+</g>
+<g data-node="agent"><rect x="470" y="160" width="340" height="126" rx="14" fill="#eef5ff" stroke="#99b6d7" stroke-width="1.6"/>
+<text x="488" y="218.5" font-size="19" font-weight="700" fill="#19344f">Agent tool-calling loop</text>
+<text x="488" y="241.5" font-size="16" font-weight="400" fill="#304f6d">Python · FastAgent</text>
+</g>
+<g data-node="model"><rect x="886" y="160" width="340" height="126" rx="14" fill="#fff7dd" stroke="#d8bd73" stroke-width="1.6"/>
+<text x="904" y="209.5" font-size="19" font-weight="700" fill="#19344f">Local language model</text>
+<text x="904" y="232.5" font-size="16" font-weight="400" fill="#304f6d">Ollama · HTTP /v1</text>
+<text x="904" y="252.5" font-size="14" font-weight="400" fill="#52667b">OpenAI-compatible endpoint</text>
+</g>
+<g data-node="config"><rect x="54" y="348" width="340" height="126" rx="14" fill="#f1edfc" stroke="#b3a5d5" stroke-width="1.6"/>
+<text x="72" y="406.5" font-size="19" font-weight="700" fill="#19344f">Model and tool wiring</text>
+<text x="72" y="429.5" font-size="16" font-weight="400" fill="#304f6d">fast-agent.yaml</text>
+</g>
+<g data-node="tool"><rect x="470" y="348" width="340" height="126" rx="14" fill="#eaf6f7" stroke="#8fbdc2" stroke-width="1.6"/>
+<text x="488" y="406.5" font-size="19" font-weight="700" fill="#19344f">Official GitHub MCP server</text>
+<text x="488" y="429.5" font-size="16" font-weight="400" fill="#304f6d">Docker · MCP stdio</text>
+</g>
+<g data-node="resource"><rect x="470" y="536" width="340" height="126" rx="14" fill="#f1edfc" stroke="#b3a5d5" stroke-width="1.6"/>
+<text x="488" y="594.5" font-size="19" font-weight="700" fill="#19344f">GitHub repository data</text>
+<text x="488" y="617.5" font-size="16" font-weight="400" fill="#304f6d">GitHub API · HTTPS / PAT</text>
+</g>
+<g data-node="answer"><rect x="470" y="724" width="340" height="126" rx="14" fill="#e8f5ec" stroke="#8eb79c" stroke-width="1.6"/>
+<text x="488" y="782.5" font-size="19" font-weight="700" fill="#19344f">Answer using tool results</text>
+<text x="488" y="805.5" font-size="16" font-weight="400" fill="#304f6d">FastAgent → CLI output</text>
+</g>
+<text x="54" y="893" font-size="14" fill="#50657b">Solid arrows: execution / data flow. Dashed arrows: configuration or supporting dependency.</text>
+<text x="54" y="917" font-size="14" fill="#50657b">Configured read-only by default; this is GitHub API access, not local git commit or push.</text>
+</g></svg>

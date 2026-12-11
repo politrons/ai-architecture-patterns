@@ -2,6 +2,12 @@
 
 Federated agent orchestration pattern implemented with 4 independent Spring Boot services and local LLMs.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Services
 
 - `federation-orchestrator-agent`: receives one business prompt, creates an execution plan, and coordinates the workflow.

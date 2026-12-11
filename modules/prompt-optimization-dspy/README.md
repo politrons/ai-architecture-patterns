@@ -8,6 +8,12 @@ This repository contains an end-to-end PoC for:
 4. Registering the final model in Unity Catalog.
 5. Deploying it to Mosaic AI Model Serving.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Architecture
 
 - `src/poc_dspy_databricks/optimize_prompts.py`

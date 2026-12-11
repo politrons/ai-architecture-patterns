@@ -9,6 +9,12 @@ The PoC demonstrates:
 - Skill-based routing using the `skills` declared in each Agent Card
 - Agent-to-agent delegation when another peer is a better match for the request
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## Proposed Specialization
 
 - **FinOps Agent** (`llama3.2:3b`)

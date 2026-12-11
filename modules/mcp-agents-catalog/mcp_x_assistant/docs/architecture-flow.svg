@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="958" viewBox="0 0 1280 958" role="img" aria-labelledby="title desc">
+<title id="title">Python · Intent-routed X MCP assistant</title>
+<desc id="desc">A local router selects posts, likes, DMs or publish operations, with a specific REST fallback for DMs.. This example is intent routing plus MCP, not vector retrieval; publish is a real external write operation. Sources: README.md, src/x_local_assistant/ask_x.py, src/x_local_assistant/mcp_x.py</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#536b86"/></marker></defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#19344f">
+<text x="54" y="58" font-size="30" font-weight="700">Python · Intent-routed X MCP assistant</text>
+<text x="54" y="92" font-size="17" fill="#50657b">A local router selects posts, likes, DMs or publish operations, with a specific REST fallback for DMs.</text>
+<path d="M54 118 H1226" stroke="#d7e0eb"/>
+<path d="M394 223 L470 223" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M640 286 L640 317 L640 348" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="648" y="301.5" text-anchor="start" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">operation</text>
+<path d="M640 474 L640 505 L640 536" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="648" y="489.5" text-anchor="start" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">HTTPS</text>
+<path d="M640 474 L640 505 L1056 505 L1056 536" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="848" y="497" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">no DM tool</text>
+<path d="M640 662 L640 693 L640 724" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1056 662 L1056 693 L640 693 L640 724" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g data-node="chat"><rect x="54" y="160" width="340" height="126" rx="14" fill="#f0f3f7" stroke="#acb8c8" stroke-width="1.6"/>
+<text x="72" y="218.5" font-size="19" font-weight="700" fill="#19344f">User command</text>
+<text x="72" y="241.5" font-size="16" font-weight="400" fill="#304f6d">Python CLI · main.py run</text>
+</g>
+<g data-node="route"><rect x="470" y="160" width="340" height="126" rx="14" fill="#fff7dd" stroke="#d8bd73" stroke-width="1.6"/>
+<text x="488" y="209.5" font-size="19" font-weight="700" fill="#19344f">Route user intent</text>
+<text x="488" y="232.5" font-size="16" font-weight="400" fill="#304f6d">HF Transformers · Qwen</text>
+<text x="488" y="252.5" font-size="14" font-weight="400" fill="#52667b">Optional keyword-only routing</text>
+</g>
+<g data-node="mcp"><rect x="470" y="348" width="340" height="126" rx="14" fill="#eaf6f7" stroke="#8fbdc2" stroke-width="1.6"/>
+<text x="488" y="397.5" font-size="19" font-weight="700" fill="#19344f">X community MCP server</text>
+<text x="488" y="420.5" font-size="16" font-weight="400" fill="#304f6d">Python · MCP stdio</text>
+<text x="488" y="440.5" font-size="14" font-weight="400" fill="#52667b">Tool discovery and invocation</text>
+</g>
+<g data-node="api"><rect x="470" y="536" width="340" height="126" rx="14" fill="#f1edfc" stroke="#b3a5d5" stroke-width="1.6"/>
+<text x="488" y="585.5" font-size="19" font-weight="700" fill="#19344f">Posts / likes / DMs / publish</text>
+<text x="488" y="608.5" font-size="16" font-weight="400" fill="#304f6d">X API · HTTPS</text>
+<text x="488" y="628.5" font-size="14" font-weight="400" fill="#52667b">Configured OAuth credentials</text>
+</g>
+<g data-node="fallback"><rect x="886" y="536" width="340" height="126" rx="14" fill="#eaf6f7" stroke="#8fbdc2" stroke-width="1.6"/>
+<text x="904" y="585.5" font-size="19" font-weight="700" fill="#19344f">DM REST fallback</text>
+<text x="904" y="608.5" font-size="16" font-weight="400" fill="#304f6d">HTTPS · OAuth 1.0a</text>
+<text x="904" y="628.5" font-size="14" font-weight="400" fill="#52667b">If MCP has no DM tool</text>
+</g>
+<g data-node="result"><rect x="470" y="724" width="340" height="126" rx="14" fill="#e8f5ec" stroke="#8eb79c" stroke-width="1.6"/>
+<text x="488" y="782.5" font-size="19" font-weight="700" fill="#19344f">Normalize and return result</text>
+<text x="488" y="805.5" font-size="16" font-weight="400" fill="#304f6d">Python CLI output</text>
+</g>
+<text x="54" y="893" font-size="14" fill="#50657b">Solid arrows: execution / data flow. Dashed arrows: configuration or supporting dependency.</text>
+<text x="54" y="917" font-size="14" fill="#50657b">This example is intent routing plus MCP, not vector retrieval; publish is a real external write operation.</text>
+</g></svg>

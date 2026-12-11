@@ -4,6 +4,12 @@ This module implements an Ollama-backed Retrieval-Augmented Generation workflow 
 
 The goal is educational: every class documents one AI-native responsibility, and the package structure keeps the workflow easy to follow.
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## What This Module Teaches
 
 1. Load trusted source documents.

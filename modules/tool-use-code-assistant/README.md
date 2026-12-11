@@ -1,5 +1,11 @@
 # Local Code Assistant Chat
 
+## Architecture flow
+
+![Architecture flow](docs/architecture-flow.svg)
+
+[Editable SVG](docs/architecture-flow.svg). Technology and transport labels reflect this module's implementation.
+
 ## 1) Download the local model
 
 ```bash
