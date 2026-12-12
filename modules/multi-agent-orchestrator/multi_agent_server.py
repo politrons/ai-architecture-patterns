@@ -1,164 +1,68 @@
-#!/usr/bin/env python3
-"""HTTP chat server for local 3-agent orchestration with Ollama + Gmail MCP."""
+"""FastAPI HTTP adapter for FastAgent, Ollama, and Filesystem/Gmail MCP."""
 
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
 import os
-import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from filesystem_sandbox import FilesystemSandbox
-from multi_agent_runtime import FilesystemAgent, GmailAgent, GmailMcpGateway, OrchestratorAgent
-from ollama_local import OllamaLocalClient
+import httpx
+import uvicorn
+from dotenv import load_dotenv
+from fast_agent.types import PromptMessageExtended
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse, JSONResponse
+from mcp.types import TextContent
+from pydantic import BaseModel, Field
+
+from agent_setup import agent_session
 
 BASE_DIR = Path(__file__).resolve().parent
 HTML_TEMPLATE_PATH = BASE_DIR / "chat_ui.html"
 
 
-def _load_env_file(path: str = ".env") -> None:
-    env_path = Path(path)
-    if not env_path.exists():
-        return
+class ChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
 
-    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        key = key.strip()
-        value = value.strip().strip("'").strip('"')
-        if key:
-            os.environ.setdefault(key, value)
+
+class ChatRequest(BaseModel):
+    history: list[ChatMessage] = Field(min_length=1)
+
+
+class ChatReply(BaseModel):
+    reply: str
 
 
 def render_html_page(model_name: str, request_timeout_ms: int) -> str:
     try:
         template = HTML_TEMPLATE_PATH.read_text(encoding="utf-8")
     except OSError as exc:
-        raise RuntimeError(f"Cannot read HTML template at {HTML_TEMPLATE_PATH}: {exc}") from exc
-    html = template.replace("Local Gemma 4 Code Chat", "Local Multi-Agent Orchestrator")
-    html = html.replace("__MODEL__", model_name)
+        raise RuntimeError(
+            f"Cannot read HTML template at {HTML_TEMPLATE_PATH}: {exc}"
+        ) from exc
+    html = template.replace("__MODEL__", json.dumps(model_name).replace("<", "\\u003c"))
     return html.replace("__REQUEST_TIMEOUT_MS__", str(request_timeout_ms))
 
 
-class ChatHandler(BaseHTTPRequestHandler):
-    model_name = "qwen3-coder:30b"
-    ollama_base_url = "http://127.0.0.1:11434"
-    ollama_timeout_s = 300
-    ui_timeout_s = 0
-    ollama_num_predict = 512
-    mcp_server_command = "npx -y google-workspace-mcp serve"
-    mcp_account = ""
-    workdir = str(Path.cwd())
-    ollama_client: OllamaLocalClient | None = None
-    orchestrator: OrchestratorAgent | None = None
-    fs_sandbox: FilesystemSandbox | None = None
-    fs_lock = threading.Lock()
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    load_dotenv(os.environ.get("ENV_FILE", ".env"))
 
-    def _send_json(self, status: int, payload: dict[str, Any]) -> None:
-        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
-
-    def _send_html(self, status: int, html: str) -> None:
-        data = html.encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
-
-    def do_GET(self) -> None:  # noqa: N802
-        if self.path == "/api/health":
-            if self.ollama_client is None:
-                self._send_json(500, {"error": "Ollama client not configured"})
-                return
-            ok, error = self.ollama_client.check_health(timeout_s=3)
-            payload: dict[str, Any] = {
-                "ok": True,
-                "mode": "multi-agent",
-                "model": self.model_name,
-                "ollama_base_url": self.ollama_base_url,
-                "ollama_reachable": ok,
-                "request_timeout_s": self.ollama_timeout_s,
-                "ui_timeout_s": self.ui_timeout_s,
-                "ollama_num_predict": self.ollama_num_predict,
-                "workdir": self.workdir,
-                "mcp_server_command": self.mcp_server_command,
-                "mcp_account": self.mcp_account,
-            }
-            if error:
-                payload["ollama_error"] = error
-            self._send_json(200, payload)
-            return
-
-        if self.path != "/":
-            self._send_html(404, "<h1>404</h1>")
-            return
-        try:
-            html = render_html_page(
-                self.model_name,
-                request_timeout_ms=max(0, int(self.ui_timeout_s * 1000)),
-            )
-        except RuntimeError as exc:
-            self._send_html(500, f"<h1>500</h1><pre>{exc}</pre>")
-            return
-        self._send_html(200, html)
-
-    def do_POST(self) -> None:  # noqa: N802
-        if self.path != "/api/chat":
-            self._send_json(404, {"error": "Not found"})
-            return
-
-        content_length = int(self.headers.get("Content-Length", "0"))
-        raw = self.rfile.read(content_length).decode("utf-8")
-        try:
-            payload = json.loads(raw) if raw else {}
-        except json.JSONDecodeError:
-            self._send_json(400, {"error": "Invalid JSON"})
-            return
-
-        history = payload.get("history", [])
-        if not isinstance(history, list):
-            self._send_json(400, {"error": "`history` must be a list"})
-            return
-        if not history:
-            self._send_json(400, {"error": "No messages to process"})
-            return
-
-        if self.orchestrator is None:
-            self._send_json(500, {"error": "Orchestrator not configured"})
-            return
-
-        try:
-            reply = self.orchestrator.run(history)
-        except Exception as exc:  # noqa: BLE001
-            self._send_json(500, {"error": str(exc)})
-            return
-
-        self._send_json(200, {"reply": reply})
-
-    def log_message(self, fmt: str, *args: Any) -> None:
-        return
-
-
-def main() -> None:
-    _load_env_file(os.environ.get("ENV_FILE", ".env"))
-
-    parser = argparse.ArgumentParser(description="Local multi-agent orchestration chat (Ollama + Gmail MCP)")
+    parser = argparse.ArgumentParser(
+        description="Local multi-agent orchestration chat (Ollama + Gmail MCP)"
+    )
     parser.add_argument("--host", default=os.environ.get("CHAT_HOST", "127.0.0.1"))
-    parser.add_argument("--port", type=int, default=int(os.environ.get("CHAT_PORT", "8787")))
+    parser.add_argument(
+        "--port", type=int, default=int(os.environ.get("CHAT_PORT", "8787"))
+    )
     parser.add_argument(
         "--model",
-        default=os.environ.get("CHAT_MODEL", "qwen3-coder:30b"),
-        help="Ollama model tag (default: qwen3-coder:30b)",
+        default=os.environ.get("CHAT_MODEL", "qwen3.5:latest"),
+        help="Ollama model tag (default: qwen3.5:latest)",
     )
     parser.add_argument(
         "--ollama",
@@ -169,7 +73,7 @@ def main() -> None:
         "--timeout",
         type=int,
         default=int(os.environ.get("CHAT_TIMEOUT", "300")),
-        help="Timeout in seconds for each model response",
+        help="Timeout in seconds for the complete chat turn",
     )
     parser.add_argument(
         "--ui-timeout",
@@ -180,18 +84,18 @@ def main() -> None:
     parser.add_argument(
         "--num-predict",
         type=int,
-        default=int(os.environ.get("CHAT_NUM_PREDICT", "512")),
-        help="Max generated tokens per Ollama call",
+        default=int(os.environ.get("CHAT_NUM_PREDICT", "1536")),
+        help="Max generated tokens per model call",
     )
     parser.add_argument(
         "--workdir",
-        default=os.environ.get("CHAT_WORKDIR", str(Path.cwd())),
+        default=os.environ.get("CHAT_WORKDIR", "./sandbox"),
         help="Filesystem workdir used by filesystem agent",
     )
     parser.add_argument(
         "--mcp-server-command",
-        default=os.environ.get("MCP_SERVER_COMMAND", "npx -y google-workspace-mcp serve"),
-        help="Command used to launch Gmail MCP server",
+        default=os.environ.get("MCP_SERVER_COMMAND", ""),
+        help="Optional Gmail command override; otherwise use the pinned YAML server",
     )
     parser.add_argument(
         "--mcp-account",
@@ -210,68 +114,91 @@ def main() -> None:
         default=int(os.environ.get("MCP_REQUEST_TIMEOUT", "45")),
         help="Seconds to wait for each MCP request",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    args.workdir = str(Path(args.workdir).expanduser().resolve())
+    args.mcp_account = args.mcp_account.strip()
+    if args.timeout <= 0 or args.num_predict <= 0:
+        parser.error("--timeout and --num-predict must be positive")
+    return args
 
-    workdir = Path(args.workdir).expanduser()
-    if not workdir.is_absolute():
-        workdir = (Path.cwd() / workdir).resolve(strict=False)
 
-    ollama_client = OllamaLocalClient(
-        base_url=args.ollama,
-        model=args.model,
-        timeout_s=args.timeout,
-        num_predict=args.num_predict,
-    )
-    fs_sandbox = FilesystemSandbox(workdir)
-    fs_lock = threading.Lock()
+def create_app(args: argparse.Namespace) -> FastAPI:
+    """Expose the agents without implementing another model/tool/MCP loop."""
 
-    filesystem_agent = FilesystemAgent(
-        ollama_client=ollama_client,
-        filesystem=fs_sandbox,
-        fs_lock=fs_lock,
-    )
-    gmail_gateway = GmailMcpGateway(
-        mcp_server_command=args.mcp_server_command,
-        mcp_account=args.mcp_account,
-        startup_timeout_s=args.mcp_startup_timeout,
-        request_timeout_s=args.mcp_request_timeout,
-        default_attachment_root=fs_sandbox.root,
-    )
-    gmail_agent = GmailAgent(
-        ollama_client=ollama_client,
-        gateway=gmail_gateway,
-    )
-    orchestrator = OrchestratorAgent(
-        ollama_client=ollama_client,
-        filesystem_agent=filesystem_agent,
-        gmail_agent=gmail_agent,
-        workdir=fs_sandbox.root,
-    )
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        async with agent_session(args) as agents, httpx.AsyncClient(timeout=3) as http:
+            app.state.agents = agents
+            app.state.http = http
+            app.state.chat_lock = asyncio.Lock()
+            yield
 
-    ChatHandler.model_name = args.model
-    ChatHandler.ollama_base_url = args.ollama
-    ChatHandler.ollama_timeout_s = args.timeout
-    ChatHandler.ui_timeout_s = args.ui_timeout
-    ChatHandler.ollama_num_predict = args.num_predict
-    ChatHandler.mcp_server_command = args.mcp_server_command
-    ChatHandler.mcp_account = args.mcp_account
-    ChatHandler.workdir = str(fs_sandbox.root)
-    ChatHandler.ollama_client = ollama_client
-    ChatHandler.orchestrator = orchestrator
-    ChatHandler.fs_sandbox = fs_sandbox
-    ChatHandler.fs_lock = fs_lock
+    app = FastAPI(title="Local Multi-Agent Orchestrator", lifespan=lifespan)
 
-    server = ThreadingHTTPServer((args.host, args.port), ChatHandler)
-    print(f"Local multi-agent chat on http://{args.host}:{args.port}")
-    print(f"Model: {args.model}")
-    print(f"Ollama: {args.ollama}")
-    print(f"Ollama timeout per call: {args.timeout}s")
-    print(f"Ollama max tokens per call: {args.num_predict}")
-    print(f"Browser request timeout: {'disabled' if args.ui_timeout <= 0 else str(args.ui_timeout) + 's'}")
-    print(f"Filesystem workdir: {fs_sandbox.root}")
-    print(f"Gmail MCP command: {args.mcp_server_command}")
-    print(f"Gmail MCP account: {args.mcp_account or '(auto/none)'}")
-    server.serve_forever()
+    @app.get("/", response_class=HTMLResponse)
+    def index() -> str:
+        return render_html_page(
+            args.model, request_timeout_ms=max(0, args.ui_timeout * 1000)
+        )
+
+    @app.get("/api/health")
+    async def health() -> dict[str, Any]:
+        error = None
+        try:
+            response = await app.state.http.get(args.ollama.rstrip("/") + "/api/tags")
+            response.raise_for_status()
+        except httpx.HTTPError as exc:
+            error = str(exc)
+        payload = {
+            "ok": True,
+            "mode": "multi-agent",
+            "model": args.model,
+            "ollama_base_url": args.ollama,
+            "ollama_reachable": error is None,
+            "request_timeout_s": args.timeout,
+            "ui_timeout_s": args.ui_timeout,
+            "ollama_num_predict": args.num_predict,
+            "workdir": args.workdir,
+            "mcp_server_command": args.mcp_server_command,
+            "mcp_account": args.mcp_account,
+            "runtime": "FastAgent",
+            "gmail_enabled": bool(args.mcp_account),
+        }
+        if error:
+            payload["ollama_error"] = error
+        return payload
+
+    @app.post("/api/chat", response_model=ChatReply)
+    async def chat(request: ChatRequest) -> ChatReply | JSONResponse:
+        messages = [
+            PromptMessageExtended(
+                role=message.role,
+                content=[TextContent(type="text", text=message.content)],
+            )
+            for message in request.history
+        ]
+        try:
+            # Serialize shared agent use; use_history=False prevents cross-request history.
+            async with app.state.chat_lock, asyncio.timeout(args.timeout):
+                reply = await app.state.agents.orchestrator.send(messages)
+        except TimeoutError:
+            return JSONResponse(
+                status_code=504, content={"error": "Chat turn timed out."}
+            )
+        except Exception as exc:  # noqa: BLE001
+            return JSONResponse(status_code=500, content={"error": str(exc)})
+        if not reply.strip():
+            return JSONResponse(
+                status_code=502, content={"error": "Model returned an empty reply."}
+            )
+        return ChatReply(reply=reply)
+
+    return app
+
+
+def main() -> None:
+    args = parse_args()
+    uvicorn.run(create_app(args), host=args.host, port=args.port)
 
 
 if __name__ == "__main__":

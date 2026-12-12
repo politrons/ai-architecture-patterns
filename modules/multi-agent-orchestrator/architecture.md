@@ -1,60 +1,25 @@
 # Architecture
 
-## Current POC (3-agent orchestration)
+```mermaid
+flowchart TD
+    Browser[Browser chat] -->|HTTP| API[FastAPI + Uvicorn]
+    API -->|async send| Coordinator[FastAgent coordinator]
+    Coordinator -->|agent tool| Files[FastAgent filesystem worker]
+    Coordinator -->|agent tool| Mail[FastAgent Gmail worker]
+    Files -->|MCP stdio| FS[Filesystem MCP: allowed directory]
+    Mail -->|permission hook + MCP stdio| Gmail[Google Workspace MCP]
+    Gmail -->|OAuth / HTTPS| Google[Gmail API]
+    Coordinator -.->|OpenAI-compatible HTTP| Ollama[Local Ollama]
+    Files -.-> Ollama
+    Mail -.-> Ollama
+```
 
-### 1) `multi_agent_server.py`
+FastAgent declares the specialists as tools of the coordinator using `@fast.agent(agents=[...])`. It manages the model/tool loop and both MCP clients. The coordinator has no direct filesystem or Gmail tools; workers receive only their own allowlists.
 
-Web/API layer for the new orchestration mode:
+Each agent has its own file: `orchestrator_agent.py`, `filesystem_agent.py`, and `gmail_agent.py`. `agent_setup.py` configures one shared FastAgent instance and registers these agents; it contains no agent prompts or decorators.
 
-- Runs `ThreadingHTTPServer`
-- Serves `chat_ui.html` on `/`
-- Endpoints:
-  - `GET /api/health`
-  - `POST /api/chat`
-- Wires all runtime components:
-  - `OllamaLocalClient`
-  - `FilesystemSandbox`
-  - `FilesystemAgent`
-  - `GmailMcpGateway`
-  - `GmailAgent`
-  - `OrchestratorAgent`
+Filesystem MCP owns file operations and checks paths against its configured directory. The small `text_attachment` function converts already-read UTF-8 text into Gmail's attachment shape; it does not read files or implement a second filesystem client.
 
-### 2) `multi_agent_runtime.py`
+The Gmail permission hook enforces the selected account, `delegateFor="me"`, the tool allowlist, and terminal approval for every write. Other workflow rules, including passing real email content between workers and refusing placeholder content, remain explicit agent instructions.
 
-Multi-agent runtime and delegation logic:
-
-- `OrchestratorAgent`:
-  - Receives user prompt/history
-  - Decides delegation via tools:
-    - `delegate_filesystem`
-    - `delegate_gmail`
-  - Chains both agents in the same turn when needed
-- `FilesystemAgent`:
-  - Uses local filesystem tools (`fs_write_file`, `fs_read_file`, etc.)
-  - Executes inside `FilesystemSandbox`
-- `GmailAgent`:
-  - Uses Gmail tools (`gmail_search_emails`, `gmail_read_email`, `gmail_send_email`)
-  - Delegates real transport to `GmailMcpGateway`
-- `GmailMcpGateway`:
-  - Minimal MCP stdio JSON-RPC client
-  - Discovers/uses search/read/send tools with fallback names
-  - Supports draft-send fallback and attachment argument variants
-
-### 3) `filesystem_sandbox.py`
-
-Filesystem safety boundary:
-
-- Root-constrained path resolution
-- File operations:
-  - list
-  - read
-  - write
-  - append
-
-### 4) `ollama_local.py`
-
-Local LLM transport:
-
-- `/api/chat` calls to Ollama
-- health checks
-- shared client used by all three agents
+FastAPI validates request histories and awaits FastAgent asynchronously. Chat requests share one framework session and are serialized; `use_history=False` prevents server-side conversation history from carrying into the next HTTP request. The browser supplies the conversation on each request. The FastAPI lifespan owns the FastAgent context and its MCP cleanup.

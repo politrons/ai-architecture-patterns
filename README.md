@@ -18,7 +18,7 @@ as the base to make the patterns production-ready.
 | [governed-decision-support](modules/governed-decision-support) | Governed decision support: PII gate, distributed hybrid RAG, human-in-the-loop approval, HMAC audit | FastAPI, LangGraph, Ollama |
 | [a2a-agents](modules/a2a-agents) | Agent-to-agent protocol: Agent Cards, skill routing, delegation | A2A Python SDK, Ollama |
 | [confidence-router](modules/confidence-router) | Router that picks an agent by classification and a confidence threshold | FastAPI, OpenJev (MLX 4-bit), Ollama |
-| [multi-agent-orchestrator](modules/multi-agent-orchestrator) | Orchestrator with worker agents (filesystem, Gmail) | Python, Gmail MCP, Ollama |
+| [multi-agent-orchestrator](modules/multi-agent-orchestrator) | Orchestrator with worker agents (filesystem, Gmail) | FastAPI, FastAgent, Filesystem/Gmail MCP, Ollama |
 | [coding-agent](modules/coding-agent) | Planner, coder and terminal chain with project memory; VS Code extension | fast-agent, MCP servers, Ollama |
 | [tool-use-code-assistant](modules/tool-use-code-assistant) | Chat assistant with filesystem tools in a sandbox | Python, Ollama |
 | [mcp-agents-catalog](modules/mcp-agents-catalog) | Framework-based MCP agents, including Gmail; additional X intent routing and web research RAG examples | fast-agent, MCP, Ollama, Hugging Face, DSPy |
@@ -58,9 +58,9 @@ configuration only. Today that depends on how each module calls the model:
 
 | How the module calls the model | Modules | What a model change needs |
 | --- | --- | --- |
-| OpenAI-compatible endpoint (fast-agent `generic.*`) or DSPy/LiteLLM model string | coding-agent, mcp-agents-catalog (the six `mcp_*_agent` plus `mcp_gmail_assistant`), autonomous-event-agent, prompt-optimization-dspy | Configuration only: base URL, model name, key |
+| OpenAI-compatible endpoint (fast-agent `generic.*`) or DSPy/LiteLLM model string | coding-agent, multi-agent-orchestrator, mcp-agents-catalog (the six `mcp_*_agent` plus `mcp_gmail_assistant`), autonomous-event-agent, prompt-optimization-dspy | Configuration only: base URL, model name, key |
 | Framework abstraction (LangChain `ChatOllama`, Spring AI Ollama starter) | guardrails, adversarial-testing, java Spring AI modules | Swap the chat model class or starter |
-| Own client for the Ollama native API (`/api/chat`, `/api/generate`) | governed-decision-support, a2a-agents, multi-agent-orchestrator, tool-use-code-assistant, confidence-router (agents), java a2a-protocol, kafka-llm-agent, agentic-rag-workflow | Code change in the client |
+| Own client for the Ollama native API (`/api/chat`, `/api/generate`) | governed-decision-support, a2a-agents, tool-use-code-assistant, confidence-router (agents), java a2a-protocol, kafka-llm-agent, agentic-rag-workflow | Code change in the client |
 | Model loaded in-process with Hugging Face `transformers` | mcp-agents-catalog: mcp_x_assistant, mcp_web_research_rag | Code change to call a served model |
 
 Moving every module to the first row, behind one shared gateway, is part of the

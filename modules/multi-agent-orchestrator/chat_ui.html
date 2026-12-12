@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Local Gemma 4 Code Chat</title>
+  <title>Local Multi-Agent Orchestrator</title>
   <style>
     :root {
       --bg: #0c1219;
@@ -272,7 +272,7 @@
 <body>
   <div class="app">
     <div class="topbar">
-      <h1>Local Gemma 4 Code Chat</h1>
+      <h1>Local Multi-Agent Orchestrator</h1>
       <div class="meta">
         <span>Model: <strong id="model-label"></strong></span>
         <span id="status-badge" class="status down">Not checked</span>
@@ -280,14 +280,14 @@
     </div>
     <div id="messages"></div>
     <div class="composer">
-      <textarea id="input" placeholder="Ask a programming question or paste code to fix..."></textarea>
+      <textarea id="input" placeholder="Ask the agents to work with local files or Gmail..."></textarea>
       <button id="clear-btn" type="button">Clear Chat</button>
       <button id="send-btn" type="button" class="primary">Send</button>
     </div>
   </div>
 
   <script>
-    const MODEL = "__MODEL__";
+    const MODEL = __MODEL__;
     const modelLabel = document.getElementById("model-label");
     const statusBadge = document.getElementById("status-badge");
     const messagesEl = document.getElementById("messages");
@@ -302,7 +302,7 @@
       messages: [
         {
           role: "assistant",
-          content: `Chat ready. Ask for new code or paste code to fix.\n\nNote: ${MODEL} can be slow on CPU.`
+          content: `Chat ready. Ask me to work with local files or Gmail. Gmail writes require approval in the server terminal.\n\nModel: ${MODEL}.`
         }
       ],
       sending: false
@@ -452,7 +452,10 @@
           throw new Error(`Non-JSON response from server: ${txt.slice(0, 180)}`);
         }
         if (!res.ok) {
-          throw new Error(data.error || "Unknown error");
+          const validationError = Array.isArray(data.detail)
+            ? data.detail.map(item => item.msg).join("; ")
+            : data.detail;
+          throw new Error(data.error || validationError || "Unknown error");
         }
         state.messages[pendingIndex] = { role: "assistant", content: data.reply };
         setStatus("Ready", "ok");
@@ -483,7 +486,7 @@
       if (state.sending) return;
       state.messages = [{
         role: "assistant",
-        content: "Chat reset. Give me a programming task."
+        content: "Chat reset. Ask me to work with local files or Gmail."
       }];
       render();
       inputEl.focus();

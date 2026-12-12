@@ -24,8 +24,8 @@ nemoguardrails==0.24.1
 langchain-core==1.7.0
 langchain-ollama==1.1.0
 
-# coding-agent, autonomous-event-agent, mcp-agents-catalog agents
-fast-agent-mcp>=0.7.12,<0.8.0
+# coding-agent, autonomous-event-agent, multi-agent-orchestrator, mcp-agents-catalog agents
+fast-agent-mcp>=0.7.22,<0.8.0
 pydantic-evals>=1.107.0,<2.0.0
 confluent-kafka>=2.8.0,<3.0.0
 PyYAML>=6.0.2,<7.0.0
