@@ -20,7 +20,8 @@ mcp:
     filesystem:
       transport: stdio
       command: npx
-      args: ["-y", "@modelcontextprotocol/server-filesystem@2026.1.14", "./sandbox"]
+      args: ["-y", "@modelcontextprotocol/server-filesystem@2026.1.14", "."]
+      cwd: "./sandbox"
       read_timeout_seconds: 45
     gmail:
       transport: stdio

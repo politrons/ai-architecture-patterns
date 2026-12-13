@@ -28,6 +28,14 @@ class GmailPolicy:
     def __init__(self, account: str) -> None:
         self.account = account
 
+    async def before_tool_call(self, runner, message) -> None:
+        """FastAgent copies native tool hooks into delegated worker instances."""
+        for request in (message.tool_calls or {}).values():
+            server, _, tool = request.params.name.partition("__")
+            result = await self.check_permission(tool, server, request.params.arguments)
+            if not result.allowed:
+                raise PermissionError(result.error_message)
+
     async def check_permission(
         self, tool_name, server_name, arguments=None, tool_use_id=None
     ):

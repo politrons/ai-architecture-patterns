@@ -19,7 +19,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from mcp.types import TextContent
 from pydantic import BaseModel, Field
 
-from agent_setup import agent_session
+from agent_setup import agent_session, reset_agent_history
 
 BASE_DIR = Path(__file__).resolve().parent
 HTML_TEMPLATE_PATH = BASE_DIR / "chat_ui.html"
@@ -178,9 +178,13 @@ def create_app(args: argparse.Namespace) -> FastAPI:
             for message in request.history
         ]
         try:
-            # Serialize shared agent use; use_history=False prevents cross-request history.
+            # Share native framework history within one turn, never across HTTP requests.
             async with app.state.chat_lock, asyncio.timeout(args.timeout):
-                reply = await app.state.agents.orchestrator.send(messages)
+                reset_agent_history(app.state.agents)
+                try:
+                    reply = await app.state.agents.orchestrator.send(messages)
+                finally:
+                    reset_agent_history(app.state.agents)
         except TimeoutError:
             return JSONResponse(
                 status_code=504, content={"error": "Chat turn timed out."}

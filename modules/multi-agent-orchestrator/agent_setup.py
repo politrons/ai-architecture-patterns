@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 import yaml
 from fast_agent import FastAgent
+from fast_agent.agents.tool_runner import ToolRunnerHooks
 from fast_agent.types import RequestParams
 
 from agent_policy import GmailPolicy
@@ -25,6 +26,7 @@ def configured_yaml(args) -> dict:
     config["generic"]["base_url"] = args.ollama.rstrip("/") + "/v1"
     servers = config["mcp"]["servers"]
     servers["filesystem"]["args"][-1] = str(Path(args.workdir).resolve())
+    servers["filesystem"]["cwd"] = str(Path(args.workdir).resolve())
     if args.mcp_server_command:
         command, *command_args = shlex.split(args.mcp_server_command)
         servers["gmail"].update(command=command, args=command_args)
@@ -44,20 +46,21 @@ def declare_agents(config_path: Path, args) -> FastAgent:
     params = RequestParams(
         max_iterations=20,
         maxTokens=args.num_predict,
-        temperature=0.1,
-        use_history=False,
+        temperature=0.7,
+        top_p=0.8,
+        metadata={"reasoning_effort": "none"},
+        use_history=True,
         parallel_tool_calls=False,
         streaming_timeout=args.timeout,
     )
     common = {
-        "use_history": False,
+        "use_history": True,
         "request_params": params,
         "skills": [],
         "resources": {},
         "prompts": {},
     }
     root = Path(args.workdir).resolve()
-
     register_filesystem_agent(fast, root, common)
 
     workers = ["filesystem"]
@@ -68,6 +71,14 @@ def declare_agents(config_path: Path, args) -> FastAgent:
     register_orchestrator_agent(fast, workers, args.timeout, common)
 
     return fast
+
+
+def reset_agent_history(agents) -> None:
+    """Share framework history inside a turn, then discard it between HTTP requests."""
+    for name in ("orchestrator", "filesystem", "gmail"):
+        agent = agents.get_agent(name)
+        if agent is not None:
+            agent.load_message_history([])
 
 
 @asynccontextmanager
@@ -82,7 +93,7 @@ async def agent_session(args):
             async with asyncio.timeout(args.mcp_startup_timeout):
                 app = await stack.enter_async_context(fast.run())
             if args.mcp_account:
-                app.gmail.aggregator.set_permission_handler(
-                    GmailPolicy(args.mcp_account)
+                app.gmail.tool_runner_hooks = ToolRunnerHooks(
+                    before_tool_call=GmailPolicy(args.mcp_account).before_tool_call
                 )
             yield app

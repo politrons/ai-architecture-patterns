@@ -13,9 +13,9 @@
 <path d="M810 411 L886 411" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
 <text x="848" y="403" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">HTTP</text>
 <path d="M640 474 L640 505 L224 505 L224 536" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<text x="432" y="497" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">delegate</text>
+<text x="432" y="497" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">delegate + history</text>
 <path d="M640 474 L640 505 L1056 505 L1056 536" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<text x="848" y="497" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">delegate</text>
+<text x="848" y="497" text-anchor="middle" font-size="13" font-weight="600" fill="#405771" stroke="#f8fafc" stroke-width="5" paint-order="stroke">delegate + history</text>
 <path d="M224 662 L224 693 L224 724" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <text x="232" y="677.5" font-size="13" font-weight="600" fill="#405771">MCP stdio</text>
 <path d="M1056 662 L1056 693 L1056 724" fill="none" stroke="#536b86" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>

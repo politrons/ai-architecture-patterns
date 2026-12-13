@@ -11,14 +11,20 @@
 ## Every chat request
 
 1. The browser posts `history` to `/api/chat`. Pydantic rejects invalid input before model execution.
-2. The async route converts messages to FastAgent's `PromptMessageExtended` type, acquires the chat lock, and calls `await agents.orchestrator.send(messages)` under the chat deadline.
+2. The async route converts messages to FastAgent's `PromptMessageExtended` type, acquires the chat lock, clears previous framework history, and calls `await agents.orchestrator.send(messages)` under the chat deadline. A `finally` block clears history again, including errors/cancellation.
 3. FastAgent invokes Ollama through `/v1/chat/completions`. The coordinator can call the filesystem and Gmail workers as tools; FastAgent performs their execution and returns their results to the coordinator.
 4. A worker calls only its configured MCP tools. FastAgent handles discovery, schemas, stdio transport, and results; no application JSON-RPC client is involved.
-5. FastAPI returns the coordinator's answer as `{"reply": "..."}`. Every agent has history disabled; the next request uses only the history the browser supplies.
+5. FastAPI returns the coordinator's answer as `{"reply": "..."}`. History is shared inside this turn; the next request starts from the history the browser supplies.
 
 ## Email to file
 
-The coordinator asks Gmail for the requested real email content, then supplies that content to the filesystem worker. The filesystem worker writes through Filesystem MCP inside the configured root. Instructions forbid inventing missing bodies or writing placeholders after retrieval fails; this content rule relies on model behavior rather than a separate deterministic validator.
+1. The coordinator delegates listing/searching to Gmail, then reading the selected message ID in a second delegation.
+2. Gmail calls standard MCP tools such as `listGmailMessages` or `searchGmail`, then `readGmailMessage(format="full")`.
+3. Each Gmail delegation uses `response_mode="passthrough"` to return the raw tool result without summarizing it. Internal worker calls remain in the worker's history with `history_merge_target="child"`.
+4. The coordinator delegates saving to the filesystem worker. FastAgent initializes that worker with the coordinator's history using `history_source="orchestrator"`, including the complete returned Gmail body.
+5. The filesystem worker calls `create_directory`, `write_file`, and `read_text_file` through Filesystem MCP. The MCP server performs file I/O and checks the allowed root.
+
+The application has no email parser, reference cache, or custom file writer. Agents are instructed to report retrieval failures and avoid placeholders; these semantic decisions and the write payload are model-driven, not a byte-for-byte copy guarantee. The framework history is cleared at the request boundary.
 
 ## File to email
 

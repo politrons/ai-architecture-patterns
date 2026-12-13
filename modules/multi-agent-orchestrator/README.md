@@ -18,6 +18,8 @@ Open **http://127.0.0.1:8787** for chat or **http://127.0.0.1:8787/docs** for th
 
 The default allowed filesystem root is `./sandbox`; it is created at startup. Existing `.env`, sandbox files, and Google credentials are preserved. `fast-agent.yaml` holds the model endpoint and MCP commands; existing CLI/environment settings override their corresponding values in a temporary configuration, without rewriting the YAML or changing process environment variables.
 
+Filesystem MCP also starts with that root as its working directory, so `.` and `invoices/latest.txt` resolve inside `sandbox`, rather than the project directory. The allowed directory remains restricted to that root. An empty local directory is not evidence that Gmail has no messages. Keep `CHAT_NUM_PREDICT=1536` or higher for planning and tool results; a legacy `.env` value of 512 can truncate worker responses.
+
 ### Enable Gmail
 
 Filesystem tasks work without Google authorization. To enable the Gmail worker, authenticate the community Google Workspace MCP server and select an account label:
@@ -46,7 +48,9 @@ Search for the latest invoice email and save its actual subject and body to invo
 Read notes/hello.txt and prepare a draft to recipient@example.com with subject "Local POC" and that file as a text attachment. Do not send it.
 ```
 
-Text attachments use one small deterministic encoding tool after the filesystem worker reads the file. This POC supports **UTF-8 text attachments**, not arbitrary binary uploads. The instructions require real email bodies before copying mail; this is a model instruction, not a deterministic content-verification system.
+Text attachments use one small deterministic encoding tool after the filesystem worker reads the file. This POC supports **UTF-8 text attachments**, not arbitrary binary uploads.
+
+For email-to-file tasks, the coordinator delegates listing/searching and reading to Gmail separately, using FastAgent's `response_mode="passthrough"` to return each raw MCP result without a model-generated summary. It then delegates saving to the filesystem worker. Native `history_source="orchestrator"` shares those returned results with the next worker; `history_merge_target="child"` keeps worker-internal tool calls in each worker's history, so the coordinator sees only its own delegation tools. The filesystem worker calls the MCP's own `create_directory`, `write_file`, and `read_text_file` tools; there is no application email exporter, content cache, or custom file writer. Models construct the write payload, so this POC does not guarantee byte-for-byte copying of arbitrary messages.
 
 ## Ownership
 
@@ -70,8 +74,11 @@ The former `multi_agent_runtime.py`, `filesystem_sandbox.py`, and `ollama_local.
 - `POST /api/chat` accepts a nonempty `history` of `{role: "user" | "assistant", content: "..."}` and returns `{"reply": "..."}`.
 - Invalid input returns **422**; runtime failures return **500** with `{"error": "..."}`; empty model replies return **502**; an expired chat deadline returns **504**.
 - `CHAT_TIMEOUT` bounds the complete chat turn; `CHAT_UI_TIMEOUT=0` disables the browser timeout. `CHAT_NUM_PREDICT` sets the model output-token limit; the default is 1536.
+- The local Qwen model uses non-thinking mode (`reasoning_effort="none"`), temperature 0.7, and top-p 0.8 for tool calls.
 - `MCP_STARTUP_TIMEOUT` bounds FastAgent startup; `MCP_REQUEST_TIMEOUT` bounds MCP requests. `MCP_SERVER_COMMAND` optionally overrides only the Gmail command; leaving it empty uses the pinned YAML configuration. The old custom `MCP_TRACE` flag is no longer used.
-- Requests use the history supplied by the browser. All three agents have `use_history=False`; one async lock serializes chat requests sharing the same agent session. Health checks remain responsive while agents await model/tool responses. FastAgent closes its MCP processes on application shutdown.
+- Requests use the history supplied by the browser. Agent history is enabled within each turn so FastAgent can share specialist tool results, then cleared through `load_message_history([])` before and after the request, including failures. One async lock serializes chat requests; health checks remain responsive. FastAgent closes its MCP processes on application shutdown.
+
+Gmail permissions run through FastAgent's native `before_tool_call` hook, which the framework copies to delegated worker instances. Account/mailbox checks and terminal approval happen before model-requested Gmail tools execute.
 
 ## Verify
 
@@ -81,7 +88,22 @@ The former `multi_agent_runtime.py`, `filesystem_sandbox.py`, and `ollama_local.
 ../../.venv/bin/python -m ruff format --check .
 ```
 
-The tests use explicitly labeled test doubles at external boundaries and never send email. For a live check, keep Ollama and the server running:
+The default test run uses explicitly labeled test doubles at external boundaries; the two real integration tests are skipped unless enabled. Neither integration test creates drafts or sends email.
+
+Run the two real tests with Ollama running (the HTTP server does not need to be running):
+
+```bash
+RUN_LIVE_MCP=1 ../../.venv/bin/python -m pytest tests/test_live_agents.py -v -s
+```
+
+1. Retrieve the newest Gmail message **without an invoice filter**, delegate its message ID, subject, and complete body to the filesystem worker, and verify `sandbox/invoices/latest.txt` against an independent Gmail MCP read. This deliberately overwrites that example file.
+2. Start from cleared agent histories, ask **the filesystem agent itself** to read that file, and verify that the MCP read result equals the file's complete contents without accessing Gmail.
+
+These tests use real services and the configured Gmail account. They allow 8192 output tokens per model call so a longer message can fit in the MCP write request; model-based transfer may normalize formatting, as described above. Actual message content is not hardcoded in the tests.
+
+A body-comparison failure means the agent changed or truncated Gmail content, even if its final reply reports success. The test allows whitespace, HTML-entity, and typographic-apostrophe normalization, but checks all remaining body characters, including links. A passing filesystem-read test verifies the saved file, not its fidelity to Gmail; check both results.
+
+For a manual HTTP check, keep Ollama and the server running:
 
 ```bash
 curl --fail --silent http://127.0.0.1:8787/api/health
