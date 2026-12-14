@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="602" viewBox="0 0 1040 602" role="img" aria-labelledby="title description">
   <title id="title">Human-in-the-loop email approval</title>
-  <desc id="description">Ollama proposes an email. FastAgent pauses before the first Gmail write. Rejection stops the request. Approval creates a draft and sends its ID through Gmail MCP.</desc>
+  <desc id="description">Ollama proposes an email. FastAgent pauses before the first Gmail write. Rejection stops the request. FastAgent returns the Gmail receipt to Ollama. A second check permits sending only the approved draft.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#506581" d="M0 0L8 4 0 8Z"/></marker>
     <style>
@@ -39,11 +39,11 @@
   <rect x="376" y="370" width="290" height="139" rx="14" fill="#def5ea" stroke="#8ac4ae"/>
   <text x="397" y="405" class="label">04  /  GMAIL MCP</text>
   <text x="397" y="441" class="title">Create the draft</text>
-  <text x="397" y="474" class="note">Return the new draft ID</text>
+  <text x="397" y="474" class="note">Return draft ID to Ollama</text>
   <path class="flow" d="M376 440H337"/>
   <rect x="44" y="370" width="290" height="139" rx="14" fill="#def5ea" stroke="#8ac4ae"/>
-  <text x="65" y="405" class="label">05  /  GMAIL MCP</text>
-  <text x="65" y="441" class="title">Send that draft</text>
-  <text x="65" y="474" class="note">sendGmailDraft · one attempt</text>
-  <text x="44" y="562" class="note">The model proposes the email. Only the person at the terminal can authorize delivery.</text>
+  <text x="65" y="405" class="label">05  /  FASTAGENT + MCP</text>
+  <text x="65" y="441" class="title">Check ID and send</text>
+  <text x="65" y="474" class="note">sendGmailDraft · once</text>
+  <text x="44" y="562" class="note">One gmail.send(prompt) call runs both tools. The hook checks the draft ID before sending.</text>
 </svg>

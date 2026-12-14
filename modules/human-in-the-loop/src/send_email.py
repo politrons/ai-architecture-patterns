@@ -1,7 +1,8 @@
 """Single-agent Human-in-the-Loop demo with local Ollama and Gmail MCP."""
 
 import asyncio
-import re
+from email.errors import MessageError
+from email.headerregistry import Address
 from pathlib import Path
 
 from fast_agent import FastAgent
@@ -28,19 +29,20 @@ def create_agent() -> FastAgent:
     @fast.agent(
         name="gmail",
         servers=["gmail"],
-        tools={"gmail": ["createGmailDraft"]},
+        tools={"gmail": ["createGmailDraft", "sendGmailDraft"]},
         skills=[],
         resources={},
         prompts={},
         request_params=RequestParams(
-            tool_result_mode="passthrough",
             parallel_tool_calls=False,
-            max_iterations=1,
             metadata={"reasoning_effort": "none"},
         ),
-        instruction=f"""Propose one plain-text email using createGmailDraft exactly once.
-Use only account={account!r}, delegateFor="me", to, subject and body. Omit optional fields.
-If the recipient or message is missing, ask for it. Never claim delivery.""",
+        instruction=f"""Send one plain-text email. Use account={account!r} and delegateFor="me" for both tools.
+First call createGmailDraft with to, subject and body. Omit other optional fields.
+Copy the recipient address exactly, character for character.
+The terminal hook handles approval. On success, call sendGmailDraft once with
+the exact draftId from the Draft ID line of that result. Never use an existing draft.
+Stop on rejection, missing data or error. Never retry. Report the result briefly.""",
     )
     async def gmail():
         """Propose an email for human review."""
@@ -48,26 +50,40 @@ If the recipient or message is missing, ask for it. Never claim delivery.""",
     return fast
 
 
-async def send_email(gmail, account: str, prompt: str) -> str:
-    approval = EmailApproval(account)
-    gmail.tool_runner_hooks = ToolRunnerHooks(
-        before_tool_call=approval.before_tool_call
-    )
-    result = await gmail.send(prompt)
-    if not approval.approved:
-        return "No email sent."
+def recipient_from(prompt: str) -> str | None:
+    """Accept one explicit mailbox in the prompt, preserving its exact spelling."""
+    if prompt.count("@") != 1:
+        return None
+    token = next(word for word in prompt.split() if "@" in word)
+    address = token[:-1] if token[-1] in ".,;:!?" else token
+    if address.startswith("<") and address.endswith(">"):
+        address = address[1:-1]
+    try:
+        mailbox = Address(addr_spec=address)
+    except (ValueError, MessageError):
+        return None
+    labels = mailbox.domain.split(".")
+    if mailbox.addr_spec != address or len(labels) < 2:
+        return None
+    if not all(
+        label.isascii() and label.replace("-", "").isalnum() for label in labels
+    ):
+        return None
+    return address
 
-    # Only send the new draft returned by Gmail MCP, never a model-supplied ID.
-    draft = re.search(r"^Draft ID: ([\w-]+)$", result, re.MULTILINE)
-    if not result.startswith("Successfully created draft email.\n") or not draft:
-        return "Draft creation could not be confirmed. No send attempted."
-    sent = await gmail.call_tool(
-        "gmail__sendGmailDraft",
-        {"account": account, "delegateFor": "me", "draftId": draft.group(1)},
+
+async def send_email(gmail, account: str, prompt: str) -> str:
+    recipient = recipient_from(prompt)
+    if not recipient:
+        return "Include exactly one email address in your request. No email sent."
+
+    approval = EmailApproval(account, recipient)
+    gmail.tool_runner_hooks = ToolRunnerHooks(
+        before_tool_call=approval.before_tool_call,
+        after_tool_call=approval.after_tool_call,
     )
-    if sent.isError or not sent.content:
-        return "Send failed. Check Gmail before retrying."
-    return sent.content[0].text
+    await gmail.send(f"{prompt}\nExact recipient for the to field: {recipient}")
+    return approval.status
 
 
 async def main() -> None:
