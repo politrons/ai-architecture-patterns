@@ -6,6 +6,10 @@
 !.env.example
 *.pem
 *.key
+fastagent.secrets.yaml
+fast-agent.secrets.yaml
+/.fast-agent/
+/sandbox/
 
 # =========================
 # Sensitive/local email data

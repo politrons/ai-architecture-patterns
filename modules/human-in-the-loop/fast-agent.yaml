@@ -1,0 +1,26 @@
+default_model: "generic.qwen3.5:latest"
+gmail_account: "work-renewed"  # Local MCP label, never a token.
+llm_retries: 0
+
+generic:
+  base_url: "http://127.0.0.1:11434/v1"
+  api_key: "ollama"
+
+logger:
+  transports: [console]
+  level: warning
+  progress_display: false
+  show_chat: false
+  show_tools: false
+
+usage_telemetry:
+  enabled: false
+
+mcp:
+  servers:
+    gmail:
+      command: npx
+      args: ["-y", "google-workspace-mcp@2.4.0", "serve"]
+      transport: stdio
+      env:
+        GOOGLE_MCP_ENABLED_TOOLS: "createGmailDraft|sendGmailDraft"

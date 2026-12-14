@@ -7,21 +7,21 @@ flowchart TD
     Coordinator -->|agent tool| Files[FastAgent filesystem worker]
     Coordinator -->|agent tool| Mail[FastAgent Gmail worker]
     Files -->|MCP stdio| FS[Filesystem MCP: allowed directory]
-    Mail -->|permission hook + MCP stdio| Gmail[Google Workspace MCP]
+    Mail -->|read-only MCP stdio| Gmail[Google Workspace MCP]
     Gmail -->|OAuth / HTTPS| Google[Gmail API]
-    Coordinator -.->|OpenAI-compatible HTTP| Ollama[Local Ollama]
-    Files -.-> Ollama
-    Mail -.-> Ollama
+    Coordinator -.-> Provider{fast-agent.yaml default_model}
+    Files -.-> Provider
+    Mail -.-> Provider
+    Provider -->|generic| Ollama[Local Ollama]
+    Provider -->|codexresponses| Codex[FastAgent Codex OAuth · GPT-6 Luna]
 ```
 
 FastAgent declares the specialists as tools of the coordinator using `@fast.agent(agents=[...])`. It manages the model/tool loop and both MCP clients. The coordinator has no direct filesystem or Gmail tools; workers receive only their own allowlists.
 
-Each agent has its own file: `orchestrator_agent.py`, `filesystem_agent.py`, and `gmail_agent.py`. `agent_setup.py` configures one shared FastAgent instance and registers these agents; it contains no agent prompts or decorators.
+Each agent has its own file in `src/`. The files are `orchestrator_agent.py`, `filesystem_agent.py`, and `gmail_agent.py`. `src/agent_setup.py` configures one shared FastAgent instance and registers these agents.
 
-Filesystem MCP owns file operations and checks paths against its configured directory. The small `text_attachment` function converts already-read UTF-8 text into Gmail's attachment shape; it does not read files or implement a second filesystem client.
+Filesystem MCP checks paths against its allowed directory. Google Workspace MCP runs with `--read-only`. The Gmail agent checks the configured account and `delegateFor="me"` before each read. [Human in the loop](../human-in-the-loop/README.md) demonstrates sending separately.
 
-The Gmail permission hook enforces the selected account, `delegateFor="me"`, the tool allowlist, and terminal approval for every model-requested write. It uses FastAgent's native tool-loop hook, which is inherited by delegated worker clones.
+The Gmail agent uses `tool_result_mode="passthrough"` to return MCP results directly. The coordinator shares those results with later workers through `history_source="orchestrator"`. The setting `history_merge_target="child"` keeps each worker's internal calls in its own history. The filesystem worker uses the returned content to write the file through Filesystem MCP. The model constructs the write payload, so formatting can change.
 
-Gmail delegations select native `response_mode="passthrough"`, returning each raw MCP result without an intermediate model summary. The coordinator uses `history_source="orchestrator"` to share those results with later delegates and `history_merge_target="child"` to keep worker-internal tool calls in their own histories. After Gmail reads a message, the filesystem worker sees its returned content and calls Filesystem MCP's standard directory/write/read tools itself. There is no custom email export class or cross-server copying implementation. The model constructs the write payload, so exact byte preservation is not guaranteed.
-
-FastAPI validates request histories and awaits FastAgent asynchronously. Chat requests share one framework session and are serialized; history is enabled within the turn and reset through the public `load_message_history([])` API before and after each request. The browser supplies the conversation on each request. The FastAPI lifespan owns the FastAgent context and its MCP cleanup.
+FastAPI passes each new message to `agents.orchestrator.send()` and serializes turns in one shared FastAgent session. FastAgent keeps conversation history in memory across requests. All clients share the same context. **Clear Chat** calls `clear()` on each registered agent. FastAPI closes the session and its MCP connections on shutdown.

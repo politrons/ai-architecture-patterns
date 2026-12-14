@@ -89,12 +89,6 @@
       background: rgba(47, 141, 117, 0.2);
     }
 
-    .status.warn {
-      color: #ffe3a8;
-      border-color: #8b6b2d;
-      background: rgba(139, 107, 45, 0.2);
-    }
-
     .status.down {
       color: #ffc6c6;
       border-color: #8a3a3a;
@@ -130,11 +124,6 @@
 
     .msg.assistant {
       background: linear-gradient(180deg, rgba(100,211,180,0.15), rgba(100,211,180,0.04)), var(--assistant);
-    }
-
-    .msg.pending {
-      border-style: dashed;
-      opacity: 0.9;
     }
 
     .msg-header {
@@ -272,10 +261,11 @@
 <body>
   <div class="app">
     <div class="topbar">
-      <h1>Local Multi-Agent Orchestrator</h1>
+      <h1>Local Multi-Agent Orchestrator · Shared chat</h1>
       <div class="meta">
-        <span>Model: <strong id="model-label"></strong></span>
-        <span id="status-badge" class="status down">Not checked</span>
+        <span>Model: <strong>__MODEL__</strong></span>
+        <span>Filesystem · Gmail (read-only)</span>
+        <span id="status-badge" class="status ok">Ready</span>
       </div>
     </div>
     <div id="messages"></div>
@@ -287,8 +277,6 @@
   </div>
 
   <script>
-    const MODEL = __MODEL__;
-    const modelLabel = document.getElementById("model-label");
     const statusBadge = document.getElementById("status-badge");
     const messagesEl = document.getElementById("messages");
     const inputEl = document.getElementById("input");
@@ -296,44 +284,14 @@
     const clearBtn = document.getElementById("clear-btn");
     const REQUEST_TIMEOUT_MS = Number(__REQUEST_TIMEOUT_MS__);
 
-    modelLabel.textContent = MODEL;
-
-    const state = {
-      messages: [
-        {
-          role: "assistant",
-          content: `Chat ready. Ask me to work with local files or Gmail. Gmail writes require approval in the server terminal.\n\nModel: ${MODEL}.`
-        }
-      ],
-      sending: false
-    };
+    function setBusy(busy) {
+      sendBtn.disabled = clearBtn.disabled = inputEl.disabled = busy;
+      if (!busy) inputEl.focus();
+    }
 
     function setStatus(label, variant) {
       statusBadge.textContent = label;
       statusBadge.className = `status ${variant}`;
-    }
-
-    async function checkHealth() {
-      setStatus("Checking...", "busy");
-      try {
-        const res = await fetch("/api/health", { cache: "no-store" });
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-        if (data.ollama_reachable) {
-          setStatus("Ollama connected", "ok");
-        } else {
-          setStatus("Ollama not responding", "warn");
-          state.messages.push({
-            role: "assistant",
-            content: "Cannot connect to Ollama right now.\n\n```text\n" + String(data.ollama_error || "No details") + "\n```"
-          });
-          render();
-        }
-      } catch (err) {
-        setStatus("Server unavailable", "down");
-      }
     }
 
     function escapeHtml(str) {
@@ -388,44 +346,24 @@
       }).join("");
     }
 
-    function render() {
-      messagesEl.innerHTML = "";
-      state.messages.forEach((msg) => {
-        const card = document.createElement("div");
-        card.className = `msg ${msg.role === "user" ? "user" : "assistant"}${msg.pending ? " pending" : ""}`;
-        const who = msg.role === "user" ? "You" : (msg.pending ? "Gemma (thinking)" : "Gemma");
-        card.innerHTML = `
-          <div class="msg-header">
-            <span>${who}</span>
-          </div>
-          <div class="content">${renderMessageContent(msg.content)}</div>
-        `;
-        messagesEl.appendChild(card);
-      });
+    function appendMessage(role, content) {
+      const card = document.createElement("div");
+      card.className = "msg " + role;
+      const who = role === "user" ? "You" : "Assistant";
+      card.innerHTML = `<div class="msg-header"><span>${who}</span></div>
+        <div class="content">${renderMessageContent(content)}</div>`;
+      messagesEl.appendChild(card);
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
     async function sendMessage() {
-      if (state.sending) return;
-      const raw = inputEl.value.trim();
-      if (!raw) return;
+      const message = inputEl.value.trim();
+      if (sendBtn.disabled || !message) return;
 
-      state.sending = true;
-      sendBtn.disabled = true;
-      clearBtn.disabled = true;
-      inputEl.disabled = true;
+      setBusy(true);
       setStatus("Generating...", "busy");
-
-      state.messages.push({ role: "user", content: raw });
-      const pendingMessage = {
-        role: "assistant",
-        content: "Thinking... please wait a few seconds.",
-        pending: true
-      };
-      state.messages.push(pendingMessage);
-      const pendingIndex = state.messages.length - 1;
+      appendMessage("user", message);
       inputEl.value = "";
-      render();
 
       const controller = new AbortController();
       const timeoutEnabled = Number.isFinite(REQUEST_TIMEOUT_MS) && REQUEST_TIMEOUT_MS > 0;
@@ -436,11 +374,7 @@
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            history: state.messages
-              .filter(m => !m.pending)
-              .filter(m => m.role === "user" || m.role === "assistant")
-          }),
+          body: JSON.stringify({ message }),
           signal: controller.signal
         });
         const contentType = res.headers.get("content-type") || "";
@@ -457,39 +391,35 @@
             : data.detail;
           throw new Error(data.error || validationError || "Unknown error");
         }
-        state.messages[pendingIndex] = { role: "assistant", content: data.reply };
+        appendMessage("assistant", data.reply);
         setStatus("Ready", "ok");
       } catch (err) {
         const errMsg = err && err.name === "AbortError"
-          ? "Timed out waiting for the model response. Increase CHAT_UI_TIMEOUT or set it to 0 to disable browser timeout."
+          ? "Timed out waiting for the model response. Increase orchestrator.ui_timeout in fast-agent.yaml or set it to 0 to disable browser timeout."
           : String(err.message || err);
-        state.messages[pendingIndex] = {
-          role: "assistant",
-          content: "Error while querying the model.\n\n```text\n" + errMsg + "\n```"
-        };
+        appendMessage("assistant", "Error while querying the model.\n\n" + errMsg);
         setStatus("Error", "down");
       } finally {
         if (timeoutId !== null) {
           clearTimeout(timeoutId);
         }
-        state.sending = false;
-        sendBtn.disabled = false;
-        clearBtn.disabled = false;
-        inputEl.disabled = false;
-        inputEl.focus();
-        render();
+        setBusy(false);
       }
     }
 
     sendBtn.addEventListener("click", sendMessage);
-    clearBtn.addEventListener("click", () => {
-      if (state.sending) return;
-      state.messages = [{
-        role: "assistant",
-        content: "Chat reset. Ask me to work with local files or Gmail."
-      }];
-      render();
-      inputEl.focus();
+    clearBtn.addEventListener("click", async () => {
+      setBusy(true);
+      try {
+        const res = await fetch("/api/chat", { method: "DELETE" });
+        if (!res.ok) throw new Error();
+        messagesEl.replaceChildren();
+        setStatus("Ready", "ok");
+      } catch {
+        setStatus("Could not clear chat", "down");
+      } finally {
+        setBusy(false);
+      }
     });
 
     inputEl.addEventListener("keydown", (ev) => {
@@ -512,8 +442,6 @@
       setTimeout(() => { btn.textContent = old; }, 900);
     });
 
-    render();
-    checkHealth();
     inputEl.focus();
   </script>
 </body>

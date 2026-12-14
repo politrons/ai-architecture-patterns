@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1146" viewBox="0 0 1280 1146" role="img" aria-labelledby="title desc">
 <title id="title">Python · Local multi-agent orchestration</title>
-<desc id="desc">FastAPI exposes HTTP chat. A FastAgent coordinator delegates to filesystem and Gmail workers through agent tools. FastAgent manages Ollama calls and MCP stdio; Filesystem MCP enforces the allowed root. Sources: README.md, multi_agent_server.py, agent_setup.py, orchestrator_agent.py, filesystem_agent.py, gmail_agent.py, fast-agent.yaml</desc>
+<desc id="desc">FastAPI serves the chat. FastAgent coordinates filesystem and Gmail workers using local Ollama or OpenAI through Codex OAuth. Filesystem MCP enforces the allowed root.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#536b86"/></marker></defs>
 <rect width="100%" height="100%" fill="#f8fafc"/>
 <g font-family="Arial, Helvetica, sans-serif" fill="#19344f">
@@ -37,8 +37,9 @@
 <text x="488" y="429.5" font-size="16" font-weight="400" fill="#304f6d">Agents as tools · delegation</text>
 </g>
 <g data-node="model"><rect x="886" y="348" width="340" height="126" rx="14" fill="#fff7dd" stroke="#d8bd73" stroke-width="1.6"/>
-<text x="904" y="406.5" font-size="19" font-weight="700" fill="#19344f">Shared local inference</text>
-<text x="904" y="429.5" font-size="16" font-weight="400" fill="#304f6d">Ollama · OpenAI-compatible HTTP</text>
+<text x="904" y="396" font-size="19" font-weight="700" fill="#19344f">fast-agent.yaml · default_model</text>
+<text x="904" y="420" font-size="16" font-weight="400" fill="#304f6d">Ollama · local default</text>
+<text x="904" y="443" font-size="16" font-weight="400" fill="#304f6d">OpenAI · Codex OAuth · GPT-6 Luna</text>
 </g>
 <g data-node="files"><rect x="54" y="536" width="340" height="126" rx="14" fill="#eef5ff" stroke="#99b6d7" stroke-width="1.6"/>
 <text x="72" y="594.5" font-size="19" font-weight="700" fill="#19344f">Filesystem worker</text>
@@ -46,7 +47,7 @@
 </g>
 <g data-node="gmail"><rect x="886" y="536" width="340" height="126" rx="14" fill="#eef5ff" stroke="#99b6d7" stroke-width="1.6"/>
 <text x="904" y="594.5" font-size="19" font-weight="700" fill="#19344f">Gmail worker</text>
-<text x="904" y="617.5" font-size="16" font-weight="400" fill="#304f6d">FastAgent · Gmail policy</text>
+<text x="904" y="617.5" font-size="16" font-weight="400" fill="#304f6d">FastAgent · read-only mailbox</text>
 </g>
 <g data-node="sandbox"><rect x="54" y="724" width="340" height="126" rx="14" fill="#f1edfc" stroke="#b3a5d5" stroke-width="1.6"/>
 <text x="72" y="782.5" font-size="19" font-weight="700" fill="#19344f">Filesystem MCP</text>
@@ -55,7 +56,7 @@
 <g data-node="mcp"><rect x="886" y="724" width="340" height="126" rx="14" fill="#eaf6f7" stroke="#8fbdc2" stroke-width="1.6"/>
 <text x="904" y="773.5" font-size="19" font-weight="700" fill="#19344f">Google Workspace MCP</text>
 <text x="904" y="796.5" font-size="16" font-weight="400" fill="#304f6d">Node.js · MCP stdio → Gmail</text>
-<text x="904" y="816.5" font-size="14" font-weight="400" fill="#52667b">OAuth · search / read / send</text>
+<text x="904" y="816.5" font-size="14" font-weight="400" fill="#52667b">OAuth · list / search / read</text>
 </g>
 <g data-node="result"><rect x="470" y="912" width="340" height="126" rx="14" fill="#e8f5ec" stroke="#8eb79c" stroke-width="1.6"/>
 <text x="488" y="961.5" font-size="19" font-weight="700" fill="#19344f">Aggregate worker results</text>
@@ -63,5 +64,5 @@
 <text x="488" y="1004.5" font-size="14" font-weight="400" fill="#52667b">Summary returned to chat</text>
 </g>
 <text x="54" y="1081" font-size="14" fill="#50657b">Solid arrows: execution / data flow. Dashed arrows: configuration or supporting dependency.</text>
-<text x="54" y="1105" font-size="14" fill="#50657b">FastAgent owns delegation and MCP lifecycle. Filesystem MCP checks paths; Gmail writes require terminal approval.</text>
+<text x="54" y="1105" font-size="14" fill="#50657b">FastAgent owns delegation and MCP lifecycle. Filesystem MCP checks paths. Gmail MCP runs in read-only mode.</text>
 </g></svg>

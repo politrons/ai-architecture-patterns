@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="602" viewBox="0 0 1040 602" role="img" aria-labelledby="title description">
+  <title id="title">Human-in-the-loop email approval</title>
+  <desc id="description">Ollama proposes an email. FastAgent pauses before the first Gmail write. Rejection stops the request. Approval creates a draft and sends its ID through Gmail MCP.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#506581" d="M0 0L8 4 0 8Z"/></marker>
+    <style>
+      text {font-family:system-ui,sans-serif;fill:#183551}
+      .label {font-size:14px;font-weight:700;letter-spacing:1px}
+      .title {font-size:21px;font-weight:700}
+      .note {font-size:16px;fill:#415b71}
+      .flow {stroke:#506581;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1040" height="602" rx="18" fill="#f6f9fc"/>
+  <text x="44" y="46" class="label" style="fill:#365ea2">FASTAGENT  /  HUMAN IN THE LOOP</text>
+  <text x="44" y="87" font-size="31" font-weight="700">Who decides whether to send the email?</text>
+  <rect x="44" y="130" width="290" height="140" rx="14" fill="#e6effc" stroke="#adbfdb"/>
+  <text x="65" y="165" class="label">01  /  PYTHON CLI</text>
+  <text x="65" y="201" class="title">Describe the email</text>
+  <text x="65" y="234" class="note">Recipient, subject and body</text>
+  <path class="flow" d="M334 200H373"/>
+  <rect x="376" y="130" width="290" height="140" rx="14" fill="#e6effc" stroke="#adbfdb"/>
+  <text x="397" y="165" class="label">02  /  OLLAMA</text>
+  <text x="397" y="201" class="title">Propose a draft</text>
+  <text x="397" y="234" class="note">Gmail agent · createGmailDraft</text>
+  <path class="flow" d="M666 200H705"/>
+  <rect x="708" y="130" width="288" height="140" rx="14" fill="#fff2cf" stroke="#d7a93e"/>
+  <text x="729" y="165" class="label">03  /  BEFORE_TOOL_CALL</text>
+  <text x="729" y="201" class="title">Review in terminal</text>
+  <text x="729" y="234" class="note">No Gmail writes yet</text>
+  <path class="flow" d="M852 270V367"/>
+  <path class="flow" d="M852 310H520V367"/>
+  <text x="869" y="340" class="label" style="fill:#9d3e40">REJECT</text>
+  <text x="535" y="340" class="label" style="fill:#166648">APPROVE</text>
+  <rect x="708" y="370" width="288" height="139" rx="14" fill="#ffebea" stroke="#dfa29c"/>
+  <text x="729" y="405" class="label">STOP</text>
+  <text x="729" y="441" class="title">Block the tool call</text>
+  <text x="729" y="474" class="note">No draft or delivery</text>
+  <rect x="376" y="370" width="290" height="139" rx="14" fill="#def5ea" stroke="#8ac4ae"/>
+  <text x="397" y="405" class="label">04  /  GMAIL MCP</text>
+  <text x="397" y="441" class="title">Create the draft</text>
+  <text x="397" y="474" class="note">Return the new draft ID</text>
+  <path class="flow" d="M376 440H337"/>
+  <rect x="44" y="370" width="290" height="139" rx="14" fill="#def5ea" stroke="#8ac4ae"/>
+  <text x="65" y="405" class="label">05  /  GMAIL MCP</text>
+  <text x="65" y="441" class="title">Send that draft</text>
+  <text x="65" y="474" class="note">sendGmailDraft · one attempt</text>
+  <text x="44" y="562" class="note">The model proposes the email. Only the person at the terminal can authorize delivery.</text>
+</svg>

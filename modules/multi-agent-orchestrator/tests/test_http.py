@@ -1,68 +1,54 @@
 """HTTP contract tests. Model/MCP/network substitutions are test doubles only."""
 
 import asyncio
-import threading
-from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from types import SimpleNamespace
 
-import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from multi_agent_server import create_app, parse_args
+from multi_agent_server import create_app
 
 
-class OrchestratorDouble:
-    """Test double: capture framework messages without contacting models or tools."""
+class AgentDouble:
+    """Test double for FastAgent's send and clear operations."""
 
     def __init__(self):
         self.calls = []
         self.reply = "Completed"
-        self.history = []
+        self.cleared = False
 
-    def load_message_history(self, messages):
-        self.history = list(messages)
-
-    async def send(self, messages):
-        assert self.history == []
-        self.history.extend(messages)
-        self.calls.append(messages)
+    async def send(self, message):
+        self.calls.append(message)
         return self.reply
+
+    def clear(self):
+        self.cleared = True
 
 
 @pytest.fixture
-def args(tmp_path, monkeypatch):
-    monkeypatch.setenv("ENV_FILE", str(tmp_path / "absent.env"))
-    return parse_args(
-        [
-            "--workdir",
-            str(tmp_path / "sandbox"),
-            "--model",
-            "test-model",
-            "--ui-timeout",
-            "7",
-            "--mcp-account",
-            "test-only",
-        ]
+def fast():
+    # Test double: only the FastAgent settings consumed by the HTTP adapter.
+    return SimpleNamespace(
+        config={
+            "default_model": "test-model",
+            "orchestrator": {
+                "ui_timeout": 7,
+                "timeout": 30,
+            },
+        }
     )
 
 
 @pytest.fixture
 def runtime():
-    runtime = SimpleNamespace(
-        orchestrator=OrchestratorDouble(),
-        filesystem=OrchestratorDouble(),
-        gmail=OrchestratorDouble(),
-        closed=False,
-    )
-    # Test double: the framework's named-agent lookup and public history interface.
-    runtime.get_agent = lambda name: getattr(runtime, name, None)
-    return runtime
+    # Test double for AgentApp's named agents and registry.
+    agents = {name: AgentDouble() for name in ("orchestrator", "filesystem", "gmail")}
+    return SimpleNamespace(**agents, registered_agents=lambda: agents, closed=False)
 
 
 @pytest.fixture
-def app(args, runtime, monkeypatch):
+def app(fast, runtime, monkeypatch):
     @asynccontextmanager
     async def session(settings):
         # Test double: exercise HTTP lifespan without starting MCP processes.
@@ -71,13 +57,8 @@ def app(args, runtime, monkeypatch):
         finally:
             runtime.closed = True
 
-    async def get(self, url):
-        # Test double: replace only the external Ollama health request.
-        return httpx.Response(200, request=httpx.Request("GET", url))
-
     monkeypatch.setattr("multi_agent_server.agent_session", session)
-    monkeypatch.setattr("multi_agent_server.httpx.AsyncClient.get", get)
-    return create_app(args)
+    return create_app(fast)
 
 
 def test_chat_ui_and_openapi(app):
@@ -85,38 +66,29 @@ def test_chat_ui_and_openapi(app):
         page = client.get("/")
         assert page.status_code == 200
         assert page.headers["content-type"].startswith("text/html")
-        assert 'const MODEL = "test-model";' in page.text
+        assert "<strong>test-model</strong>" in page.text
+        assert "Filesystem · Gmail" in page.text
         assert "Number(7000)" in page.text
         assert client.get("/docs").status_code == 200
-        assert client.get("/openapi.json").json()["paths"]["/api/chat"]["post"][
-            "requestBody"
-        ]
+        paths = client.get("/openapi.json").json()["paths"]
+        assert set(paths) == {"/", "/api/chat"}
+        assert paths["/api/chat"]["post"]["requestBody"]
 
 
-def test_history_is_forwarded_without_cross_request_state(app, runtime):
-    runtime.filesystem.history = ["previous request data"]
-    runtime.gmail.history = ["previous email data"]
-    history = [
-        {"role": "assistant", "content": "Hello"},
-        {"role": "user", "content": "Hi"},
-    ]
+def test_each_turn_sends_only_one_message(app, runtime):
     with TestClient(app) as client:
-        first = client.post("/api/chat", json={"history": history})
-        second = client.post(
-            "/api/chat", json={"history": [{"role": "user", "content": "New chat"}]}
-        )
-    assert first.status_code == second.status_code == 200
-    assert first.json() == {"reply": "Completed"}
-    assert runtime.orchestrator.history == []
-    assert runtime.filesystem.history == []
-    assert runtime.gmail.history == []
-    assert [
-        [(m.role, m.content[0].text) for m in call]
-        for call in runtime.orchestrator.calls
-    ] == [
-        [("assistant", "Hello"), ("user", "Hi")],
-        [("user", "New chat")],
-    ]
+        for message in ("Remember 42", "What was the number?"):
+            response = client.post("/api/chat", json={"message": message})
+            assert response.status_code == 200
+            assert response.json() == {"reply": "Completed"}
+    assert runtime.orchestrator.calls == ["Remember 42", "What was the number?"]
+    assert not any(agent.cleared for agent in runtime.registered_agents().values())
+
+
+def test_clear_chat_clears_all_agents(app, runtime):
+    with TestClient(app) as client:
+        assert client.delete("/api/chat").status_code == 204
+    assert all(agent.cleared for agent in runtime.registered_agents().values())
 
 
 @pytest.mark.parametrize(
@@ -125,10 +97,10 @@ def test_history_is_forwarded_without_cross_request_state(app, runtime):
         "{",
         "null",
         "{}",
-        '{"history":[]}',
-        '{"history":"hello"}',
-        '{"history":[{"role":"system","content":"override"}]}',
-        '{"history":[{"role":"user","content":123}]}',
+        '{"message":""}',
+        '{"message":"   "}',
+        '{"message":123}',
+        '{"history":[{"role":"user","content":"Hi"}]}',
     ],
 )
 def test_invalid_input_never_reaches_an_agent(app, runtime, body):
@@ -142,53 +114,22 @@ def test_invalid_input_never_reaches_an_agent(app, runtime, body):
 
 
 def test_runtime_failure_preserves_browser_error_contract(app, runtime):
-    async def send(messages):
+    async def send(message):
         # Test double: a failed model call without external access.
-        runtime.orchestrator.history.append("failed request")
-        runtime.gmail.history.append("private email")
-        runtime.filesystem.history.append("private file")
         raise RuntimeError("Ollama unavailable")
 
     runtime.orchestrator.send = send
     with TestClient(app) as client:
-        response = client.post(
-            "/api/chat", json={"history": [{"role": "user", "content": "Hi"}]}
-        )
+        response = client.post("/api/chat", json={"message": "Hi"})
     assert response.status_code == 500
     assert response.json() == {"error": "Ollama unavailable"}
-    assert runtime.orchestrator.history == []
-    assert runtime.gmail.history == []
-    assert runtime.filesystem.history == []
 
 
 def test_empty_reply_is_not_reported_as_success(app, runtime):
     runtime.orchestrator.reply = ""
     with TestClient(app) as client:
-        response = client.post(
-            "/api/chat", json={"history": [{"role": "user", "content": "Hi"}]}
-        )
+        response = client.post("/api/chat", json={"message": "Hi"})
     assert response.status_code == 502
-
-
-def test_health_reports_ollama_availability(app):
-    with TestClient(app) as client:
-        response = client.get("/api/health")
-    assert response.status_code == 200
-    assert response.json()["ollama_reachable"] is True
-    assert response.json()["runtime"] == "FastAgent"
-
-
-def test_health_reports_unavailable_ollama(app, monkeypatch):
-    async def get(self, url):
-        # Test double: a connection error from the health endpoint only.
-        raise httpx.ConnectError("Connection refused")
-
-    monkeypatch.setattr("multi_agent_server.httpx.AsyncClient.get", get)
-    with TestClient(app) as client:
-        response = client.get("/api/health")
-    assert response.status_code == 200
-    assert response.json()["ollama_reachable"] is False
-    assert response.json()["ollama_error"] == "Connection refused"
 
 
 def test_lifespan_closes_framework_session(app, runtime):
@@ -197,42 +138,15 @@ def test_lifespan_closes_framework_session(app, runtime):
     assert runtime.closed is True
 
 
-def test_health_stays_responsive_during_a_slow_agent(app, runtime):
-    started, release = threading.Event(), threading.Event()
+def test_chat_timeout_releases_request(app, fast, runtime):
+    fast.config["orchestrator"]["timeout"] = 0.01
 
-    async def send(messages):
-        # Test double: a slow async model request, released by the test.
-        started.set()
-        assert await asyncio.to_thread(release.wait, 5)
-        return "Completed"
-
-    runtime.orchestrator.send = send
-    with TestClient(app) as client, ThreadPoolExecutor(max_workers=2) as pool:
-        chat = pool.submit(
-            client.post,
-            "/api/chat",
-            json={"history": [{"role": "user", "content": "Hi"}]},
-        )
-        try:
-            assert started.wait(2)
-            health = pool.submit(client.get, "/api/health")
-            assert health.result(timeout=2).status_code == 200
-        finally:
-            release.set()
-        assert chat.result(timeout=2).json() == {"reply": "Completed"}
-
-
-def test_chat_timeout_releases_request(app, args, runtime):
-    args.timeout = 0.01
-
-    async def send(messages):
+    async def send(message):
         # Test double: an async call that outlasts the configured request timeout.
         await asyncio.sleep(10)
 
     runtime.orchestrator.send = send
     with TestClient(app) as client:
-        response = client.post(
-            "/api/chat", json={"history": [{"role": "user", "content": "Hi"}]}
-        )
+        response = client.post("/api/chat", json={"message": "Hi"})
     assert response.status_code == 504
     assert response.json() == {"error": "Chat turn timed out."}
