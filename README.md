@@ -1,4 +1,4 @@
-# AI_Architect
+# AI Architecture Patterns
 
 One repository with the AI architecture patterns built so far. Every module runs on
 its own, with its own dependencies and README, and uses local models (Ollama, MLX or
