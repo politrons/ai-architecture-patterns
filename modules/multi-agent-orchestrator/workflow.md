@@ -29,6 +29,6 @@ The application has no email parser, reference cache, or custom file writer. Age
 ## Boundaries
 
 - Filesystem access: enforced by the Filesystem MCP server's allowed directory.
-- Gmail MCP runs in read-only mode. The agent checks the mailbox before reading. See [Human in the loop](../human-in-the-loop/README.md) for sending with approval.
+- Gmail MCP runs in read-only mode. The agent checks the mailbox before reading. See [Human in the loop](../human-in-the-loop/normal/README.md) for sending with approval.
 - Model calls, delegation, MCP protocol, and subprocess lifecycle: implemented by FastAgent.
 - HTTP routing, validation, and OpenAPI: implemented by FastAPI.

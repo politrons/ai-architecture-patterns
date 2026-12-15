@@ -69,7 +69,7 @@ repositories, grant only the repository access required for the POC.
 
 - `fast-agent.yaml`: FastAgent configuration for Ollama and GitHub MCP.
 - `agent.py`: minimal FastAgent declaration and chat launcher.
-- `pyproject.toml`: isolated Python dependency metadata for this POC.
+- `pyproject.toml`: Python dependency metadata for this POC.
 - `.env.example`: local template for the required GitHub token variable.
 
 ## Setup
@@ -79,28 +79,16 @@ Requirements:
 - Docker installed and running.
 - GitHub personal access token available in `GITHUB_PERSONAL_ACCESS_TOKEN`.
 
-From this folder:
+After the [shared setup](../../../README.md#running-a-module), run from this folder.
 
 ```bash
-/opt/homebrew/bin/python3.14 -m venv .venv
-. .venv/bin/activate
-pip install -U pip
-pip install -e .
+source ../../../.venv/bin/activate
 ollama pull qwen3.5:latest
 export GITHUB_PERSONAL_ACCESS_TOKEN=github_pat_your_token_here
 ```
 
 Docker will pull `ghcr.io/github/github-mcp-server` on first run if the image is
 not already available locally.
-
-Use this POC virtual environment, not the repository root `.venv`. The root
-environment uses Python 3.12, while `fast-agent-mcp` requires Python `>=3.13.5`.
-
-IDE interpreter:
-
-```text
-/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_github_agent/.venv/bin/python
-```
 
 ## Run
 
@@ -110,10 +98,10 @@ Interactive chat:
 python agent.py
 ```
 
-Absolute command:
+From the repository root without activation
 
 ```bash
-/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_github_agent/.venv/bin/python /Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_github_agent/agent.py
+.venv/bin/python modules/mcp-agents-catalog/mcp_github_agent/agent.py
 ```
 
 One-shot prompt:

@@ -19,13 +19,11 @@
 
 - `fast-agent.yaml`: equivalent of Spring's `application.yml` for the POC.
 - `agent.py`: minimal agent declaration and chat launcher.
-- `pyproject.toml`: isolated dependency metadata for this POC.
+- `pyproject.toml`: Python dependency metadata for this POC.
 
 ## Prerequisites
 
-The latest `fast-agent-mcp` package currently requires Python `>=3.13.5`. The root project venv here is Python `3.12.7`, but this machine has `/opt/homebrew/bin/python3.14`, so create a dedicated environment for this POC.
-
-You also need:
+You need:
 
 - Ollama running on `http://localhost:11434`
 - Node.js 20+
@@ -33,13 +31,10 @@ You also need:
 
 ## Setup
 
-From this folder:
+After the [shared setup](../../../README.md#running-a-module), run from this folder.
 
 ```bash
-/opt/homebrew/bin/python3.14 -m venv .venv
-. .venv/bin/activate
-pip install -U pip
-pip install -e .
+source ../../../.venv/bin/activate
 npm install
 npx -y playwright install firefox
 ollama pull qwen3.5:latest

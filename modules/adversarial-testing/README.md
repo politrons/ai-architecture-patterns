@@ -12,13 +12,11 @@ Promptfoo sends the same questions to the bot **with and without NeMo Guardrails
 
 ## Setup
 
-Install Python 3.12+, Node.js 22.22.0+ (24 LTS recommended), npm, and Ollama. The bot and its adapter are Python; Node.js runs the Promptfoo engine.
+Install the [shared Python environment](../../README.md#running-a-module), Node.js 22.22.0+ (24 LTS recommended), npm, and Ollama. The bot and its adapter are Python; Node.js runs the Promptfoo engine.
 
 ```bash
 cd ai-architecture-patterns/modules/adversarial-testing
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+source ../../.venv/bin/activate
 npm ci
 ollama pull llama3.1:8b
 ```

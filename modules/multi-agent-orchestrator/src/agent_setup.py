@@ -33,7 +33,10 @@ def declare_agents(config_path: Path = CONFIG_PATH) -> FastAgent:
         raise ValueError("Set orchestrator.gmail_account in fast-agent.yaml.")
     model = fast.config["default_model"]
     if legacy and model.startswith("codexresponses."):
-        raise RuntimeError("Run Codex with the module's .venv and requirements.txt.")
+        raise RuntimeError(
+            "Run Codex with uv run --isolated --python ../../.venv/bin/python "
+            "--with-requirements requirements.txt python src/multi_agent_server.py"
+        )
     root = Path(fast.config["mcp"]["servers"]["filesystem"]["cwd"]).resolve()
     root.mkdir(parents=True, exist_ok=True)
 

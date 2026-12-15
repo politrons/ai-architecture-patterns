@@ -65,6 +65,9 @@ def test_yaml_controls_agent_registration(tmp_path, monkeypatch, model):
     assert options["history_merge_target"] == "child"
 
     for name, agent in fast.agents.items():
+        description = agent["config"].description
+        assert description and description == agent["func"].__doc__
+        assert description != agent["config"].instruction
         params = agent["config"].default_request_params
         expected_mode = "passthrough" if name == "gmail" else "postprocess"
         assert params.tool_result_mode == expected_mode

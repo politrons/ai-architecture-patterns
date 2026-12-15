@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="660" viewBox="0 0 1080 660" role="img" aria-labelledby="title description">
+  <title id="title">Persisted file approval</title>
+  <desc id="description">FastAPI calls a LangChain agent. Qwen proposes write_file. HumanInTheLoopMiddleware pauses the call. LangGraph stores it in PostgreSQL. Approval resumes Filesystem MCP. Rejection skips the write.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#506581" d="M0 0L8 4 0 8Z"/></marker>
+    <style>
+      text {font-family:system-ui,sans-serif;fill:#183551}
+      .label {font-size:14px;font-weight:700;letter-spacing:1px}
+      .title {font-size:21px;font-weight:700}
+      .note {font-size:16px;fill:#415b71}
+      .flow {stroke:#506581;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1080" height="660" rx="18" fill="#f6f9fc"/>
+  <text x="40" y="46" class="label" style="fill:#365ea2">LANGCHAIN + LANGGRAPH  /  HUMAN IN THE LOOP</text>
+  <text x="40" y="90" font-size="31" font-weight="700">Pause the agent before it writes a file</text>
+  <g transform="translate(40 128)">
+    <rect width="300" height="124" rx="14" fill="#e6effc" stroke="#adbfdb"/>
+    <text x="18" y="31" class="label">01  /  FASTAPI</text>
+    <text x="18" y="66" class="title">POST /requests</text>
+    <text x="18" y="98" class="note">File name and exact text</text>
+  </g>
+  <g transform="translate(390 128)">
+    <rect width="300" height="124" rx="14" fill="#e6effc" stroke="#adbfdb"/>
+    <text x="18" y="31" class="label">02  /  LANGCHAIN + OLLAMA</text>
+    <text x="18" y="66" class="title">Qwen calls write_file</text>
+    <text x="18" y="98" class="note">HITL middleware pauses it</text>
+  </g>
+  <g transform="translate(740 128)">
+    <rect width="300" height="124" rx="14" fill="#fff2cf" stroke="#d7a93e"/>
+    <text x="18" y="31" class="label">03  /  LANGGRAPH + POSTGRES</text>
+    <text x="18" y="66" class="title">Save the tool call</text>
+    <text x="18" y="98" class="note">HTTP 202 · request ID</text>
+  </g>
+  <g transform="translate(740 377)">
+    <rect width="300" height="124" rx="14" fill="#fff2cf" stroke="#d7a93e"/>
+    <text x="18" y="31" class="label">04  /  HUMAN REVIEW</text>
+    <text x="18" y="66" class="title">GET /requests</text>
+    <text x="18" y="98" class="note">POST /requests/{id}/review</text>
+  </g>
+  <g transform="translate(390 377)">
+    <rect width="300" height="124" rx="14" fill="#e6effc" stroke="#adbfdb"/>
+    <text x="18" y="31" class="label">05  /  LANGGRAPH</text>
+    <text x="18" y="66" class="title">Resume the agent</text>
+    <text x="18" y="98" class="note">Command(resume=…)</text>
+  </g>
+  <g transform="translate(40 377)">
+    <rect width="300" height="124" rx="14" fill="#def5ea" stroke="#8ac4ae"/>
+    <text x="18" y="31" class="label">06  /  FILESYSTEM MCP</text>
+    <text x="18" y="66" class="title">Execute write_file</text>
+    <text x="18" y="98" class="note">Approved arguments only</text>
+  </g>
+  <path class="flow" d="M340 190H387"/>
+  <path class="flow" d="M690 190H737"/>
+  <path class="flow" d="M890 252V374"/>
+  <path d="M40 315H850" fill="none" stroke="#7993ae" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <rect x="57" y="291" width="470" height="44" rx="12" fill="#e5eaf2"/>
+  <text x="74" y="319" class="note">The API can stop here. PostgreSQL keeps the request.</text>
+  <path class="flow" d="M740 439H693"/>
+  <path class="flow" d="M390 439H343"/>
+  <text x="365" y="365" text-anchor="middle" class="label" style="fill:#166648">APPROVE</text>
+  <path class="flow" d="M190 501V565"/>
+  <path class="flow" d="M540 501V565"/>
+  <text x="204" y="540" class="label" style="fill:#166648">WRITTEN</text>
+  <text x="554" y="540" class="label" style="fill:#9d3e40">REJECTED · SKIP WRITE</text>
+  <rect x="40" y="568" width="1000" height="61" rx="12" fill="#e5eaf2"/>
+  <text x="60" y="605" class="label">07  /  POSTGRESQL</text>
+  <text x="256" y="606" class="note">adelete_thread(id) removes the resolved request and its checkpoints.</text>
+</svg>

@@ -28,14 +28,13 @@ If an agent receives invalid input, it returns `needs_clarification` even if Ope
 
 ## Running
 
-Requires Python 3.12+, an Apple Silicon Mac, and sufficient memory for the 4-bit model.
+Requires the [shared Python setup](../../README.md#running-a-module), an Apple Silicon Mac, and sufficient memory for the 4-bit model.
 The published weights occupy approximately 15 GB; this workspace was prepared on a 48 GB Mac.
-FastAPI uses `.venv`; the model runtime is isolated in `.openjev-venv`.
+FastAPI uses the root `.venv`. The scripts use `uv run` to isolate the model server's incompatible dependencies temporarily.
 For a fresh installation, download the pinned official helpers and weights:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -e '.[dev]'
+source ../../.venv/bin/activate
 bash scripts/setup_openjev.sh
 ```
 
@@ -48,7 +47,7 @@ bash scripts/start_openjev.sh
 ```
 
 ```bash
-.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+../../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 Open [Swagger](http://127.0.0.1:8000/docs) to try the API.

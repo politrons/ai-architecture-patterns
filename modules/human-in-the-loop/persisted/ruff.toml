@@ -1,0 +1,3 @@
+[lint.flake8-bugbear]
+# Depends declares a provider. FastAPI creates the saver when a request arrives.
+extend-immutable-calls = ["fastapi.Depends"]

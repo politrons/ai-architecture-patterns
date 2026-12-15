@@ -37,30 +37,18 @@ Example:
 
 - `fast-agent.yaml`: FastAgent configuration for Ollama and Memory MCP.
 - `agent.py`: minimal FastAgent declaration and chat launcher.
-- `pyproject.toml`: isolated Python dependency metadata for this POC.
+- `pyproject.toml`: Python dependency metadata for this POC.
 - `package.json`: pinned Node MCP server dependency.
 - `data/memory.jsonl`: local generated memory file, ignored by git.
 
 ## Setup
 
-From this folder:
+After the [shared setup](../../../README.md#running-a-module), run from this folder.
 
 ```bash
-/opt/homebrew/bin/python3.14 -m venv .venv
-. .venv/bin/activate
-pip install -U pip
-pip install -e .
+source ../../../.venv/bin/activate
 npm install
 ollama pull qwen3.5:latest
-```
-
-Use this POC virtual environment, not the repository root `.venv`. The root
-environment uses Python 3.12, while `fast-agent-mcp` requires Python `>=3.13.5`.
-
-IDE interpreter:
-
-```text
-/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_memory_agent/.venv/bin/python
 ```
 
 By default, `fast-agent.yaml` writes memory to:
@@ -83,14 +71,14 @@ Interactive chat:
 python agent.py
 ```
 
-Absolute command:
+From the repository root without activation
 
 ```bash
-/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_memory_agent/.venv/bin/python /Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_memory_agent/agent.py
+.venv/bin/python modules/mcp-agents-catalog/mcp_memory_agent/agent.py
 ```
 
 `agent.py` loads the `fast-agent.yaml` file from this folder explicitly, so the
-absolute command also works when the IDE working directory is the repository
+same command works when the IDE working directory is the repository
 root.
 
 One-shot prompt:

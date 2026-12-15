@@ -20,7 +20,7 @@ FastAgent declares the specialists as tools of the coordinator using `@fast.agen
 
 Each agent has its own file in `src/`. The files are `orchestrator_agent.py`, `filesystem_agent.py`, and `gmail_agent.py`. `src/agent_setup.py` configures one shared FastAgent instance and registers these agents.
 
-Filesystem MCP checks paths against its allowed directory. Google Workspace MCP runs with `--read-only`. The Gmail agent checks the configured account and `delegateFor="me"` before each read. [Human in the loop](../human-in-the-loop/README.md) demonstrates sending separately.
+Filesystem MCP checks paths against its allowed directory. Google Workspace MCP runs with `--read-only`. The Gmail agent checks the configured account and `delegateFor="me"` before each read. [Human in the loop](../human-in-the-loop/normal/README.md) demonstrates sending separately.
 
 The Gmail agent uses `tool_result_mode="passthrough"` to return MCP results directly. The coordinator shares those results with later workers through `history_source="orchestrator"`. The setting `history_merge_target="child"` keeps each worker's internal calls in its own history. The filesystem worker uses the returned content to write the file through Filesystem MCP. The model constructs the write payload, so formatting can change.
 

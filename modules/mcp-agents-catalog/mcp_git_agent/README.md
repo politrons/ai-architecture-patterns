@@ -66,7 +66,7 @@ asks for that file change.
 
 - `fast-agent.yaml`: FastAgent configuration for Ollama, Filesystem MCP, and Git MCP.
 - `agent.py`: minimal FastAgent declaration and chat launcher.
-- `pyproject.toml`: isolated Python dependency metadata for this POC.
+- `pyproject.toml`: Python dependency metadata for this POC.
 - `package.json`: pinned Node MCP server dependency.
 - `.env.example`: optional environment template.
 - `logs/`: local Git MCP logs.
@@ -74,24 +74,12 @@ asks for that file change.
 
 ## Setup
 
-From this folder:
+After the [shared setup](../../../README.md#running-a-module), run from this folder.
 
 ```bash
-/opt/homebrew/bin/python3.14 -m venv .venv
-. .venv/bin/activate
-pip install -U pip
-pip install -e .
+source ../../../.venv/bin/activate
 npm install
 ollama pull qwen3.5:latest
-```
-
-Use this POC virtual environment, not the repository root `.venv`. The root
-environment uses Python 3.12, while `fast-agent-mcp` requires Python `>=3.13.5`.
-
-IDE interpreter:
-
-```text
-/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_git_agent/.venv/bin/python
 ```
 
 ## Run
@@ -102,10 +90,10 @@ Interactive chat:
 python agent.py
 ```
 
-Absolute command:
+From the repository root without activation
 
 ```bash
-/Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_git_agent/.venv/bin/python /Users/politrons/development/ai-architecture-patterns/modules/mcp-agents-catalog/mcp_git_agent/agent.py
+.venv/bin/python modules/mcp-agents-catalog/mcp_git_agent/agent.py
 ```
 
 One-shot prompt:

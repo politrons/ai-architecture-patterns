@@ -14,6 +14,7 @@ def register_orchestrator_agent(fast: FastAgent, timeout: int, common: dict) -> 
         history_source="orchestrator",
         history_merge_target="child",
         **common,
+        # instruction tells the coordinator's model how to choose and sequence workers.
         instruction="""You coordinate specialist agents exposed as tools.
 Delegate filesystem work to filesystem and mail work to gmail.
 Your ONLY tools are the worker tools gmail and filesystem. Calls named gmail__* or
@@ -37,4 +38,7 @@ relay it verbatim, without a summary or formatting. Otherwise give a short summa
 of actual outcomes in the user's language.""",
     )
     async def orchestrator():
-        """Coordinate filesystem and Gmail workers; forward real results between them."""
+        """Coordinate Gmail and filesystem tasks, including saving emails to files."""
+
+    # A parent agent would see this description if it used the coordinator as a tool.
+    fast.agents["orchestrator"]["config"].description = orchestrator.__doc__

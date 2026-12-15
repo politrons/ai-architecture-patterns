@@ -51,9 +51,13 @@ This repository contains an end-to-end PoC for:
 
 ## 1) Install
 
+For local development, complete the [shared setup](../../README.md#running-a-module), then run from this module's directory.
+
 ```bash
-pip install -r requirements.txt
+source ../../.venv/bin/activate
 ```
+
+Use `requirements.txt` for a remote Databricks environment.
 
 Set environment variables:
 

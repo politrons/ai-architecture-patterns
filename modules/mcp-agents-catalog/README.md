@@ -246,7 +246,7 @@ Expected result:
 The following folders and files are generated locally and should not be treated
 as source modules:
 
-- `.venv/`: per-POC Python virtual environment.
+- `../../.venv/`: shared Python environment at the repository root.
 - `node_modules/`: per-POC Node MCP server dependencies.
 - `.fast-agent/`: FastAgent session data.
 - `.playwright-mcp/`: Browser MCP snapshots and logs.

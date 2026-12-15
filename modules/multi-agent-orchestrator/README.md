@@ -6,20 +6,18 @@
 
 ## Setup
 
-Run from this module's directory with Python 3.14, uv and Node.js installed. The module pins FastAgent 0.10.83 for Codex streaming support. FastAgent starts the MCP servers via `npx`.
+Complete the [shared setup](../../README.md#running-a-module) once. Run these commands from this module's directory. FastAgent starts the MCP servers via `npx`.
 
 ```bash
-uv venv --python 3.14 .venv
-uv pip install --python .venv/bin/python -r requirements.txt
 ollama pull qwen3.5:latest
 ```
 
 ## Configure and run
 
-Edit [fast-agent.yaml](fast-agent.yaml), then start or restart the server with the same command for either provider.
+Edit [fast-agent.yaml](fast-agent.yaml), then start the server with Ollama. For Codex, use the [command below](#openai-via-codex).
 
 ```bash
-.venv/bin/python src/multi_agent_server.py
+../../.venv/bin/python src/multi_agent_server.py
 ```
 
 Open [the chat](http://127.0.0.1:8787) or [the API docs](http://127.0.0.1:8787/docs). FastAgent loads the file directly. The old server flags and application `.env` settings are no longer used.
@@ -46,15 +44,30 @@ npx -y google-workspace-mcp@2.4.0 setup
 npx -y google-workspace-mcp@2.4.0 accounts list
 ```
 
-Gmail runs with `--read-only` and exposes only list, search and read operations. For sending with explicit approval, see [Human in the loop](../human-in-the-loop/README.md).
+Gmail runs with `--read-only` and exposes only list, search and read operations. For sending with explicit approval, see [Human in the loop](../human-in-the-loop/normal/README.md).
 
 ### OpenAI via Codex
 
 Switch the active `default_model` line in the YAML. OpenAI receives prompts and retrieved tool results, including email or file contents. [FastAgent](https://fast-agent.ai/models/providers/openai/) can reuse your Codex session. If you need to sign in, run the following command once.
 
 ```bash
-.venv/bin/fast-agent auth provider login codex --method browser
+uv run --isolated --python ../../.venv/bin/python --with-requirements requirements.txt fast-agent auth provider login codex --method browser
 ```
+
+Start the server with FastAgent 0.10.83 for Codex streaming. Its MCP version conflicts with the shared LangChain adapter, so `uv` loads these packages in a temporary environment.
+
+```bash
+uv run --isolated --python ../../.venv/bin/python --with-requirements requirements.txt python src/multi_agent_server.py
+```
+
+## How the orchestrator chooses a worker
+
+The [orchestrator](src/orchestrator_agent.py) declares `agents=["filesystem", "gmail"]`. FastAgent exposes each worker as a tool with a name, a description and a message argument.
+
+- **`description`** tells the calling model when to choose that agent. For “save the latest invoice email”, the orchestrator selects `agent__gmail` to find and read the email, then `agent__filesystem` to save it.
+- **`instruction`** tells the agent's own model how to do its job. For example, the filesystem worker must stay inside the sandbox and read back the file to verify the write.
+
+FastAgent 0.10.83 uses the full worker instruction as the tool description if `description` is missing. Each registration copies the function's short docstring into `config.description` because `@fast.agent` in this version has no `description` parameter. The orchestrator is the entry point here. Its own description would be visible to a parent that used it as a tool.
 
 ## One shared conversation
 
@@ -99,9 +112,9 @@ The Gmail worker checks the configured account and `delegateFor="me"` before eac
 ## Verify
 
 ```bash
-.venv/bin/python -m pytest tests -q
-.venv/bin/python -m ruff check src tests
-.venv/bin/python -m ruff format --check src tests
+../../.venv/bin/python -m pytest tests -q
+../../.venv/bin/python -m ruff check src tests
+../../.venv/bin/python -m ruff format --check src tests
 ```
 
 The default test run uses explicitly labeled test doubles at external boundaries; the two real integration tests are skipped unless enabled. Neither integration test creates drafts or sends email.
@@ -109,7 +122,7 @@ The default test run uses explicitly labeled test doubles at external boundaries
 The live Gmail tests explicitly use Ollama even when the server is configured for OpenAI. Start Ollama and run:
 
 ```bash
-RUN_LIVE_MCP=1 .venv/bin/python -m pytest tests/test_live_agents.py -v -s
+RUN_LIVE_MCP=1 ../../.venv/bin/python -m pytest tests/test_live_agents.py -v -s
 ```
 
 1. Retrieve the newest Gmail message **without an invoice filter**, delegate its message ID, subject, and complete body to the filesystem worker, and verify `sandbox/invoices/latest.txt` against an independent Gmail MCP read. This deliberately overwrites that example file.

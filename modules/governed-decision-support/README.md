@@ -46,13 +46,11 @@ ollama pull llama3.1:8b
 ollama pull nomic-embed-text
 ~~~
 
-Install and configure the project:
+After the [shared setup](../../README.md#running-a-module), run from this module's directory.
 
 ~~~bash
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -e '.[dev,postgres]'
-cp .env.example .env
+source ../../.venv/bin/activate
+test -f .env || cp .env.example .env
 ~~~
 
 Run every subsequent command with this virtual environment. The explicit paths
@@ -70,17 +68,17 @@ OLLAMA_EMBEDDING_MODEL=nomic-embed-text
 Build the included knowledge index:
 
 ~~~bash
-./.venv/bin/python scripts/build_rag_index.py --documents data/knowledge --output data/index/policy_chunks.jsonl --version 2026.10 --allowed-role underwriter --allowed-role claims_adjuster
+../../.venv/bin/python scripts/build_rag_index.py --documents data/knowledge --output data/index/policy_chunks.jsonl --version 2026.10 --allowed-role underwriter --allowed-role claims_adjuster
 ~~~
 
 Start the services in this order, each in its own terminal:
 
 ~~~bash
 # Terminal 1: RAG owns the JSONL index and Ollama embeddings.
-./.venv/bin/ai-architect-rag
+../../.venv/bin/ai-architect-rag
 
 # Terminal 2: decision graph, human review, audit, and local routing.
-./.venv/bin/ai-architect
+../../.venv/bin/ai-architect
 ~~~
 
 `RAG_SERVICE_URL=http://127.0.0.1:8081` is the default. The parent API stores

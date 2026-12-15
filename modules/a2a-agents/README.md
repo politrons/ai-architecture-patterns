@@ -63,8 +63,10 @@ ollama pull llama3.1:8b
 
 ## Install
 
+For local development, complete the [shared setup](../../README.md#running-a-module), then run from this module's directory.
+
 ```bash
-pip install -r requirements.txt
+source ../../.venv/bin/activate
 ```
 
 ## Run The Agents

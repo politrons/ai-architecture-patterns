@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-if [[ ! -x .openjev-venv/bin/python || ! -f models/openjev-mlx-4bit/model.safetensors.index.json || ! -f vendor/openjev/helper/shim_mlx.py ]]; then
+if [[ ! -f models/openjev-mlx-4bit/model.safetensors.index.json || ! -f vendor/openjev/helper/shim_mlx.py ]]; then
     printf '%s\n' 'OpenJev is not installed. Run bash scripts/setup_openjev.sh first.' >&2
     exit 1
 fi
@@ -21,6 +21,7 @@ export SHIM_STAGGER=1
 export PYTHONUNBUFFERED=1
 
 printf '%s\n' 'Loading local OpenJev. Requests stay on this machine.'
-exec .openjev-venv/bin/python vendor/openjev/helper/shim_mlx.py \
+exec uv run --no-project --isolated --python ../../.venv/bin/python --with-requirements requirements-openjev.txt \
+    python vendor/openjev/helper/shim_mlx.py \
     --helper vendor/openjev/helper/shim.py --model "$TOKENIZER" \
     --host 127.0.0.1 --port 3000

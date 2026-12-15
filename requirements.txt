@@ -1,8 +1,7 @@
 # Python dependencies of every module, installed together in the root .venv (Python 3.14).
 # Install with scripts/setup_all.sh (or the IDE's sync). Resolved and tested for macOS on Apple Silicon.
 # The repository's own packages are in requirements-local.txt.
-# Kept out on purpose: confidence-router's MLX model server, which uses its own
-# .openjev-venv (scripts/setup_openjev.sh), and the Java modules.
+# uv run isolates the optional Codex and OpenJev dependencies at runtime.
 
 # a2a-agents
 a2a-sdk[http-server]>=1.0.2
@@ -34,10 +33,13 @@ python-dotenv>=1.2.2,<2.0.0
 # confidence-router
 typesafe-sdk==0.7.2
 
-# governed-decision-support
-langgraph>=1.0,<2
+# governed-decision-support and human-in-the-loop/persisted
+# LangChain 1.4 supports per-call approval with the langchain-core pin above.
+langchain==1.4.7
+langchain-mcp-adapters==0.3.2
+langgraph==1.2.25
 PyJWT[crypto]>=2.10,<3
-langgraph-checkpoint-postgres>=2,<4
+langgraph-checkpoint-postgres>=3.2.1,<4
 psycopg[binary]>=3.2,<4
 
 # mcp_x_assistant, mcp_web_research_rag, prompt-optimization-dspy

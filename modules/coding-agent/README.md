@@ -57,13 +57,10 @@ python -m open_agent_coding.app --model generic.qwen2.5-coder:32b
 
 ## Setup
 
-From this project root:
+After the [shared setup](../../README.md#running-a-module), run from this module's directory.
 
 ```bash
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -U pip
-pip install -e .
+source ../../.venv/bin/activate
 npm install
 npx playwright install firefox
 ollama pull qwen3-coder:30b
