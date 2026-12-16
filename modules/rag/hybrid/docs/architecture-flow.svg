@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="740" viewBox="0 0 1140 740" role="img" aria-labelledby="title description">
+  <title id="title">Combine meaning and keywords in Elasticsearch</title>
+  <desc id="description">On each launch elastic.py rebuilds the demo index from the handbook and asks for a question. Qwen calls search_library. LangChain merges Elasticsearch vector and BM25 matches with weighted RRF.</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#49647e" d="M0 0L7 3.5L0 7Z"/></marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#17334d}
+      .title {font-size:32px;font-weight:bold}
+      .section {font-size:14px;letter-spacing:1.6px;font-weight:bold;fill:#315f8a}
+      .tag {font-size:12px;letter-spacing:1.1px;font-weight:bold;fill:#315777}
+      .heading {font-size:20px;font-weight:bold}
+      .note {font-size:16px;fill:#385570}
+      .arrow {fill:none;stroke:#49647e;stroke-width:2;stroke-linejoin:round;marker-end:url(#tip)}
+      .dashed {stroke-dasharray:6 5}
+      .blue {fill:#eaf1ff;stroke:#aec6eb}
+      .green {fill:#def5ee;stroke:#86c9b9}
+      .gold {fill:#fff1d2;stroke:#e6c470}
+      .white {fill:#fff;stroke:#c3d2e0}
+    </style>
+  </defs>
+  <rect width="1140" height="740" rx="16" fill="#f6f9fc"/>
+  <text x="34" y="36" class="section">AGENTIC RAG    /    03    •    LANGCHAIN + OLLAMA</text>
+  <text x="34" y="79" class="title">Combine meaning and keywords in Elasticsearch</text>
+  <text x="34" y="122" class="section">1. ELASTIC.PY    /    REBUILD THE INDEX ON EACH LAUNCH</text>
+  <g transform="translate(34 139)">
+    <rect class="white" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">DOCUMENT</text>
+    <text class="heading" x="17" y="55">library.md</text>
+    <text class="note" x="17" y="80">Six policies, one per heading</text>
+  </g>
+  <g transform="translate(410 139)">
+    <rect class="blue" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">LANGCHAIN</text>
+    <text class="heading" x="17" y="55">DoclingLoader</text>
+    <text class="note" x="17" y="80">HierarchicalChunker · 6 passages</text>
+  </g>
+  <g transform="translate(786 139)">
+    <rect class="blue" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">OLLAMA EMBEDDINGS</text>
+    <text class="heading" x="17" y="55">nomic-embed-text</text>
+    <text class="note" x="17" y="80">768 dimensions per section</text>
+  </g>
+  <path class="arrow" d="M354 189H406"/>
+  <path class="arrow" d="M730 189H782"/>
+  <path class="arrow" d="M946 238V285"/>
+  <g transform="translate(786 289)">
+    <rect class="gold" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">STORAGE</text>
+    <text class="heading" x="17" y="55">ElasticsearchStore</text>
+    <text class="note" x="17" y="80">One index for text and vectors</text>
+  </g>
+  <text x="34" y="275" class="section">QUERY    /    ONE QUESTION</text>
+  <g transform="translate(34 289)">
+    <rect class="white" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">USER</text>
+    <text class="heading" x="17" y="55">Ask the library</text>
+    <text class="note" x="17" y="80">What does REF-2026-042 say?</text>
+  </g>
+  <g transform="translate(34 421)">
+    <rect class="blue" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">LANGCHAIN  /  CREATE_AGENT</text>
+    <text class="heading" x="17" y="55">Qwen 3.5 via ChatOllama</text>
+    <text class="note" x="17" y="80">Choose a query for the tool</text>
+  </g>
+  <path class="arrow" d="M194 388V417"/>
+  <g transform="translate(410 289)">
+    <rect class="blue" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">LANGCHAIN  /  RETRIEVER TOOL</text>
+    <text class="heading" x="17" y="55">search_library</text>
+    <text class="note" x="17" y="80">Run the selected retriever</text>
+  </g>
+  <path class="arrow" d="M354 470H382V339H406"/>
+  <g transform="translate(786 423)">
+    <rect class="gold" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">ELASTICSEARCH  /  KNN</text>
+    <text class="heading" x="17" y="55">DenseVectorStrategy</text>
+    <text class="note" x="17" y="80">Query embedding · top 2</text>
+  </g>
+  <g transform="translate(786 555)">
+    <rect class="gold" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">ELASTICSEARCH  /  BM25</text>
+    <text class="heading" x="17" y="55">BM25Strategy</text>
+    <text class="note" x="17" y="80">Keyword matches · top 2</text>
+  </g>
+  <path class="arrow" d="M730 338H756V473H782"/>
+  <path class="arrow" d="M756 473V605H782"/>
+  <path class="arrow dashed" d="M1106 339H1122V472H1110"/>
+  <path class="arrow dashed" d="M1122 472V605H1110"/>
+  <g transform="translate(410 434)">
+    <rect class="green" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">LANGCHAIN  /  RRF</text>
+    <text class="heading" x="17" y="55">EnsembleRetriever</text>
+    <text class="note" x="17" y="80">40% vector · 60% keyword</text>
+  </g>
+  <path class="arrow" d="M786 486H734"/>
+  <path class="arrow" d="M786 619H750V515H734"/>
+  <path class="arrow" d="M570 533V582"/>
+  <g transform="translate(410 586)">
+    <rect class="green" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">TOOL MESSAGE</text>
+    <text class="heading" x="17" y="55">Ranked passages</text>
+    <text class="note" x="17" y="80">Lost books · Lost cards</text>
+  </g>
+  <path class="arrow" d="M410 635H382V499H358"/>
+  <path class="arrow" d="M194 520V582"/>
+  <g transform="translate(34 586)">
+    <rect class="green" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">ANSWER  /  QWEN 3.5</text>
+    <text class="heading" x="17" y="55">Reply with evidence</text>
+    <text class="note" x="17" y="80">Replace it in 30 days · Lost books</text>
+  </g>
+</svg>

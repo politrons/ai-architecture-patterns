@@ -23,6 +23,13 @@ nemoguardrails==0.24.1
 langchain-core==1.7.0
 langchain-ollama==1.1.0
 
+# rag
+langchain-docling==3.0.0
+docling-slim[format-markdown]==2.130.0
+langchain-postgres==0.0.19
+langchain-elasticsearch==1.0.0
+langchain-classic==1.1.0  # EnsembleRetriever fuses BM25 and vector ranks on Elastic Basic.
+
 # coding-agent, autonomous-event-agent, multi-agent-orchestrator, mcp-agents-catalog agents
 fast-agent-mcp>=0.7.22,<0.8.0
 pydantic-evals>=1.107.0,<2.0.0

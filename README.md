@@ -7,7 +7,7 @@ as the base to make the patterns production-ready.
 
 ## Architecture diagrams
 
-[Browse all 29 architecture flow diagrams](docs/architecture-diagrams.md). Every module README embeds its editable SVG with technology and transport labels.
+[Browse all 32 architecture flow diagrams](docs/architecture-diagrams.md). Every module README embeds its editable SVG with technology and transport labels.
 
 ## Modules
 
@@ -19,6 +19,7 @@ as the base to make the patterns production-ready.
 | [multi-agent-orchestrator](modules/multi-agent-orchestrator) | Orchestrator with filesystem and read-only Gmail workers | FastAPI, FastAgent, Filesystem/Gmail MCP, Ollama or OpenAI via Codex OAuth |
 | [human-in-the-loop](modules/human-in-the-loop) | [Normal](modules/human-in-the-loop/normal) · Review an email in the terminal | FastAgent, Ollama, Gmail MCP |
 | [human-in-the-loop/persisted](modules/human-in-the-loop/persisted) | Resume an agent's pending file write after a restart | FastAPI, LangChain, Ollama, Filesystem MCP, LangGraph, PostgreSQL |
+| [rag](modules/rag) | Agentic RAG with [in-memory](modules/rag/normal), [persistent](modules/rag/persisted) and [hybrid](modules/rag/hybrid) search | Docling, LangChain, Ollama, pgvector, Elasticsearch, BM25, RRF |
 | [coding-agent](modules/coding-agent) | Planner, coder and terminal chain with project memory; VS Code extension | fast-agent, MCP servers, Ollama |
 | [tool-use-code-assistant](modules/tool-use-code-assistant) | Chat assistant with filesystem tools in a sandbox | Python, Ollama |
 | [mcp-agents-catalog](modules/mcp-agents-catalog) | Framework-based MCP agents, including Gmail; additional X intent routing and web research RAG examples | fast-agent, MCP, Ollama, Hugging Face, DSPy |
@@ -66,7 +67,7 @@ configuration only. Today that depends on how each module calls the model:
 | How the module calls the model | Modules | What a model change needs |
 | --- | --- | --- |
 | OpenAI-compatible endpoint (fast-agent `generic.*`) or DSPy/LiteLLM model string | coding-agent, multi-agent-orchestrator, human-in-the-loop/normal, mcp-agents-catalog (the six `mcp_*_agent` plus `mcp_gmail_assistant`), autonomous-event-agent, prompt-optimization-dspy | Configuration only: base URL, model name, key |
-| Framework abstraction (LangChain `ChatOllama`, Spring AI Ollama starter) | guardrails, adversarial-testing, human-in-the-loop/persisted, java Spring AI modules | Swap the chat model class or starter |
+| Framework abstraction (LangChain `ChatOllama`, Spring AI Ollama starter) | guardrails, adversarial-testing, human-in-the-loop/persisted, rag, java Spring AI modules | Swap the chat model class or starter |
 | Own client for the Ollama native API (`/api/chat`, `/api/generate`) | governed-decision-support, a2a-agents, tool-use-code-assistant, confidence-router (agents), java a2a-protocol, kafka-llm-agent, agentic-rag-workflow | Code change in the client |
 | Model loaded in-process with Hugging Face `transformers` | mcp-agents-catalog: mcp_x_assistant, mcp_web_research_rag | Code change to call a served model |
 
