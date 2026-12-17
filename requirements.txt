@@ -49,6 +49,9 @@ PyJWT[crypto]>=2.10,<3
 langgraph-checkpoint-postgres>=3.2.1,<4
 psycopg[binary]>=3.2,<4
 
+# observability
+langfuse==4.15.6  # 5.x needs OpenTelemetry 1.45; fast-agent-mcp pins 1.42.1.
+
 # mcp_x_assistant, mcp_web_research_rag, prompt-optimization-dspy
 dspy-ai>=2.6.0
 transformers>=4.40.0

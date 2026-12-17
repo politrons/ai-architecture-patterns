@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="600" viewBox="0 0 1140 600" role="img" aria-labelledby="title description">
+  <title id="title">Trace one question</title>
+  <desc id="description">LangChain sends a start and an end event for each agent step to the Langfuse CallbackHandler. The SDK exports the observations in the background, Langfuse ingests them and the UI shows one trace tree per question.</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#49647e" d="M0 0L7 3.5L0 7Z"/></marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#17334d}
+      .title {font-size:32px;font-weight:bold}
+      .section {font-size:14px;letter-spacing:1.6px;font-weight:bold;fill:#315f8a}
+      .tag {font-size:12px;letter-spacing:1.1px;font-weight:bold;fill:#315777}
+      .heading {font-size:20px;font-weight:bold}
+      .note {font-size:16px;fill:#385570}
+      .arrow {fill:none;stroke:#49647e;stroke-width:2;stroke-linejoin:round;marker-end:url(#tip)}
+      .dashed {stroke-dasharray:6 5}
+      .blue {fill:#eaf1ff;stroke:#aec6eb}
+      .green {fill:#def5ee;stroke:#86c9b9}
+      .gold {fill:#fff1d2;stroke:#e6c470}
+      .white {fill:#fff;stroke:#c3d2e0}
+    </style>
+  </defs>
+  <rect width="1140" height="600" rx="16" fill="#f6f9fc"/>
+  <text x="34" y="36" class="section">OBSERVABILITY    /    01    •    LANGCHAIN + LANGFUSE</text>
+  <text x="34" y="79" class="title">Trace one question</text>
+  <text x="34" y="122" class="section">AGENT    /    ONE QUESTION</text>
+  <g transform="translate(34 139)">
+    <rect class="white" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">USER</text>
+    <text class="heading" x="17" y="55">Ask the library</text>
+    <text class="note" x="17" y="80">How much is membership?</text>
+  </g>
+  <g transform="translate(410 139)">
+    <rect class="blue" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">LANGCHAIN  /  CREATE_AGENT</text>
+    <text class="heading" x="17" y="55">Qwen 3.5 via ChatOllama</text>
+    <text class="note" x="17" y="80">Tool call, then the answer</text>
+  </g>
+  <g transform="translate(786 139)">
+    <rect class="blue" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">LANGCHAIN  /  RETRIEVER TOOL</text>
+    <text class="heading" x="17" y="55">search_library</text>
+    <text class="note" x="17" y="80">In-memory vectors · top 2</text>
+  </g>
+  <path class="arrow" d="M354 189H406"/>
+  <path class="arrow" d="M730 189H782"/>
+  <text x="34" y="272" class="section">OBSERVE    /    EVERY STEP</text>
+  <g transform="translate(34 289)">
+    <rect class="green" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">ANSWER  /  QWEN 3.5</text>
+    <text class="heading" x="17" y="55">Reply with evidence</text>
+    <text class="note" x="17" y="80">25 euros per year · Membership</text>
+  </g>
+  <g transform="translate(410 289)">
+    <rect class="gold" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">LANGFUSE  /  CALLBACKHANDLER</text>
+    <text class="heading" x="17" y="55">Start and end events</text>
+    <text class="note" x="17" y="80">One observation per step</text>
+  </g>
+  <path class="arrow" d="M410 222H382V338H358"/>
+  <path class="arrow dashed" d="M570 238V285"/>
+  <path class="arrow dashed" d="M946 238V338H734"/>
+  <text x="34" y="422" class="section">EXPORT AND INGEST    /    BACKGROUND</text>
+  <g transform="translate(34 439)">
+    <rect class="green" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">LANGFUSE UI</text>
+    <text class="heading" x="17" y="55">Trace tree</text>
+    <text class="note" x="17" y="80">library_agent · tokens · latency</text>
+  </g>
+  <g transform="translate(410 439)">
+    <rect class="white" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">LANGFUSE SDK  /  OPENTELEMETRY</text>
+    <text class="heading" x="17" y="55">Batch export</text>
+    <text class="note" x="17" y="80">flush() sends the batch now</text>
+  </g>
+  <g transform="translate(786 439)">
+    <rect class="gold" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">LANGFUSE PROJECT</text>
+    <text class="heading" x="17" y="55">Trace ingestion</text>
+    <text class="note" x="17" y="80">Group observations by trace</text>
+  </g>
+  <path class="arrow" d="M570 388V435"/>
+  <path class="arrow" d="M730 488H782"/>
+  <path class="arrow" d="M946 538V566H194V542"/>
+</svg>

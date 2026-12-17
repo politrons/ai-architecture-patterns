@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="612" viewBox="0 0 1140 612" role="img" aria-labelledby="title description">
+  <title id="title">Group a chat and score each answer</title>
+  <desc id="description">Each question is one trace. LangChain metadata gives every trace of the chat the same session and user IDs. The user can rate each answer, and Langfuse shows the traces together under Sessions.</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#49647e" d="M0 0L7 3.5L0 7Z"/></marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#17334d}
+      .title {font-size:32px;font-weight:bold}
+      .section {font-size:14px;letter-spacing:1.6px;font-weight:bold;fill:#315f8a}
+      .tag {font-size:12px;letter-spacing:1.1px;font-weight:bold;fill:#315777}
+      .heading {font-size:20px;font-weight:bold}
+      .note {font-size:16px;fill:#385570}
+      .arrow {fill:none;stroke:#49647e;stroke-width:2;stroke-linejoin:round;marker-end:url(#tip)}
+      .dashed {stroke-dasharray:6 5}
+      .blue {fill:#eaf1ff;stroke:#aec6eb}
+      .green {fill:#def5ee;stroke:#86c9b9}
+      .gold {fill:#fff1d2;stroke:#e6c470}
+      .white {fill:#fff;stroke:#c3d2e0}
+    </style>
+  </defs>
+  <rect width="1140" height="612" rx="16" fill="#f6f9fc"/>
+  <text x="34" y="36" class="section">OBSERVABILITY    /    02    •    SESSIONS + SCORES</text>
+  <text x="34" y="79" class="title">Group a chat and score each answer</text>
+  <text x="34" y="122" class="section">CHAT    /    ONE SESSION</text>
+  <g transform="translate(34 139)">
+    <rect class="white" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">USER  /  READER-42</text>
+    <text class="heading" x="17" y="55">Two questions</text>
+    <text class="note" x="17" y="80">Membership · swimming pool</text>
+  </g>
+  <g transform="translate(410 139)">
+    <rect class="blue" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">LANGFUSE  /  CALLBACKHANDLER</text>
+    <text class="heading" x="17" y="55">langfuse_session_id</text>
+    <text class="note" x="17" y="80">Same ID on every question</text>
+  </g>
+  <g transform="translate(786 139)">
+    <rect class="blue" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">LANGCHAIN  /  CREATE_AGENT</text>
+    <text class="heading" x="17" y="55">Qwen 3.5 + search_library</text>
+    <text class="note" x="17" y="80">One trace per question</text>
+  </g>
+  <path class="arrow" d="M354 189H406"/>
+  <path class="arrow" d="M730 189H782"/>
+  <text x="34" y="272" class="section">TRACES    /    SCORED</text>
+  <g transform="translate(34 289)">
+    <rect class="gold" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">LANGFUSE  /  CREATE_SCORE</text>
+    <text class="heading" x="17" y="55">User feedback</text>
+    <text class="note" x="17" y="80">record_feedback · helpful</text>
+  </g>
+  <g transform="translate(410 289)">
+    <rect class="green" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">TRACE 1  /  25 EUROS</text>
+    <text class="heading" x="17" y="55">Membership fee</text>
+    <text class="note" x="17" y="80">helpful = 1</text>
+  </g>
+  <g transform="translate(786 289)">
+    <rect class="green" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">TRACE 2  /  I DON'T KNOW</text>
+    <text class="heading" x="17" y="55">Swimming pool</text>
+    <text class="note" x="17" y="80">helpful = 0</text>
+  </g>
+  <path class="arrow" d="M946 238V285"/>
+  <path class="arrow" d="M890 238V262H570V285"/>
+  <path class="arrow dashed" d="M354 338H406"/>
+  <path class="arrow dashed" d="M194 388V404H946V392"/>
+  <text x="34" y="436" class="section">LANGFUSE UI</text>
+  <g transform="translate(410 451)">
+    <rect class="gold" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">SESSIONS</text>
+    <text class="heading" x="17" y="55">library-3f9a1c2e</text>
+    <text class="note" x="17" y="80">Both traces in the order asked</text>
+  </g>
+  <g transform="translate(786 451)">
+    <rect class="gold" width="320" height="99" rx="12"/>
+    <text class="tag" x="17" y="25">SCORES</text>
+    <text class="heading" x="17" y="55">Average helpful rating</text>
+    <text class="note" x="17" y="80">(1 + 0) / 2 = 0.5</text>
+  </g>
+  <path class="arrow" d="M570 388V447"/>
+  <path class="arrow" d="M1020 388V447"/>
+</svg>
