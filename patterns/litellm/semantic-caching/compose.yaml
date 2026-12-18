@@ -1,0 +1,9 @@
+name: litellm-semantic-caching
+services:
+  redis:
+    # Redis 8 includes vector search. Keep this demo cache in memory.
+    image: redis:8.12.2
+    ports:
+      - "127.0.0.1:16379:6379"
+    tmpfs:
+      - /data

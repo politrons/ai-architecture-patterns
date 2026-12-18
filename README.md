@@ -4,7 +4,7 @@ Explore one technique in [patterns](patterns/), see how several techniques work 
 
 ## Architecture diagrams
 
-[Browse all 41 architecture flow diagrams](docs/architecture-diagrams.md). Every module README embeds its editable SVG with technology and transport labels.
+[Browse all 43 architecture flow diagrams](docs/architecture-diagrams.md). Every module README embeds its editable SVG with technology and transport labels.
 
 ## Patterns
 
@@ -20,7 +20,7 @@ Small examples that isolate one technique or framework.
 | [observability](patterns/observability) | [Langfuse](patterns/observability/langfuse) traces, sessions and user feedback for one library agent | Langfuse, LangChain, Ollama |
 | [mcp-agents-catalog](patterns/mcp-agents-catalog) | Framework-based MCP agents, including Gmail; additional X intent routing and web research RAG examples | fast-agent, MCP, Ollama, Hugging Face, DSPy |
 | [dspy](patterns/dspy) | [Prompt optimization](patterns/dspy/prompt-optimization), [LLM as a judge](patterns/dspy/llm-as-a-judge) and [self-refinement](patterns/dspy/self-refinement) | DSPy, Ollama, Qwen, Llama |
-| [litellm](patterns/litellm) | [Model routing](patterns/litellm/model-routing), [model fallback](patterns/litellm/model-fallback), [rate limiting](patterns/litellm/rate-limiting) and [tag-based routing](patterns/litellm/tag-based-routing) | LiteLLM Proxy, Ollama |
+| [litellm](patterns/litellm) | [Model routing](patterns/litellm/model-routing), [model fallback](patterns/litellm/model-fallback), [rate limiting](patterns/litellm/rate-limiting), [tag-based routing](patterns/litellm/tag-based-routing), [cost tracking](patterns/litellm/cost-tracking) and [semantic caching](patterns/litellm/semantic-caching) | LiteLLM Proxy, Ollama, RedisVL, Redis |
 | [guardrails](patterns/guardrails) | Input and output rails around a LangChain chain | NeMo Guardrails, LangChain, Ollama |
 
 ## Use cases

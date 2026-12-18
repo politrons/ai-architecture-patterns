@@ -24,6 +24,8 @@ Existing detailed diagrams are preserved. Kafka Watchmen also includes a matchin
 | [patterns/litellm/model-fallback](../patterns/litellm/model-fallback/README.md) | LiteLLM model fallback with Ollama | [SVG](../patterns/litellm/model-fallback/docs/architecture-flow.svg) |
 | [patterns/litellm/rate-limiting](../patterns/litellm/rate-limiting/README.md) | LiteLLM rate limiting with Ollama | [SVG](../patterns/litellm/rate-limiting/docs/architecture-flow.svg) |
 | [patterns/litellm/tag-based-routing](../patterns/litellm/tag-based-routing/README.md) | LiteLLM routing by HTTP header | [SVG](../patterns/litellm/tag-based-routing/docs/architecture-flow.svg) |
+| [patterns/litellm/cost-tracking](../patterns/litellm/cost-tracking/README.md) | LiteLLM cost tracking with a success callback | [SVG](../patterns/litellm/cost-tracking/docs/architecture-flow.svg) |
+| [patterns/litellm/semantic-caching](../patterns/litellm/semantic-caching/README.md) | LiteLLM semantic caching with Nomic, RedisVL and Redis | [SVG](../patterns/litellm/semantic-caching/docs/architecture-flow.svg) |
 | [patterns/observability/langfuse](../patterns/observability/langfuse/README.md) | LangChain agent tracing | [SVG](../patterns/observability/langfuse/docs/trace.svg) |
 | [patterns/observability/langfuse](../patterns/observability/langfuse/README.md) | Langfuse sessions and feedback | [SVG](../patterns/observability/langfuse/docs/architecture-flow.svg) |
 | [use-cases/tool-use-code-assistant](../use-cases/tool-use-code-assistant/README.md) | Python · Sandboxed tool-use loop | [SVG](../use-cases/tool-use-code-assistant/docs/architecture-flow.svg) |

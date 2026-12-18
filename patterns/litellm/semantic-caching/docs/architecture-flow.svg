@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="528" viewBox="0 0 1080 528" role="img" aria-labelledby="title description" font-family="Arial, sans-serif" fill="#172f47">
+  <title id="title">Semantic caching with LiteLLM</title>
+  <desc id="description">LiteLLM embeds a question with Nomic and searches Redis. A miss calls Llama. A hit returns a cached answer.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#516981" d="M0 0L7 3.5L0 7Z"/></marker></defs>
+  <rect width="100%" height="100%" rx="18" fill="#f7fafc"/>
+  <text x="30" y="44" font-size="28" font-weight="700">Semantic caching</text>
+  <text x="30" y="73" font-size="15">POST /v1/chat/completions   ·   Local HTTP   ·   Questions about capitals</text>
+  <g transform="translate(30 108)">
+    <rect width="286" height="112" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="16" y="27" font-size="12" font-weight="700" fill="#175995" letter-spacing="1">01   /   LITELLM · 4106</text>
+    <text x="16" y="59" font-size="19" font-weight="700">Receive a question</text>
+    <text x="16" y="87" font-size="15">Python requests “assistant”</text>
+  </g>
+  <g transform="translate(396 108)">
+    <rect width="286" height="112" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="16" y="27" font-size="12" font-weight="700" fill="#175995" letter-spacing="1">02   /   OLLAMA · 11434</text>
+    <text x="16" y="59" font-size="19" font-weight="700">nomic-embed-text</text>
+    <text x="16" y="87" font-size="15">Create a query vector</text>
+  </g>
+  <g transform="translate(762 108)">
+    <rect width="286" height="112" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="16" y="27" font-size="12" font-weight="700" fill="#175995" letter-spacing="1">03   /   REDISVL · REDIS 8</text>
+    <text x="16" y="59" font-size="19" font-weight="700">Find the closest question</text>
+    <text x="16" y="87" font-size="15">Cosine similarity ≥ 0.90?</text>
+  </g>
+  <g transform="translate(30 346)">
+    <rect width="286" height="112" rx="14" fill="#fff1e6" stroke="#914922"/>
+    <text x="16" y="27" font-size="12" font-weight="700" fill="#914922" letter-spacing="1">MISS   /   OLLAMA</text>
+    <text x="16" y="59" font-size="19" font-weight="700">llama3.1:8b</text>
+    <text x="16" y="87" font-size="15">Generate and cache the answer</text>
+  </g>
+  <g transform="translate(762 346)">
+    <rect width="286" height="112" rx="14" fill="#e5f7ef" stroke="#136554"/>
+    <text x="16" y="27" font-size="12" font-weight="700" fill="#136554" letter-spacing="1">HIT   /   REDIS</text>
+    <text x="16" y="59" font-size="19" font-weight="700">Reuse the saved answer</text>
+    <text x="16" y="87" font-size="15">Skip Llama generation</text>
+  </g>
+  <g transform="translate(396 346)">
+    <rect width="286" height="112" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="16" y="27" font-size="12" font-weight="700" fill="#175995" letter-spacing="1">PYTHON · HTTPX</text>
+    <text x="16" y="59" font-size="19" font-weight="700">Return the answer</text>
+    <text x="16" y="87" font-size="15">Show MISS or HIT and similarity</text>
+  </g>
+  <path d="M316 164H391" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M682 164H757" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M905 220V274H173V341" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M905 274V341" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M316 402H391" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M762 402H687" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="905" cy="274" r="4" fill="#516981"/>
+  <text x="191" y="313" font-size="16" font-weight="700" fill="#914922">No match</text>
+  <text x="923" y="313" font-size="16" font-weight="700" fill="#136554">Match</text>
+</svg>

@@ -1,0 +1,23 @@
+model_list:
+  - model_name: assistant
+    litellm_params:
+      model: ollama_chat/llama3.1:8b
+      api_base: http://127.0.0.1:11434
+  - model_name: embeddings
+    litellm_params:
+      model: ollama/nomic-embed-text
+      api_base: http://127.0.0.1:11434
+
+litellm_settings:
+  # LiteLLM uses Nomic to turn each question into a vector and searches Redis for a match.
+  # On a miss, LiteLLM stores the question, its vector and Llama's answer together in Redis.
+  # On a hit, LiteLLM returns the stored answer without calling Llama again.
+  cache: true
+  cache_params:
+    type: redis-semantic
+    redis_url: redis://127.0.0.1:16379
+    redis_semantic_cache_embedding_model: embeddings
+    # Reuse the closest answer only if the question vectors have a cosine similarity of at least 0.90.
+    similarity_threshold: 0.90
+    # Expire the entries from each independent demo after five minutes.
+    ttl: 300
