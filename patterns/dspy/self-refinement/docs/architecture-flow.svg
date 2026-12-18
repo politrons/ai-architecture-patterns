@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="630" viewBox="0 0 1140 630" role="img" aria-labelledby="title description">
+  <title id="title">Self-refinement with DSPy</title>
+  <desc id="description">Qwen generates a notice. DSPy scores it and asks Qwen for feedback before retrying. It selects the best of up to three drafts.</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#49647e" d="M0 0L7 3.5L0 7Z"/></marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#17334d}
+      .title {font-size:32px;font-weight:bold}
+      .section {font-size:14px;letter-spacing:1.6px;font-weight:bold;fill:#315f8a}
+      .tag {font-size:12px;letter-spacing:1.1px;font-weight:bold;fill:#315777}
+      .heading {font-size:20px;font-weight:bold}
+      .note {font-size:16px;fill:#385570}
+      .arrow {fill:none;stroke:#49647e;stroke-width:2;stroke-linejoin:round;marker-end:url(#tip)}
+      .dashed {stroke-dasharray:6 5}
+      .blue {fill:#eaf1ff;stroke:#aec6eb}
+      .green {fill:#def5ee;stroke:#86c9b9}
+      .gold {fill:#fff1d2;stroke:#e6c470}
+      .white {fill:#fff;stroke:#c3d2e0}
+    </style>
+  </defs>
+  <rect width="1140" height="630" rx="16" fill="#f6f9fc"/>
+  <text x="34" y="38" class="section">DSPY REFINE    /    OLLAMA + QWEN 3.5</text>
+  <text x="34" y="82" class="title">Shorten the reminder and keep the loan period</text>
+  <g transform="translate(34 134)">
+    <rect class="white" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">INPUT   /   LIBRARY NOTICE</text>
+    <text class="heading" x="17" y="56">Loan period: 14 days</text>
+    <text class="note" x="17" y="83">Write a friendly reminder</text>
+  </g>
+  <g transform="translate(410 134)">
+    <rect class="blue" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">GENERATE   /   DSPY PREDICT</text>
+    <text class="heading" x="17" y="56">Qwen 3.5</text>
+    <text class="note" x="17" y="83">Draft a notice using any hint</text>
+  </g>
+  <g transform="translate(786 134)">
+    <rect class="gold" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">CHECK   /   SCORE_NOTICE</text>
+    <text class="heading" x="17" y="56">Score the draft</text>
+    <text class="note" x="17" y="83">0.5 for 14 days · 0.5 for ≤ 8 words</text>
+  </g>
+  <g transform="translate(786 318)">
+    <rect class="gold" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">DECIDE   /   DSPY REFINE</text>
+    <text class="heading" x="17" y="56">Stop now?</text>
+    <text class="note" x="17" y="83">Score = 1 or third draft reached</text>
+  </g>
+  <g transform="translate(410 318)">
+    <rect class="blue" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">FEEDBACK   /   QWEN 3.5</text>
+    <text class="heading" x="17" y="56">Suggest a hint</text>
+    <text class="note" x="17" y="83">Use the draft, score and rules</text>
+  </g>
+  <g transform="translate(786 492)">
+    <rect class="green" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">RETURN   /   BEST DRAFT</text>
+    <text class="heading" x="17" y="56">Selected notice</text>
+    <text class="note" x="17" y="83">Highest score across attempts</text>
+  </g>
+  <path class="arrow" d="M354 187H406"/>
+  <path class="arrow" d="M730 187H782"/>
+  <path class="arrow" d="M946 240V314"/>
+  <path class="arrow" d="M786 371H734"/>
+  <path class="arrow" d="M570 318V244"/>
+  <path class="arrow" d="M946 424V488"/>
+  <text class="tag" x="747" y="359">NO</text>
+  <text class="tag" x="958" y="462">YES</text>
+  <text class="tag" x="584" y="285">RETRY WITH HINT</text>
+  <text class="section" x="34" y="508">EXAMPLE    /    SECOND DRAFT</text>
+  <text class="heading" x="34" y="546">Reminder: borrow books for 14 days max.</text>
+  <text class="note" x="34" y="580">Seven words including the exact loan period · 1.0 / 1.0</text>
+</svg>

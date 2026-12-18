@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="630" viewBox="0 0 1140 630" role="img" aria-labelledby="title description">
+  <title id="title">Optimize a library classifier with DSPy</title>
+  <desc id="description">MIPROv2 proposes instructions with Qwen and selects one on validation data. DSPy evaluates both versions on the same eight unseen questions.</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#49647e" d="M0 0L7 3.5L0 7Z"/></marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#17334d}
+      .title {font-size:32px;font-weight:bold}
+      .section {font-size:14px;letter-spacing:1.6px;font-weight:bold;fill:#315f8a}
+      .tag {font-size:12px;letter-spacing:1.1px;font-weight:bold;fill:#315777}
+      .heading {font-size:20px;font-weight:bold}
+      .note {font-size:16px;fill:#385570}
+      .arrow {fill:none;stroke:#49647e;stroke-width:2;stroke-linejoin:round;marker-end:url(#tip)}
+      .dashed {stroke-dasharray:6 5}
+      .blue {fill:#eaf1ff;stroke:#aec6eb}
+      .green {fill:#def5ee;stroke:#86c9b9}
+      .gold {fill:#fff1d2;stroke:#e6c470}
+      .white {fill:#fff;stroke:#c3d2e0}
+    </style>
+  </defs>
+  <rect width="1140" height="630" rx="16" fill="#f6f9fc"/>
+  <text x="34" y="38" class="section">DSPY    /    OLLAMA + QWEN 3.5    /    LOCAL HTTP</text>
+  <text x="34" y="82" class="title">Can a new instruction improve classification?</text>
+  <g transform="translate(34 124)">
+    <rect class="white" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">01   /   DSPY SIGNATURE</text>
+    <text class="heading" x="17" y="56">Question → category</text>
+    <text class="note" x="17" y="83">Four labels · one instruction</text>
+  </g>
+  <g transform="translate(410 124)">
+    <rect class="blue" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">02   /   MIPROv2 + QWEN</text>
+    <text class="heading" x="17" y="56">Propose instructions</text>
+    <text class="note" x="17" y="83">8 labeled training questions</text>
+  </g>
+  <g transform="translate(786 124)">
+    <rect class="blue" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">03   /   VALIDATION</text>
+    <text class="heading" x="17" y="56">Select by exact match</text>
+    <text class="note" x="17" y="83">4 validation questions</text>
+  </g>
+  <g transform="translate(34 316)">
+    <rect class="white" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">BASELINE</text>
+    <text class="heading" x="17" y="56">Original classifier</text>
+    <text class="note" x="17" y="83">dspy.Predict</text>
+  </g>
+  <g transform="translate(786 316)">
+    <rect class="blue" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">SELECTED</text>
+    <text class="heading" x="17" y="56">Compiled classifier</text>
+    <text class="note" x="17" y="83">Same model and output labels</text>
+  </g>
+  <g transform="translate(410 316)">
+    <rect class="green" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">OPTIONAL   /   PYTEST</text>
+    <text class="heading" x="17" y="56">Compare both versions</text>
+    <text class="note" x="17" y="83">8 held-out questions · accuracy</text>
+  </g>
+  <path class="arrow" d="M354 177H406"/>
+  <path class="arrow" d="M730 177H782"/>
+  <path class="arrow" d="M194 230V312"/>
+  <path class="arrow" d="M946 230V312"/>
+  <path class="arrow dashed" d="M354 369H406"/>
+  <path class="arrow dashed" d="M786 369H734"/>
+  <path class="arrow" d="M946 422V478"/>
+  <g transform="translate(34 482)">
+    <rect class="white" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">04   /   TERMINAL INPUT</text>
+    <text class="heading" x="17" y="56">Ask a question</text>
+    <text class="note" x="17" y="83">What time do you open?</text>
+  </g>
+  <g transform="translate(786 482)">
+    <rect class="blue" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">05   /   INFERENCE</text>
+    <text class="heading" x="17" y="56">Reuse the classifier</text>
+    <text class="note" x="17" y="83">One prediction per question</text>
+  </g>
+  <path class="arrow" d="M354 535H782"/>
+  <text class="heading" x="570" y="518" text-anchor="middle">classifier(question=question)</text>
+  <text class="note" x="570" y="566" text-anchor="middle">Category: opening_hours</text>
+</svg>

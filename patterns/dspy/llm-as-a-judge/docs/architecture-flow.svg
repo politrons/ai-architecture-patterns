@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="630" viewBox="0 0 1140 630" role="img" aria-labelledby="title description">
+  <title id="title">LLM as a judge with DSPy</title>
+  <desc id="description">DSPy retrieves two passages. Llama answers and Qwen reviews the answer using the same evidence.</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#49647e" d="M0 0L7 3.5L0 7Z"/></marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#17334d}
+      .title {font-size:32px;font-weight:bold}
+      .section {font-size:14px;letter-spacing:1.6px;font-weight:bold;fill:#315f8a}
+      .tag {font-size:12px;letter-spacing:1.1px;font-weight:bold;fill:#315777}
+      .heading {font-size:20px;font-weight:bold}
+      .note {font-size:16px;fill:#385570}
+      .arrow {fill:none;stroke:#49647e;stroke-width:2;stroke-linejoin:round;marker-end:url(#tip)}
+      .dashed {stroke-dasharray:6 5}
+      .blue {fill:#eaf1ff;stroke:#aec6eb}
+      .green {fill:#def5ee;stroke:#86c9b9}
+      .gold {fill:#fff1d2;stroke:#e6c470}
+      .white {fill:#fff;stroke:#c3d2e0}
+    </style>
+  </defs>
+  <rect width="1140" height="630" rx="16" fill="#f6f9fc"/>
+  <text x="34" y="38" class="section">DSPY    /    OLLAMA    /    LOCAL HTTP</text>
+  <text x="34" y="82" class="title">Does the evidence support the answer?</text>
+  <g transform="translate(34 124)">
+    <rect class="white" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">01   /   QUESTION</text>
+    <text class="heading" x="17" y="56">How long can I keep a book?</text>
+    <text class="note" x="17" y="83">Terminal input</text>
+  </g>
+  <g transform="translate(410 124)">
+    <rect class="blue" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">02   /   DSPY RETRIEVAL</text>
+    <text class="heading" x="17" y="56">Nomic embeddings</text>
+    <text class="note" x="17" y="83">Six policies in memory · top 2</text>
+  </g>
+  <g transform="translate(786 124)">
+    <rect class="gold" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">03   /   SHARED INPUT</text>
+    <text class="heading" x="17" y="56">Question + context</text>
+    <text class="note" x="17" y="83">Loan 14 days · replacement 30</text>
+  </g>
+  <g transform="translate(786 310)">
+    <rect class="blue" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">04   /   DSPY PREDICT</text>
+    <text class="heading" x="17" y="56">Llama 3.1 · generator</text>
+    <text class="note" x="17" y="83">You can keep a book for 14 days.</text>
+  </g>
+  <g transform="translate(410 310)">
+    <rect class="blue" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">05   /   DSPY PREDICT</text>
+    <text class="heading" x="17" y="56">Qwen 3.5 · judge</text>
+    <text class="note" x="17" y="83">Question + context + answer</text>
+  </g>
+  <g transform="translate(34 310)">
+    <rect class="green" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">06   /   VERDICT</text>
+    <text class="heading" x="17" y="56">3/3 · all checks passed</text>
+    <text class="note" x="17" y="83">One point per positive check</text>
+  </g>
+  <g transform="translate(34 486)">
+    <rect class="white" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">RELEVANCE</text>
+    <text class="heading" x="17" y="56">On topic?</text>
+    <text class="note" x="17" y="83">The answer gives a loan period.</text>
+  </g>
+  <g transform="translate(410 486)">
+    <rect class="white" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">ACCURACY</text>
+    <text class="heading" x="17" y="56">Correct period?</text>
+    <text class="note" x="17" y="83">The loan period is 14 days.</text>
+  </g>
+  <g transform="translate(786 486)">
+    <rect class="white" width="320" height="106" rx="12"/>
+    <text class="tag" x="17" y="26">GROUNDEDNESS</text>
+    <text class="heading" x="17" y="56">Every claim supported?</text>
+    <text class="note" x="17" y="83">The loan policy states 14 days.</text>
+  </g>
+  <path class="arrow" d="M354 177H406"/>
+  <path class="arrow" d="M730 177H782"/>
+  <path class="arrow" d="M946 230V306"/>
+  <path class="arrow" d="M786 363H734"/>
+  <path class="arrow" d="M410 363H358"/>
+  <path class="arrow" d="M850 230V268H570V306"/>
+  <text x="34" y="463" class="section">HOW THE JUDGE SCORES THIS ANSWER</text>
+</svg>

@@ -52,8 +52,8 @@ psycopg[binary]>=3.2,<4
 # observability
 langfuse==4.15.6  # 5.x needs OpenTelemetry 1.45; fast-agent-mcp pins 1.42.1.
 
-# mcp_x_assistant, mcp_web_research_rag, prompt-optimization-dspy
-dspy-ai>=2.6.0
+# mcp_x_assistant, mcp_web_research_rag, prompt-optimization-dspy, dspy/prompt-optimization
+dspy[optuna]==3.5.0
 transformers>=4.40.0
 torch>=2.1.0
 sentencepiece>=0.1.99
