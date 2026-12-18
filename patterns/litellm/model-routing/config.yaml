@@ -1,0 +1,8 @@
+model_list:
+  - model_name: translator
+    litellm_params:
+      # To switch the translator route, comment out the active model and uncomment the other.
+      # Keep exactly one model active, then restart ./gateway.sh. The Python client stays the same.
+      model: ollama_chat/llama3.1:8b
+      # model: ollama_chat/qwen3.5:latest
+      api_base: http://127.0.0.1:11434

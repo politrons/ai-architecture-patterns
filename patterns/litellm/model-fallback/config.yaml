@@ -1,0 +1,18 @@
+model_list:
+  - model_name: translator
+    litellm_params:
+      # Deliberately missing tag. Restore llama3.1:8b to see the primary succeed.
+      model: ollama_chat/llama3.1:missing-demo
+      api_base: http://127.0.0.1:11434
+  - model_name: backup
+    litellm_params:
+      model: ollama_chat/qwen3.5:latest
+      api_base: http://127.0.0.1:11434
+
+router_settings:
+  # Extra attempts for retryable errors. Zero means one initial call and no retries.
+  num_retries: 0
+  # If translator fails, try backup. For three alternatives, register each in model_list
+  # and list them in order: [backup, backup_2, backup_3]. max_fallbacks caps the chain.
+  fallbacks:
+    - translator: [backup]

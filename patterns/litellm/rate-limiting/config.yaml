@@ -1,0 +1,10 @@
+model_list:
+  - model_name: translator
+    litellm_params:
+      model: ollama_chat/llama3.1:8b
+      api_base: http://127.0.0.1:11434
+      rpm: 1
+
+router_settings:
+  num_retries: 0
+  optional_pre_call_checks: [enforce_model_rate_limits]

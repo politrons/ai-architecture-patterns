@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="410" viewBox="0 0 1080 410" role="img" aria-labelledby="title description" font-family="Arial, sans-serif" fill="#172f47">
+  <title id="title">Model fallback with LiteLLM</title>
+  <desc id="description">A missing model triggers a second call to Qwen.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#516981" d="M0 0L7 3.5L0 7Z"/></marker></defs>
+  <rect width="100%" height="100%" rx="18" fill="#f7fafc"/>
+  <text x="30" y="44" font-size="28" font-weight="700">Model fallback</text>
+  <text x="30" y="73" font-size="15">POST /v1/chat/completions   ·   Local HTTP   ·   Spanish to English</text>
+  <g transform="translate(30 120)">
+    <rect width="286" height="112" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="18" y="27" font-size="12" font-weight="700" fill="#175995" letter-spacing="1">01   /   PYTHON · HTTPX</text>
+    <text x="18" y="59" font-size="20" font-weight="700">model = "translator"</text>
+    <text x="18" y="87" font-size="15">One translation request</text>
+  </g>
+  <path d="M316 176H392" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <g transform="translate(396 120)">
+    <rect width="286" height="112" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="18" y="27" font-size="12" font-weight="700" fill="#175995" letter-spacing="1">02   /   LITELLM · 4102</text>
+    <text x="18" y="59" font-size="20" font-weight="700">Try the primary</text>
+    <text x="18" y="87" font-size="15">translator → backup</text>
+  </g>
+  <path d="M682 176H758" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <g transform="translate(762 120)">
+    <rect width="286" height="112" rx="14" fill="#fff1e6" stroke="#9f411b"/>
+    <text x="18" y="27" font-size="12" font-weight="700" fill="#9f411b" letter-spacing="1">03   /   OLLAMA · 11434</text>
+    <text x="18" y="59" font-size="20" font-weight="700">llama3.1:missing-demo</text>
+    <text x="18" y="87" font-size="15">Model not found</text>
+  </g>
+  <path d="M905 232V267" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <g transform="translate(762 271)">
+    <rect width="286" height="112" rx="14" fill="#e5f7ef" stroke="#136554"/>
+    <text x="18" y="27" font-size="12" font-weight="700" fill="#136554" letter-spacing="1">04   /   OLLAMA · BACKUP</text>
+    <text x="18" y="59" font-size="20" font-weight="700">qwen3.5:latest</text>
+    <text x="18" y="87" font-size="15">HTTP 200 · Translation</text>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+model_list:
+  # Both deployments share the alias requested by the client.
+  - model_name: translator
+    litellm_params:
+      model: ollama_chat/llama3.1:8b
+      api_base: http://127.0.0.1:11434
+      tags: [standard]
+  - model_name: translator
+    litellm_params:
+      model: ollama_chat/qwen3.5:latest
+      api_base: http://127.0.0.1:11434
+      tags: [premium]
+
+router_settings:
+  # Match x-litellm-tags against the deployment tags before calling Ollama.
+  enable_tag_filtering: true
