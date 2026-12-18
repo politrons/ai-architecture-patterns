@@ -85,8 +85,3 @@ configuration only. Today that depends on how each module calls the model:
 Moving every module to the first row, behind one shared gateway, is part of the
 training plan (module 4: gateway and resilience).
 
-## Origin
-
-The modules were copied on 2026-12-08 from the original project folders, including
-their uncommitted changes. Each original folder keeps its own git history and is left
-unchanged; the previous `AI_Architect` folder is kept as `AI_Architect_backup_2026-10-14`.
