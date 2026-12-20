@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="510" viewBox="0 0 1080 510" role="img" aria-labelledby="title description" font-family="Arial, sans-serif" fill="#172f47">
+  <title id="title">Cyclic workflows with LangGraph</title>
+  <desc id="description">Check pending updates at the start and after each revision. Qwen revises the latest notice once per instruction. An empty list ends the graph.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#516981" d="M0 0L7 3.5L0 7Z"/></marker>
+    <style>
+      .label { font-size:12px; font-weight:bold; letter-spacing:1.2px }
+      .name { font-size:20px; font-weight:bold }
+      .note { font-size:15px }
+      .edge { stroke:#516981; stroke-width:2; fill:none; marker-end:url(#arrow) }
+    </style>
+  </defs>
+  <rect width="1080" height="510" rx="18" fill="#f7fafc"/>
+  <text x="32" y="46" font-size="29" font-weight="700">Cyclic workflows</text>
+  <text x="32" y="76" class="note">LangGraph StateGraph · One notice, three updates, one graph run</text>
+  <g transform="translate(30 122)">
+    <rect width="264" height="118" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="18" y="28" class="label" fill="#175995">START · PYTHON</text>
+    <text x="18" y="61" class="name">Initial state</text>
+    <text x="18" y="91" class="note">Notice and pending updates</text>
+  </g>
+  <path class="edge" d="M294 181H382"/>
+  <g transform="translate(387 122)">
+    <rect width="306" height="118" rx="14" fill="#f2ebff" stroke="#6941a5"/>
+    <text x="18" y="28" class="label" fill="#6941a5">LANGGRAPH · CONDITIONAL EDGE</text>
+    <text x="18" y="61" class="name">_next_step(state)</text>
+    <text x="18" y="91" class="note">Any pending updates?</text>
+  </g>
+  <path class="edge" d="M693 181H781"/>
+  <text x="738" y="168" text-anchor="middle" class="note">No</text>
+  <g transform="translate(786 122)">
+    <rect width="264" height="118" rx="14" fill="#e5f7ef" stroke="#136554"/>
+    <text x="18" y="28" class="label" fill="#136554">END · ZERO PENDING</text>
+    <text x="18" y="61" class="name">Final notice</text>
+    <text x="18" y="91" class="note">No further model calls</text>
+  </g>
+  <path class="edge" d="M462 240V332"/>
+  <text x="445" y="294" text-anchor="end" class="note">Yes</text>
+  <g transform="translate(310 337)">
+    <rect width="460" height="126" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="20" y="29" class="label" fill="#175995">REVISE · OLLAMA HTTP · QWEN 3.5</text>
+    <text x="20" y="62" class="name">Apply the first pending update</text>
+    <text x="20" y="94" class="note">Return the revised notice and the remaining list</text>
+  </g>
+  <path class="edge" d="M618 337V245"/>
+  <text x="634" y="282" class="note">Check again</text>
+  <text x="634" y="304" class="note">Pending: 3 → 2 → 1 → 0</text>
+</svg>

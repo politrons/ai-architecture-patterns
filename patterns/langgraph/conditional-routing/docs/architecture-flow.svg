@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="556" viewBox="0 0 1080 556" role="img" aria-labelledby="title description" font-family="Arial, sans-serif" fill="#172f47">
+  <title id="title">Conditional routing with LangGraph</title>
+  <desc id="description">Qwen classifies one question. LangGraph selects exactly one answer node and ends the run.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#516981" d="M0 0L7 3.5L0 7Z"/></marker></defs>
+  <rect width="100%" height="100%" rx="18" fill="#f7fafc"/>
+  <text x="30" y="44" font-size="28" font-weight="700">Conditional routing</text>
+  <text x="30" y="73" font-size="15">LangGraph StateGraph   ·   Library questions   ·   One model call per run</text>
+  <g transform="translate(30 104)">
+    <rect width="286" height="106" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="16" y="26" font-size="12" font-weight="700" fill="#175995" letter-spacing="1">START   /   PYTHON CLI</text>
+    <text x="16" y="56" font-size="19" font-weight="700">Read a question</text>
+    <text x="16" y="83" font-size="15">Initialize state["question"]</text>
+  </g>
+  <g transform="translate(397 104)">
+    <rect width="286" height="106" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="16" y="26" font-size="12" font-weight="700" fill="#175995" letter-spacing="1">CLASSIFY   /   OLLAMA HTTP</text>
+    <text x="16" y="56" font-size="19" font-weight="700">Qwen 3.5</text>
+    <text x="16" y="83" font-size="15">Write state["topic"]</text>
+  </g>
+  <g transform="translate(764 104)">
+    <rect width="286" height="106" rx="14" fill="#f2ebff" stroke="#6941a5"/>
+    <text x="16" y="26" font-size="12" font-weight="700" fill="#6941a5" letter-spacing="1">ROUTE   /   LANGGRAPH</text>
+    <text x="16" y="56" font-size="19" font-weight="700">add_conditional_edges</text>
+    <text x="16" y="83" font-size="15">Read the topic and pick one node</text>
+  </g>
+  <g transform="translate(30 302)">
+    <rect width="286" height="106" rx="14" fill="#e5f7ef" stroke="#136554"/>
+    <text x="16" y="26" font-size="12" font-weight="700" fill="#136554" letter-spacing="1">TOPIC   /   hours</text>
+    <text x="16" y="56" font-size="19" font-weight="700">opening_hours</text>
+    <text x="16" y="83" font-size="15">Weekdays, 9 AM to 5 PM</text>
+  </g>
+  <g transform="translate(397 302)">
+    <rect width="286" height="106" rx="14" fill="#e5f7ef" stroke="#136554"/>
+    <text x="16" y="26" font-size="12" font-weight="700" fill="#136554" letter-spacing="1">TOPIC   /   price</text>
+    <text x="16" y="56" font-size="19" font-weight="700">membership_fee</text>
+    <text x="16" y="83" font-size="15">25 euros per year</text>
+  </g>
+  <g transform="translate(764 302)">
+    <rect width="286" height="106" rx="14" fill="#e5f7ef" stroke="#136554"/>
+    <text x="16" y="26" font-size="12" font-weight="700" fill="#136554" letter-spacing="1">TOPIC   /   other</text>
+    <text x="16" y="56" font-size="19" font-weight="700">help</text>
+    <text x="16" y="83" font-size="15">List supported topics</text>
+  </g>
+  <rect x="397" y="474" width="286" height="54" rx="27" fill="#17334d"/>
+  <text x="540" y="508" text-anchor="middle" fill="white" font-size="17" font-weight="700">END · state["answer"]</text>
+  <path d="M316 157H392" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M683 157H759" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M907 210V256H173V297" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M540 256V297" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M907 256V297" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M173 408V443H540V469" fill="none" stroke="#516981" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M907 408V443H540" fill="none" stroke="#516981" stroke-width="2"/>
+  <path d="M540 408V443" fill="none" stroke="#516981" stroke-width="2"/>
+</svg>
