@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 1080 360" role="img" aria-labelledby="title desc">
+  <title id="title">AI architecture patterns by engineering task</title>
+  <desc id="desc">Three independent groups of examples cover agent workflows and tools, retrieval and generation, and operating and evaluating models.</desc>
+  <rect width="1080" height="360" rx="18" fill="#0c1729"/>
+  <path d="M360 28v304M720 28v304" stroke="#30405a"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(28 0)">
+      <g transform="translate(0 26)" fill="none" stroke="#63dfda" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="12" width="9" height="9" rx="2"/><rect x="24" y="1" width="9" height="9" rx="2"/><rect x="24" y="23" width="9" height="9" rx="2"/><path d="M10 16.5h7m7-11h-7v22h7"/></g>
+      <text x="49" y="52" font-size="26" font-weight="bold" fill="#63dfda">Build agents</text>
+      <path d="M16 79V276" stroke="#63dfda" opacity=".36" stroke-width="2"/>
+      <g transform="translate(16 104)">
+        <circle r="6" fill="#63dfda" stroke="#0c1729" stroke-width="3"/>
+        <text x="22" y="7" font-size="21" font-weight="bold" fill="#f3f7ff">Route and delegate</text>
+        <text x="22" y="35" font-size="19" fill="#b9c9e2">LangGraph · FastAgent</text>
+      </g>
+      <g transform="translate(16 190)">
+        <circle r="6" fill="#63dfda" stroke="#0c1729" stroke-width="3"/>
+        <text x="22" y="7" font-size="21" font-weight="bold" fill="#f3f7ff">Connect tools and agents</text>
+        <text x="22" y="35" font-size="19" fill="#b9c9e2">MCP · A2A · Spring AI</text>
+      </g>
+      <g transform="translate(16 276)">
+        <circle r="6" fill="#63dfda" stroke="#0c1729" stroke-width="3"/>
+        <text x="22" y="7" font-size="21" font-weight="bold" fill="#f3f7ff">Pause for approval</text>
+        <text x="22" y="35" font-size="19" fill="#b9c9e2">FastAPI · PostgreSQL</text>
+      </g>
+    </g>
+    <g transform="translate(388 0)">
+      <g transform="translate(0 26)" fill="none" stroke="#a9b5ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M1 8 17 1l16 7-16 7zM1 16l16 7 16-7M1 24l16 7 16-7"/></g>
+      <text x="49" y="52" font-size="26" font-weight="bold" fill="#a9b5ff">Ground answers</text>
+      <path d="M16 79V276" stroke="#a9b5ff" opacity=".36" stroke-width="2"/>
+      <g transform="translate(16 104)">
+        <circle r="6" fill="#a9b5ff" stroke="#0c1729" stroke-width="3"/>
+        <text x="22" y="7" font-size="21" font-weight="bold" fill="#f3f7ff">Split documents</text>
+        <text x="22" y="35" font-size="19" fill="#b9c9e2">Docling · LangChain</text>
+      </g>
+      <g transform="translate(16 190)">
+        <circle r="6" fill="#a9b5ff" stroke="#0c1729" stroke-width="3"/>
+        <text x="22" y="7" font-size="21" font-weight="bold" fill="#f3f7ff">Find similar passages</text>
+        <text x="22" y="35" font-size="19" fill="#b9c9e2">Ollama · pgvector</text>
+      </g>
+      <g transform="translate(16 276)">
+        <circle r="6" fill="#a9b5ff" stroke="#0c1729" stroke-width="3"/>
+        <text x="22" y="7" font-size="21" font-weight="bold" fill="#f3f7ff">Combine search results</text>
+        <text x="22" y="35" font-size="19" fill="#b9c9e2">Elasticsearch · BM25 · RRF</text>
+      </g>
+    </g>
+    <g transform="translate(748 0)">
+      <g transform="translate(0 26)" fill="none" stroke="#ffca78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M0 17h7l5-13 9 26 5-13h8"/></g>
+      <text x="49" y="52" font-size="26" font-weight="bold" fill="#ffca78">Run and evaluate</text>
+      <path d="M16 79V276" stroke="#ffca78" opacity=".36" stroke-width="2"/>
+      <g transform="translate(16 104)">
+        <circle r="6" fill="#ffca78" stroke="#0c1729" stroke-width="3"/>
+        <text x="22" y="7" font-size="21" font-weight="bold" fill="#f3f7ff">Route and cache requests</text>
+        <text x="22" y="35" font-size="19" fill="#b9c9e2">LiteLLM · Redis</text>
+      </g>
+      <g transform="translate(16 190)">
+        <circle r="6" fill="#ffca78" stroke="#0c1729" stroke-width="3"/>
+        <text x="22" y="7" font-size="21" font-weight="bold" fill="#f3f7ff">Trace model and tool calls</text>
+        <text x="22" y="35" font-size="19" fill="#b9c9e2">Langfuse · LangChain</text>
+      </g>
+      <g transform="translate(16 276)">
+        <circle r="6" fill="#ffca78" stroke="#0c1729" stroke-width="3"/>
+        <text x="22" y="7" font-size="21" font-weight="bold" fill="#f3f7ff">Evaluate and test</text>
+        <text x="22" y="35" font-size="19" fill="#b9c9e2">DSPy · Promptfoo · NeMo</text>
+      </g>
+    </g>
+  </g>
+</svg>
