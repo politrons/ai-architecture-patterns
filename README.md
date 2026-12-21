@@ -11,7 +11,7 @@
 [![DSPy](https://img.shields.io/badge/DSPy-784095)](patterns/dspy/)
 [![GitHub stars](https://img.shields.io/github/stars/politrons/ai-architecture-patterns?style=flat&label=Stars&color=956300)](https://github.com/politrons/ai-architecture-patterns/stargazers)
 
-[Patterns](#patterns) · [Use cases](#use-cases) · [Java](#java) · [49 flow diagrams](docs/architecture-diagrams.md) · [Setup](#running-a-project) · [Model configuration](#changing-the-model)
+[Patterns](#patterns) · [Use cases](#use-cases) · [Java](#java) · [51 flow diagrams](docs/architecture-diagrams.md) · [Setup](#running-a-project) · [Model configuration](#changing-the-model)
 
 ## Architecture diagrams
 
@@ -41,6 +41,7 @@
 | [rag](patterns/rag) | Agentic RAG with [in-memory](patterns/rag/normal), [persistent](patterns/rag/persisted) and [hybrid](patterns/rag/hybrid) search | Docling, LangChain, Ollama, pgvector, Elasticsearch, BM25, RRF |
 | [observability](patterns/observability) | [Langfuse](patterns/observability/langfuse) traces, sessions and user feedback for one library agent | Langfuse, LangChain, Ollama |
 | [mcp-agents-catalog](patterns/mcp-agents-catalog) | Connect agents to Gmail and other MCP tools, route X requests and research the web | fast-agent, MCP, Ollama, Hugging Face, DSPy |
+| [pydantic-ai](patterns/pydantic-ai) | [Structured output](patterns/pydantic-ai/structured-output) with field validation and automatic retries | Pydantic AI, Ollama, Qwen |
 | [dspy](patterns/dspy) | [Prompt optimization](patterns/dspy/prompt-optimization), [LLM as a judge](patterns/dspy/llm-as-a-judge) and [self-refinement](patterns/dspy/self-refinement) | DSPy, Ollama, Qwen, Llama |
 | [litellm](patterns/litellm) | [Model routing](patterns/litellm/model-routing), [model fallback](patterns/litellm/model-fallback), [rate limiting](patterns/litellm/rate-limiting), [tag-based routing](patterns/litellm/tag-based-routing), [cost tracking](patterns/litellm/cost-tracking) and [semantic caching](patterns/litellm/semantic-caching) | LiteLLM Proxy, Ollama, RedisVL, Redis |
 | [guardrails](patterns/guardrails) | Input and output rails around a LangChain chain | NeMo Guardrails, LangChain, Ollama |
@@ -56,6 +57,7 @@ These [applications](use-cases/) combine several patterns in one workflow.
 | [coding-agent](use-cases/coding-agent) | Plan, code and run commands with project memory and a VS Code extension | fast-agent, MCP servers, Ollama |
 | [tool-use-code-assistant](use-cases/tool-use-code-assistant) | Chat assistant with filesystem tools in a sandbox | Python, Ollama |
 | [prompt-optimization-dspy](use-cases/prompt-optimization-dspy) | Prompt optimization without fine-tuning, registered and served on Databricks | DSPy (MIPROv2), Unity Catalog, Model Serving |
+| [resilient-structured-output](use-cases/resilient-structured-output) | Model fallback with the same validated Customer schema for Llama and Qwen | LiteLLM, Pydantic AI, Ollama |
 | [adversarial-testing](use-cases/adversarial-testing) | Adversarial evaluation of the same bot with and without guardrails | Promptfoo, NeMo Guardrails, Ollama |
 | [autonomous-event-agent](use-cases/autonomous-event-agent) | Background agent that watches Kafka and sends incident email | fast-agent, Kafka and Mail MCP, Loki |
 
@@ -103,6 +105,8 @@ Switching from a local model to a hosted one depends on how the example calls th
 | How the module calls the model | Modules | What a model change needs |
 | --- | --- | --- |
 | OpenAI-compatible endpoint (fast-agent `generic.*`) or DSPy/LiteLLM model string | coding-agent, multi-agent-orchestrator, human-in-the-loop/normal, mcp-agents-catalog (the six `mcp_*_agent` plus `mcp_gmail_assistant`), autonomous-event-agent, dspy, prompt-optimization-dspy | Configuration only: base URL, model name, key |
+| LiteLLM Proxy via Pydantic AI | resilient-structured-output | Change the primary or fallback in [config.yaml](use-cases/resilient-structured-output/config.yaml) |
+| Pydantic AI `OllamaModel` | pydantic-ai | Change the model and provider passed to `Agent` |
 | Framework abstraction (LangChain `ChatOllama`, Spring AI Ollama starter) | guardrails, adversarial-testing, human-in-the-loop/persisted, rag, observability, java Spring AI modules | Swap the chat model class or starter |
 | Ollama SDK or native API (`/api/chat`, `/api/generate`) | langgraph, governed-decision-support, a2a-agents, tool-use-code-assistant, confidence-router (agents), java a2a-protocol, kafka-llm-agent, agentic-rag-workflow | Code change in the client |
 | Model loaded in-process with Hugging Face `transformers` | mcp-agents-catalog: mcp_x_assistant, mcp_web_research_rag | Code change to call a served model |

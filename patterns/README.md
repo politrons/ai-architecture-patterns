@@ -12,6 +12,7 @@ Small examples that isolate one technique or framework. See the [shared setup](.
 | [rag](rag) | Agentic RAG with [in-memory](rag/normal), [persistent](rag/persisted) and [hybrid](rag/hybrid) search | Docling, LangChain, Ollama, pgvector, Elasticsearch, BM25, RRF |
 | [observability](observability) | [Langfuse](observability/langfuse) traces, sessions and user feedback for one library agent | Langfuse, LangChain, Ollama |
 | [mcp-agents-catalog](mcp-agents-catalog) | Framework-based MCP agents, including Gmail; additional X intent routing and web research RAG examples | fast-agent, MCP, Ollama, Hugging Face, DSPy |
+| [pydantic-ai](pydantic-ai) | [Structured output](pydantic-ai/structured-output) with field validation and automatic retries | Pydantic AI, Ollama, Qwen |
 | [dspy](dspy) | [Prompt optimization](dspy/prompt-optimization), [LLM as a judge](dspy/llm-as-a-judge) and [self-refinement](dspy/self-refinement) | DSPy, Ollama, Qwen, Llama |
 | [litellm](litellm) | [Model routing](litellm/model-routing), [model fallback](litellm/model-fallback), [rate limiting](litellm/rate-limiting), [tag-based routing](litellm/tag-based-routing), [cost tracking](litellm/cost-tracking) and [semantic caching](litellm/semantic-caching) | LiteLLM Proxy, Ollama, RedisVL, Redis |
 | [guardrails](guardrails) | Input and output rails around a LangChain chain | NeMo Guardrails, LangChain, Ollama |

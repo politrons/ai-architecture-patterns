@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="660" viewBox="0 0 1080 660" role="img" aria-labelledby="title description" font-family="Arial, sans-serif" fill="#172f47">
+  <title id="title">Model fallback with structured output</title>
+  <desc id="description">LiteLLM switches from Llama to Qwen when the primary fails. Pydantic validates either result and can send corrections through the same gateway.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#516981" d="M0 0L7 3.5L0 7Z"/></marker>
+  </defs>
+  <rect width="1080" height="660" rx="18" fill="#f7fafc"/>
+  <text x="26" y="44" font-size="30" font-weight="700">Model fallback with structured output</text>
+  <text x="26" y="76" font-size="19">LiteLLM selects a model. Pydantic AI applies the same contract to both responses.</text>
+  <g transform="translate(26 102)">
+    <rect width="288" height="112" rx="12" fill="#ecf5ff" stroke="#175995"/>
+    <text x="17" y="28" font-size="16" font-weight="700" fill="#175995">PYDANTIC AI</text>
+    <text x="17" y="61" font-size="22" font-weight="700">Customer agent</text>
+    <text x="17" y="91" font-size="17">Name, age and city</text>
+  </g>
+  <g transform="translate(396 102)">
+    <rect width="288" height="112" rx="12" fill="#ecf5ff" stroke="#175995"/>
+    <text x="17" y="28" font-size="16" font-weight="700" fill="#175995">LITELLM GATEWAY</text>
+    <text x="17" y="61" font-size="22" font-weight="700">customer-extractor</text>
+    <text x="17" y="91" font-size="17">One alias for both models</text>
+  </g>
+  <g transform="translate(766 102)">
+    <rect width="288" height="112" rx="12" fill="#fff6e2" stroke="#94510d"/>
+    <text x="17" y="28" font-size="16" font-weight="700" fill="#94510d">PRIMARY · OLLAMA</text>
+    <text x="17" y="61" font-size="22" font-weight="700">Llama 3.1</text>
+    <text x="17" y="91" font-size="17">Missing tag in this demo</text>
+  </g>
+  <g transform="translate(766 330)">
+    <rect width="288" height="112" rx="12" fill="#fff6e2" stroke="#94510d"/>
+    <text x="17" y="28" font-size="16" font-weight="700" fill="#94510d">BACKUP · OLLAMA</text>
+    <text x="17" y="61" font-size="22" font-weight="700">Qwen 3.5</text>
+    <text x="17" y="91" font-size="17">Same output schema</text>
+  </g>
+  <g transform="translate(396 330)">
+    <rect width="288" height="112" rx="12" fill="#edf0ff" stroke="#5042a0"/>
+    <text x="17" y="28" font-size="16" font-weight="700" fill="#5042a0">PYDANTIC</text>
+    <text x="17" y="61" font-size="22" font-weight="700">Validate Customer</text>
+    <text x="17" y="91" font-size="17">Check types and age 0–120</text>
+  </g>
+  <g transform="translate(26 330)">
+    <rect width="288" height="112" rx="12" fill="#e1f6ef" stroke="#11644f"/>
+    <text x="17" y="28" font-size="16" font-weight="700" fill="#11644f">VALID</text>
+    <text x="17" y="61" font-size="22" font-weight="700">Return Customer</text>
+    <text x="17" y="91" font-size="17">result.output.age = 35</text>
+  </g>
+  <g transform="translate(396 520)">
+    <rect width="288" height="112" rx="12" fill="#fff1ed" stroke="#a23624"/>
+    <text x="17" y="28" font-size="16" font-weight="700" fill="#a23624">INVALID AFTER 3 RETRIES</text>
+    <text x="17" y="61" font-size="22" font-weight="700">Exit with an error</text>
+    <text x="17" y="91" font-size="17">No Customer returned</text>
+  </g>
+  <g stroke="#516981" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M314 158H391"/>
+    <path d="M684 158H761"/>
+    <path d="M900 214V244H1008V325"/>
+    <path d="M804 214V268H642V325" stroke-dasharray="6 4"/>
+    <path d="M766 386H689"/>
+    <path d="M450 330V219"/>
+    <path d="M396 386H319"/>
+    <path d="M540 442V515"/>
+  </g>
+  <g font-size="17" font-weight="700" text-anchor="middle">
+    <text x="355" y="144">HTTP</text>
+    <text x="722" y="252">If available</text>
+    <text x="915" y="273" fill="#94510d">HTTP 404</text>
+    <text x="915" y="299" fill="#94510d">MODEL FALLBACK</text>
+    <text x="725" y="369">Reply</text>
+    <text x="355" y="369">Valid</text>
+    <text x="333" y="263" fill="#5042a0">Invalid fields</text>
+    <text x="333" y="287" fill="#5042a0">Retry with feedback</text>
+    <text x="635" y="486" fill="#a23624">Retries exhausted</text>
+  </g>
+</svg>

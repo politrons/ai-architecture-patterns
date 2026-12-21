@@ -1,0 +1,16 @@
+model_list:
+  - model_name: customer-extractor
+    litellm_params:
+      # This tag fails on purpose. Use llama3.1:8b to try the primary.
+      model: ollama_chat/llama3.1:missing-demo
+      api_base: http://127.0.0.1:11434
+  - model_name: backup
+    litellm_params:
+      model: ollama_chat/qwen3.5:latest
+      api_base: http://127.0.0.1:11434
+
+router_settings:
+  # Switch models on a failed request. Pydantic AI handles invalid output separately.
+  num_retries: 0
+  fallbacks:
+    - customer-extractor: [backup]

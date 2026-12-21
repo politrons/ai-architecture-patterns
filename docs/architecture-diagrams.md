@@ -23,6 +23,7 @@ Existing detailed diagrams are preserved. Kafka Watchmen also includes a matchin
 | [patterns/rag/normal](../patterns/rag/normal/README.md) | Python · Agentic RAG in memory | [SVG](../patterns/rag/normal/docs/architecture-flow.svg) |
 | [patterns/rag/persisted](../patterns/rag/persisted/README.md) | Python · Agentic RAG with pgvector | [SVG](../patterns/rag/persisted/docs/architecture-flow.svg) |
 | [patterns/rag/hybrid](../patterns/rag/hybrid/README.md) | Python · Agentic RAG with Elasticsearch and rank fusion | [SVG](../patterns/rag/hybrid/docs/architecture-flow.svg) |
+| [patterns/pydantic-ai/structured-output](../patterns/pydantic-ai/structured-output/README.md) | Pydantic AI validates Qwen output and retries on errors | [SVG](../patterns/pydantic-ai/structured-output/docs/architecture-flow.svg) |
 | [patterns/dspy/prompt-optimization](../patterns/dspy/prompt-optimization/README.md) | DSPy instruction optimization with Ollama | [SVG](../patterns/dspy/prompt-optimization/docs/architecture-flow.svg) |
 | [patterns/dspy/llm-as-a-judge](../patterns/dspy/llm-as-a-judge/README.md) | DSPy evaluation of a RAG answer | [SVG](../patterns/dspy/llm-as-a-judge/docs/architecture-flow.svg) |
 | [patterns/dspy/self-refinement](../patterns/dspy/self-refinement/README.md) | DSPy feedback and retries with local Qwen | [SVG](../patterns/dspy/self-refinement/docs/architecture-flow.svg) |
@@ -38,6 +39,7 @@ Existing detailed diagrams are preserved. Kafka Watchmen also includes a matchin
 | [use-cases/coding-agent](../use-cases/coding-agent/README.md) | Python · Single-pass coding agent workflow | [SVG](../use-cases/coding-agent/docs/architecture-flow.svg) |
 | [use-cases/coding-agent/vscode-extension](../use-cases/coding-agent/vscode-extension/README.md) | TypeScript + Python · VS Code agent bridge | [SVG](../use-cases/coding-agent/vscode-extension/docs/architecture-flow.svg) |
 | [patterns/guardrails](../patterns/guardrails/README.md) | Python · Input and output guardrails | [SVG](../patterns/guardrails/docs/architecture-flow.svg) |
+| [use-cases/resilient-structured-output](../use-cases/resilient-structured-output/README.md) | Model fallback with LiteLLM and structured output validation with Pydantic AI | [SVG](../use-cases/resilient-structured-output/docs/architecture-flow.svg) |
 | [use-cases/adversarial-testing](../use-cases/adversarial-testing/README.md) | Python + Node.js · Adversarial evaluation | [SVG](../use-cases/adversarial-testing/docs/architecture-flow.svg) |
 | [use-cases/autonomous-event-agent](../use-cases/autonomous-event-agent/README.md) | Python · Autonomous Kafka incident monitoring | [SVG](../use-cases/autonomous-event-agent/docs/architecture-flow.svg) |
 | [use-cases/prompt-optimization-dspy](../use-cases/prompt-optimization-dspy/README.md) | Python · Prompt optimization and model serving | [SVG](../use-cases/prompt-optimization-dspy/docs/architecture-flow.svg) |

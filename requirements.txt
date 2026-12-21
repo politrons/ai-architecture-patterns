@@ -49,6 +49,9 @@ PyJWT[crypto]>=2.10,<3
 langgraph-checkpoint-postgres>=3.2.1,<4
 psycopg[binary]>=3.2,<4
 
+# pydantic-ai uses Ollama through its local OpenAI-compatible endpoint.
+pydantic-ai-slim[openai]>=1.107.12,<2
+
 # langgraph/conditional-routing
 ollama>=0.6.1,<1
 
