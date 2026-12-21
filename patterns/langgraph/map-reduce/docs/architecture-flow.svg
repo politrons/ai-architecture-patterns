@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="510" viewBox="0 0 1080 510" role="img" aria-labelledby="title description" font-family="Arial, sans-serif" fill="#172f47">
+  <title id="title">Map-reduce with LangGraph</title>
+  <desc id="description">Send one task per notice and merge the summaries into a digest.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#516981" d="M0 0L7 3.5L0 7Z"/></marker>
+    <style>
+      .label { font-size:12px; font-weight:bold; letter-spacing:1px }
+      .name { font-size:20px; font-weight:bold }
+      .note { font-size:15px }
+      .edge { stroke:#516981; stroke-width:2; fill:none; marker-end:url(#arrow) }
+    </style>
+  </defs>
+  <rect width="1080" height="510" rx="18" fill="#f7fafc"/>
+  <text x="32" y="46" font-size="29" font-weight="700">Map-reduce</text>
+  <text x="32" y="76" class="note">LangGraph · Dynamic fan-out · Local Ollama HTTP</text>
+  <g transform="translate(24 216)">
+    <rect width="250" height="106" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="16" y="26" class="label" fill="#175995">START · PYTHON</text>
+    <text x="16" y="57" class="name">Dispatch notices</text>
+    <text x="16" y="84" class="note">One Send per input string</text>
+  </g>
+  <g transform="translate(396 100)">
+    <rect width="284" height="106" rx="14" fill="#f2ebff" stroke="#6941a5"/>
+    <text x="16" y="26" class="label" fill="#6941a5">SEND 1 · QWEN 3.5</text>
+    <text x="16" y="57" class="name">summarize</text>
+    <text x="16" y="84" class="note">Hours → one summary</text>
+  </g>
+  <g transform="translate(396 218)">
+    <rect width="284" height="106" rx="14" fill="#f2ebff" stroke="#6941a5"/>
+    <text x="16" y="26" class="label" fill="#6941a5">SEND 2 · QWEN 3.5</text>
+    <text x="16" y="57" class="name">summarize</text>
+    <text x="16" y="84" class="note">Loans → one summary</text>
+  </g>
+  <g transform="translate(396 336)">
+    <rect width="284" height="106" rx="14" fill="#f2ebff" stroke="#6941a5"/>
+    <text x="16" y="26" class="label" fill="#6941a5">SEND 3 · QWEN 3.5</text>
+    <text x="16" y="57" class="name">summarize</text>
+    <text x="16" y="84" class="note">Fees → one summary</text>
+  </g>
+  <g transform="translate(788 125)">
+    <rect width="268" height="106" rx="14" fill="#fff1e6" stroke="#914922"/>
+    <text x="16" y="26" class="label" fill="#914922">STATE · REDUCER</text>
+    <text x="16" y="57" class="name">operator.add</text>
+    <text x="16" y="84" class="note">Join the three lists</text>
+  </g>
+  <g transform="translate(788 313)">
+    <rect width="268" height="106" rx="14" fill="#e5f7ef" stroke="#136554"/>
+    <text x="16" y="26" class="label" fill="#136554">PYTHON · END</text>
+    <text x="16" y="57" class="name">combine</text>
+    <text x="16" y="84" class="note">Format a single digest</text>
+  </g>
+  <path class="edge" d="M274 269H330V153H391"/>
+  <path class="edge" d="M330 269H391"/>
+  <path class="edge" d="M330 269V389H391"/>
+  <path d="M680 153H727V389H680 M680 271H727" fill="none" stroke="#516981" stroke-width="2"/>
+  <path class="edge" d="M727 178H783"/>
+  <path class="edge" d="M922 231V308"/>
+  <text class="note" text-anchor="middle" x="540" y="476">The graph registers one worker node. This run schedules it three times.</text>
+</svg>

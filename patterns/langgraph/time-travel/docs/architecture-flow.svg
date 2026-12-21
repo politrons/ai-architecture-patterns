@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="510" viewBox="0 0 1080 510" role="img" aria-labelledby="title description" font-family="Arial, sans-serif" fill="#172f47">
+  <title id="title">Time travel with LangGraph</title>
+  <desc id="description">Fork a checkpoint and rerun only the last step with a different closing time.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#516981" d="M0 0L7 3.5L0 7Z"/></marker>
+    <style>
+      .label { font-size:12px; font-weight:bold; letter-spacing:1px }
+      .name { font-size:20px; font-weight:bold }
+      .note { font-size:15px }
+      .edge { stroke:#516981; stroke-width:2; fill:none; marker-end:url(#arrow) }
+    </style>
+  </defs>
+  <rect width="1080" height="510" rx="18" fill="#f7fafc"/>
+  <text x="32" y="46" font-size="29" font-weight="700">Time travel</text>
+  <text x="32" y="76" class="note">LangGraph · Checkpoint history · In-memory fork</text>
+  <g transform="translate(26 204)">
+    <rect width="256" height="106" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="16" y="26" class="label" fill="#175995">START · PYTHON</text>
+    <text x="16" y="57" class="name">prepare</text>
+    <text x="16" y="84" class="note">Title = Central Library</text>
+  </g>
+  <g transform="translate(350 204)">
+    <rect width="300" height="106" rx="14" fill="#f2ebff" stroke="#6941a5"/>
+    <text x="16" y="26" class="label" fill="#6941a5">LANGGRAPH · INMEMORYSAVER</text>
+    <text x="16" y="57" class="name">Saved checkpoint</text>
+    <text x="16" y="84" class="note">Next node = format_notice</text>
+  </g>
+  <g transform="translate(770 102)">
+    <rect width="282" height="106" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="16" y="26" class="label" fill="#175995">ORIGINAL · format_notice</text>
+    <text x="16" y="57" class="name">Close at 5 PM</text>
+    <text x="16" y="84" class="note">Original notice remains available</text>
+  </g>
+  <g transform="translate(770 336)">
+    <rect width="282" height="106" rx="14" fill="#e5f7ef" stroke="#136554"/>
+    <text x="16" y="26" class="label" fill="#136554">FORK · format_notice</text>
+    <text x="16" y="57" class="name">Close at 7 PM</text>
+    <text x="16" y="84" class="note">Reuse the saved title</text>
+  </g>
+  <path class="edge" d="M282 257H345"/>
+  <path class="edge" d="M500 204V155H765"/>
+  <path class="edge" d="M500 310V389H765" stroke-dasharray="6 4"/>
+  <text class="note" text-anchor="middle" x="626" y="140">Original run</text>
+  <text class="note" text-anchor="middle" x="609" y="376">update_state → invoke</text>
+  <text class="note" text-anchor="middle" x="540" y="481">Both paths start from the same checkpoint. Only the final step runs again.</text>
+</svg>

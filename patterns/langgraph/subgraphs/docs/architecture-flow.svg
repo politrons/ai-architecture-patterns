@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="510" viewBox="0 0 1080 510" role="img" aria-labelledby="title description" font-family="Arial, sans-serif" fill="#172f47">
+  <title id="title">Subgraphs with LangGraph</title>
+  <desc id="description">A parent graph uses a compiled translation workflow as one node.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#516981" d="M0 0L7 3.5L0 7Z"/></marker>
+    <style>
+      .label { font-size:12px; font-weight:bold; letter-spacing:1px }
+      .name { font-size:20px; font-weight:bold }
+      .note { font-size:15px }
+      .edge { stroke:#516981; stroke-width:2; fill:none; marker-end:url(#arrow) }
+    </style>
+  </defs>
+  <rect width="1080" height="510" rx="18" fill="#f7fafc"/>
+  <text x="32" y="46" font-size="29" font-weight="700">Subgraphs</text>
+  <text x="32" y="76" class="note">LangGraph · Parent and child state · Local Ollama HTTP</text>
+  <g transform="translate(28 220)">
+    <rect width="246" height="106" rx="14" fill="#ecf5ff" stroke="#175995"/>
+    <text x="16" y="26" class="label" fill="#175995">PARENT · START</text>
+    <text x="16" y="57" class="name">English notice</text>
+    <text x="16" y="84" class="note">Share the notice field</text>
+  </g>
+  <rect x="342" y="106" width="396" height="333" rx="20" fill="#faf7ff" stroke="#6941a5" stroke-dasharray="6 4"/>
+  <text x="370" y="135" class="label" fill="#6941a5">SUBGRAPH · process_notice</text>
+  <g transform="translate(370 151)">
+    <rect width="340" height="106" rx="14" fill="#f2ebff" stroke="#6941a5"/>
+    <text x="16" y="26" class="label" fill="#6941a5">OLLAMA · QWEN 3.5</text>
+    <text x="16" y="57" class="name">translate</text>
+    <text x="16" y="84" class="note">Write the Spanish translation</text>
+  </g>
+  <g transform="translate(370 313)">
+    <rect width="340" height="106" rx="14" fill="#f2ebff" stroke="#6941a5"/>
+    <text x="16" y="26" class="label" fill="#6941a5">OLLAMA · QWEN 3.5</text>
+    <text x="16" y="57" class="name">summarize</text>
+    <text x="16" y="84" class="note">Share the summary with the parent</text>
+  </g>
+  <g transform="translate(806 220)">
+    <rect width="246" height="106" rx="14" fill="#e5f7ef" stroke="#136554"/>
+    <text x="16" y="26" class="label" fill="#136554">PARENT · END</text>
+    <text x="16" y="57" class="name">format_bulletin</text>
+    <text x="16" y="84" class="note">Add the library label</text>
+  </g>
+  <path class="edge" d="M274 273H318V204H365"/>
+  <path class="edge" d="M540 257V308"/>
+  <text class="note" text-anchor="middle" x="604" y="290">spanish</text>
+  <path class="edge" d="M710 366H772V273H801"/>
+  <text class="note" text-anchor="middle" x="540" y="475">The full translation stays inside the child graph.</text>
+</svg>
