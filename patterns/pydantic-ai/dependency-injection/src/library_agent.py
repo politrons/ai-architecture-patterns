@@ -6,6 +6,8 @@ from pydantic_ai import Agent, RunContext
 from pydantic_ai.models.ollama import OllamaModel
 from pydantic_ai.providers.ollama import OllamaProvider
 
+BOOK_LOAN_POLICY_TOOL_NAME = "book_loan_policy"
+
 
 @dataclass
 class LibraryService:
@@ -24,13 +26,15 @@ library_agent = Agent(
     model_settings={"temperature": 0, "thinking": False},
     # deps_type declares the expected type. Each run supplies its own instance.
     deps_type=LibraryService,
-    instructions="Call book_loan_policy and answer with the branch name and loan period.",
+    instructions=(
+        f"Call {BOOK_LOAN_POLICY_TOOL_NAME} and answer with the branch name and loan period."
+    ),
 )
 
 
 # Qwen requests the tool. Pydantic AI supplies ctx with this run's service.
 @library_agent.tool(
-    name="book_loan_policy", description="Look up the book loan period."
+    name=BOOK_LOAN_POLICY_TOOL_NAME, description="Look up the book loan period."
 )
 def _book_loan_policy(ctx: RunContext[LibraryService]) -> str:
     return ctx.deps.loan_policy()

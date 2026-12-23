@@ -4,7 +4,7 @@ import json
 
 from pydantic_ai.models.test import TestModel as ModelDouble
 
-from library_agent import LibraryService, library_agent
+from library_agent import BOOK_LOAN_POLICY_TOOL_NAME, LibraryService, library_agent
 
 
 def test_each_run_uses_its_own_library():
@@ -19,10 +19,10 @@ def test_each_run_uses_its_own_library():
     )
 
     assert (
-        json.loads(central.output)["book_loan_policy"]
+        json.loads(central.output)[BOOK_LOAN_POLICY_TOOL_NAME]
         == "Central Library lends books for 14 days."
     )
     assert (
-        json.loads(riverside.output)["book_loan_policy"]
+        json.loads(riverside.output)[BOOK_LOAN_POLICY_TOOL_NAME]
         == "Riverside Library lends books for 21 days."
     )
