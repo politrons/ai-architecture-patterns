@@ -49,13 +49,16 @@ PyJWT[crypto]>=2.10,<3
 langgraph-checkpoint-postgres>=3.2.1,<4
 psycopg[binary]>=3.2,<4
 
+# library-agent-stack uses the OpenAI-compatible LiteLLM gateway.
+langchain-openai==1.3.4
+
 # pydantic-ai uses Ollama through its local OpenAI-compatible endpoint.
 pydantic-ai-slim[openai]>=1.107.12,<2
 
-# langgraph/conditional-routing
+# langgraph and langfuse/prompt-management
 ollama>=0.6.1,<1
 
-# observability
+# langfuse
 langfuse==4.15.6  # 5.x needs OpenTelemetry 1.45; fast-agent-mcp pins 1.42.1.
 
 # mcp_x_assistant, mcp_web_research_rag, prompt-optimization-dspy, dspy/prompt-optimization

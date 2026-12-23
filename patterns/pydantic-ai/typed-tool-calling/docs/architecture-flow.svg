@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="610" viewBox="0 0 1080 610" role="img" aria-labelledby="title description" font-family="Arial, sans-serif" fill="#172f47">
+  <title id="title">Typed tool calling with Pydantic AI</title>
+  <desc id="description">Qwen receives three tool schemas and chooses a tool. Pydantic AI validates the arguments and asks for a correction if needed. The selected Python function returns a result that Qwen uses in its answer.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#516981" d="M0 0L7 3.5L0 7Z"/></marker>
+  </defs>
+  <rect width="1080" height="610" rx="18" fill="#f7fafc"/>
+  <text x="30" y="46" font-size="29" font-weight="700">Typed tool calling</text>
+  <text x="30" y="79" font-size="20">“How much is a two-year membership?”</text>
+  <g stroke="#175995" fill="#ecf5ff">
+    <rect x="30" y="111" width="288" height="104" rx="12"/>
+    <rect x="396" y="111" width="288" height="104" rx="12"/>
+    <rect x="762" y="111" width="288" height="104" rx="12"/>
+  </g>
+  <g font-size="16" font-weight="700" fill="#175995">
+    <text x="48" y="138">PYDANTIC AI</text>
+    <text x="414" y="138">OLLAMA · QWEN 3.5</text>
+    <text x="780" y="138">PYDANTIC AI</text>
+  </g>
+  <g font-weight="700" font-size="20">
+    <text x="48" y="169">Send three tool schemas</text>
+    <text x="414" y="169">Choose a tool</text>
+    <text x="780" y="169">Validate arguments</text>
+  </g>
+  <g font-size="17">
+    <text x="48" y="196">Names, descriptions, types</text>
+    <text x="414" y="196">get_membership_fee</text>
+    <text x="780" y="196">2 is a positive integer</text>
+  </g>
+  <g fill="#edf0ff" stroke="#5042a0">
+    <rect x="30" y="323" width="288" height="90" rx="12"/>
+    <rect x="762" y="323" width="288" height="90" rx="12"/>
+  </g>
+  <rect x="396" y="323" width="288" height="90" rx="12" fill="#e1f6ef" stroke="#14745c" stroke-width="2"/>
+  <g text-anchor="middle">
+    <g font-size="20" font-weight="700">
+      <text x="174" y="359">get_opening_hours</text>
+      <text x="540" y="359" fill="#11644f">get_membership_fee</text>
+      <text x="906" y="359">get_loan_period</text>
+    </g>
+    <g font-size="17">
+      <text x="174" y="389">day · Monday to Sunday</text>
+      <text x="540" y="389">years = 2 · 25 euros per year</text>
+      <text x="906" y="389">branch · Central or Riverside</text>
+    </g>
+    <rect x="203" y="491" width="674" height="90" rx="12" fill="#e1f6ef" stroke="#14745c"/>
+    <text x="540" y="523" font-size="17" font-weight="700" fill="#11644f">QWEN · FINAL ANSWER</text>
+    <text x="540" y="556" font-size="21">“A two-year membership costs 50 euros.”</text>
+    <g font-size="16" font-weight="700">
+      <text x="356" y="149">HTTP</text>
+      <text x="723" y="149">years</text>
+      <text x="723" y="188">2</text>
+      <text x="690" y="255" fill="#a23624">Invalid → ask Qwen to retry</text>
+      <text x="540" y="304" fill="#11644f">Valid → execute the selected Python tool</text>
+      <text x="665" y="457" fill="#11644f">Tool result · 50 euros</text>
+    </g>
+  </g>
+  <g stroke="#516981" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M318 163H391"/>
+    <path d="M684 163H757"/>
+    <path d="M826 215V231H540V220" stroke-dasharray="6 4"/>
+    <path d="M976 215V277H380V367H391"/>
+    <path d="M540 413V486"/>
+  </g>
+</svg>

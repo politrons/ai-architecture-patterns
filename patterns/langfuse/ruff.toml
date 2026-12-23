@@ -1,0 +1,4 @@
+src = ["observability/src", "prompt-management/src", "evaluation/src"]
+
+[lint]
+extend-select = ["I"]

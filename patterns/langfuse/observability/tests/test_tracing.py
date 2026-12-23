@@ -2,10 +2,10 @@
 
 import time
 
+from langfuse import get_client
+
 from library_rag_agent import ask, build_agent
 from main import USER_ID, build_retriever
-
-from langfuse import get_client
 
 
 def test_trace_records_each_agent_step():

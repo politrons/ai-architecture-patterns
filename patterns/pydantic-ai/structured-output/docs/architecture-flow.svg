@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="460" viewBox="0 0 1080 460" role="img" aria-labelledby="title description" font-family="Arial, sans-serif" fill="#172f47">
+  <title id="title">Structured output with Pydantic AI</title>
+  <desc id="description">Qwen receives the description and Customer schema. Pydantic validates its output. Invalid arguments trigger up to three retries. The agent returns a Customer or raises an error.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#516981" d="M0 0L7 3.5L0 7Z"/></marker>
+  </defs>
+  <rect width="1080" height="460" rx="18" fill="#f7fafc"/>
+  <text x="30" y="46" font-size="29" font-weight="700">From a sentence to a Customer</text>
+  <text x="30" y="78" font-size="19">“My name is John Smith, I am 35 years old and I live in London.”</text>
+  <g stroke="#175995" fill="#ecf5ff">
+    <rect x="30" y="110" width="280" height="114" rx="13"/>
+    <rect x="395" y="110" width="290" height="114" rx="13"/>
+    <rect x="770" y="110" width="280" height="114" rx="13"/>
+  </g>
+  <g font-size="16" font-weight="700" fill="#175995">
+    <text x="49" y="139">PYDANTIC AI</text>
+    <text x="414" y="139">OLLAMA · QWEN 3.5</text>
+    <text x="789" y="139">PYDANTIC</text>
+  </g>
+  <g font-size="21" font-weight="700">
+    <text x="49" y="171">Send text and schema</text>
+    <text x="414" y="171">Extract customer fields</text>
+    <text x="789" y="171">Validate fields</text>
+  </g>
+  <g font-size="17">
+    <text x="49" y="201">output_type=Customer</text>
+    <text x="414" y="201">Name, age and city</text>
+    <text x="789" y="201">Age must be 0 to 120</text>
+  </g>
+  <rect x="30" y="323" width="280" height="106" rx="13" fill="#fff1ed" stroke="#b94b37"/>
+  <rect x="395" y="323" width="290" height="106" rx="13" fill="#fff6e2" stroke="#a36a12"/>
+  <rect x="770" y="323" width="280" height="106" rx="13" fill="#e1f6ef" stroke="#14745c"/>
+  <g font-weight="700" font-size="20">
+    <text x="49" y="361" fill="#a23624">No retries left</text>
+    <text x="414" y="361" fill="#875411">Return validation error</text>
+    <text x="789" y="361" fill="#11644f">Return Customer</text>
+  </g>
+  <g font-size="17">
+    <text x="49" y="398">UnexpectedModelBehavior</text>
+    <text x="414" y="398">Up to three corrections</text>
+    <text x="789" y="398">result.output.age = 35</text>
+  </g>
+  <g stroke="#516981" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M310 167H390"/>
+    <path d="M685 167H765"/>
+    <path d="M910 224V318"/>
+    <path d="M807 224V272H630V318"/>
+    <path d="M450 323V229"/>
+    <path d="M395 376H315"/>
+  </g>
+  <g text-anchor="middle" font-size="16" font-weight="700">
+    <text x="352" y="155">HTTP</text>
+    <text x="727" y="155">Fields</text>
+    <text x="956" y="279" fill="#11644f">Valid</text>
+    <text x="714" y="261" fill="#a23624">Invalid</text>
+    <text x="502" y="279" fill="#875411">Retry</text>
+    <text x="352" y="362" fill="#a23624">Stop</text>
+  </g>
+</svg>

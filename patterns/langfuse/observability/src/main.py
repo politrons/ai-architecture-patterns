@@ -8,9 +8,9 @@ from langchain_core.documents import Document
 from langchain_core.retrievers import BaseRetriever
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_docling import DoclingLoader
-from library_rag_agent import EMBEDDINGS, ask, build_agent, record_feedback
-
 from langfuse import get_client
+
+from library_rag_agent import EMBEDDINGS, ask, build_agent, record_feedback
 
 USER_ID = "reader-42"
 

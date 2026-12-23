@@ -3,10 +3,10 @@
 import time
 from uuid import uuid4
 
+from langfuse import get_client
+
 from library_rag_agent import ask, build_agent, record_feedback
 from main import USER_ID, build_retriever
-
-from langfuse import get_client
 
 FEE = "How much does it cost to become a member?"
 POOL = "Does the library have a swimming pool?"

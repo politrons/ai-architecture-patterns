@@ -8,10 +8,9 @@ from langchain_core.messages import AnyMessage
 from langchain_core.retrievers import BaseRetriever
 from langchain_core.tools import create_retriever_tool
 from langchain_ollama import ChatOllama, OllamaEmbeddings
+from langfuse import get_client
 from langfuse.langchain import CallbackHandler
 from langgraph.graph.state import CompiledStateGraph
-
-from langfuse import get_client
 
 # The Langfuse client reads LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY and LANGFUSE_BASE_URL.
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")

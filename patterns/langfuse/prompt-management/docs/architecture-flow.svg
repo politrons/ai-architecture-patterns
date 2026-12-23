@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="520" viewBox="0 0 1080 520" role="img" aria-labelledby="title description" font-family="Arial, sans-serif" fill="#172f47">
+  <title id="title">Prompt promotion and rollback in Langfuse</title>
+  <desc id="description">The CLI fetches the production version for each question. Langfuse serves version one in English or version two in Spanish. Python fills the branch variable and sends the instructions and question to Qwen.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#516981" d="M0 0L7 3.5L0 7Z"/></marker>
+  </defs>
+  <rect width="1080" height="520" rx="18" fill="#f7fafc"/>
+  <text x="30" y="46" font-size="29" font-weight="700">Change the prompt while Python keeps running</text>
+  <text x="30" y="80" font-size="20">Ask the same question after each label change. Only the instructions change.</text>
+  <g fill="#ecf5ff" stroke="#175995">
+    <rect x="30" y="116" width="290" height="106" rx="13"/>
+    <rect x="395" y="116" width="290" height="106" rx="13"/>
+    <rect x="760" y="116" width="290" height="106" rx="13"/>
+  </g>
+  <g font-size="16" font-weight="700" fill="#175995">
+    <text x="47" y="145">PYTHON CLI</text>
+    <text x="412" y="145">LANGFUSE SDK</text>
+    <text x="777" y="145">LANGFUSE SERVER</text>
+  </g>
+  <g font-size="21" font-weight="700">
+    <text x="47" y="178">Read a question</text>
+    <text x="412" y="178">get_prompt()</text>
+    <text x="777" y="178">Resolve production</text>
+  </g>
+  <g font-size="17">
+    <text x="47" y="204">How long is a book loan?</text>
+    <text x="412" y="204">library-assistant · TTL = 0</text>
+    <text x="777" y="204">v1 English or v2 Spanish</text>
+  </g>
+  <rect x="30" y="297" width="290" height="106" rx="13" fill="#e1f6ef" stroke="#14745c"/>
+  <g fill="#edf0ff" stroke="#5042a0">
+    <rect x="395" y="297" width="290" height="106" rx="13"/>
+    <rect x="760" y="297" width="290" height="106" rx="13"/>
+  </g>
+  <g font-size="16" font-weight="700" fill="#5042a0">
+    <text x="47" y="326" fill="#11644f">PYTHON CLI</text>
+    <text x="412" y="326">OLLAMA · QWEN 3.5</text>
+    <text x="777" y="326">PYTHON · LANGFUSE SDK</text>
+  </g>
+  <g font-size="21" font-weight="700">
+    <text x="47" y="359">Print version and reply</text>
+    <text x="412" y="359">Generate an answer</text>
+    <text x="777" y="359">prompt.compile()</text>
+  </g>
+  <g font-size="17">
+    <text x="47" y="385">v1 · 14 days or v2 · 14 días</text>
+    <text x="412" y="385">Instructions + user question</text>
+    <text x="777" y="385">{{branch}} → Central</text>
+  </g>
+  <g stroke="#516981" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M320 168H390"/>
+    <path d="M685 168H755"/>
+    <path d="M905 222V292"/>
+    <path d="M760 350H690"/>
+    <path d="M395 350H325"/>
+    <path d="M175 297V227" stroke-dasharray="6 4"/>
+  </g>
+  <g font-size="16" font-weight="700" fill="#425e76">
+    <text x="701" y="152">HTTP</text>
+    <text x="921" y="265">Template</text>
+    <text x="701" y="334">HTTP</text>
+    <text x="192" y="265">Next question</text>
+  </g>
+  <rect x="30" y="437" width="1020" height="57" rx="12" fill="#172f47"/>
+  <text x="540" y="473" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Langfuse UI · production label:   v1   →   promote v2   →   roll back to v1</text>
+</svg>

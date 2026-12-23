@@ -24,6 +24,8 @@ Existing detailed diagrams are preserved. Kafka Watchmen also includes a matchin
 | [patterns/rag/persisted](../patterns/rag/persisted/README.md) | Python · Agentic RAG with pgvector | [SVG](../patterns/rag/persisted/docs/architecture-flow.svg) |
 | [patterns/rag/hybrid](../patterns/rag/hybrid/README.md) | Python · Agentic RAG with Elasticsearch and rank fusion | [SVG](../patterns/rag/hybrid/docs/architecture-flow.svg) |
 | [patterns/pydantic-ai/structured-output](../patterns/pydantic-ai/structured-output/README.md) | Pydantic AI validates Qwen output and retries on errors | [SVG](../patterns/pydantic-ai/structured-output/docs/architecture-flow.svg) |
+| [patterns/pydantic-ai/dependency-injection](../patterns/pydantic-ai/dependency-injection/README.md) | Pydantic AI injects a different library service into each run | [SVG](../patterns/pydantic-ai/dependency-injection/docs/architecture-flow.svg) |
+| [patterns/pydantic-ai/typed-tool-calling](../patterns/pydantic-ai/typed-tool-calling/README.md) | Qwen chooses a library tool and Pydantic AI validates its arguments | [SVG](../patterns/pydantic-ai/typed-tool-calling/docs/architecture-flow.svg) |
 | [patterns/dspy/prompt-optimization](../patterns/dspy/prompt-optimization/README.md) | DSPy instruction optimization with Ollama | [SVG](../patterns/dspy/prompt-optimization/docs/architecture-flow.svg) |
 | [patterns/dspy/llm-as-a-judge](../patterns/dspy/llm-as-a-judge/README.md) | DSPy evaluation of a RAG answer | [SVG](../patterns/dspy/llm-as-a-judge/docs/architecture-flow.svg) |
 | [patterns/dspy/self-refinement](../patterns/dspy/self-refinement/README.md) | DSPy feedback and retries with local Qwen | [SVG](../patterns/dspy/self-refinement/docs/architecture-flow.svg) |
@@ -33,12 +35,15 @@ Existing detailed diagrams are preserved. Kafka Watchmen also includes a matchin
 | [patterns/litellm/tag-based-routing](../patterns/litellm/tag-based-routing/README.md) | LiteLLM routing by HTTP header | [SVG](../patterns/litellm/tag-based-routing/docs/architecture-flow.svg) |
 | [patterns/litellm/cost-tracking](../patterns/litellm/cost-tracking/README.md) | LiteLLM cost tracking with a success callback | [SVG](../patterns/litellm/cost-tracking/docs/architecture-flow.svg) |
 | [patterns/litellm/semantic-caching](../patterns/litellm/semantic-caching/README.md) | LiteLLM semantic caching with Nomic, RedisVL and Redis | [SVG](../patterns/litellm/semantic-caching/docs/architecture-flow.svg) |
-| [patterns/observability/langfuse](../patterns/observability/langfuse/README.md) | LangChain agent tracing | [SVG](../patterns/observability/langfuse/docs/trace.svg) |
-| [patterns/observability/langfuse](../patterns/observability/langfuse/README.md) | Langfuse sessions and feedback | [SVG](../patterns/observability/langfuse/docs/architecture-flow.svg) |
+| [patterns/langfuse/observability](../patterns/langfuse/observability/README.md) | LangChain agent tracing | [SVG](../patterns/langfuse/observability/docs/trace.svg) |
+| [patterns/langfuse/observability](../patterns/langfuse/observability/README.md) | Langfuse sessions and feedback | [SVG](../patterns/langfuse/observability/docs/architecture-flow.svg) |
+| [patterns/langfuse/prompt-management](../patterns/langfuse/prompt-management/README.md) | Langfuse prompt versions, promotion and rollback with Ollama | [SVG](../patterns/langfuse/prompt-management/docs/architecture-flow.svg) |
+| [patterns/langfuse/evaluation](../patterns/langfuse/evaluation/README.md) | Langfuse dataset experiment with local Qwen and exact-match scores | [SVG](../patterns/langfuse/evaluation/docs/architecture-flow.svg) |
 | [use-cases/tool-use-code-assistant](../use-cases/tool-use-code-assistant/README.md) | Python · Sandboxed tool-use loop | [SVG](../use-cases/tool-use-code-assistant/docs/architecture-flow.svg) |
 | [use-cases/coding-agent](../use-cases/coding-agent/README.md) | Python · Single-pass coding agent workflow | [SVG](../use-cases/coding-agent/docs/architecture-flow.svg) |
 | [use-cases/coding-agent/vscode-extension](../use-cases/coding-agent/vscode-extension/README.md) | TypeScript + Python · VS Code agent bridge | [SVG](../use-cases/coding-agent/vscode-extension/docs/architecture-flow.svg) |
 | [patterns/guardrails](../patterns/guardrails/README.md) | Python · Input and output guardrails | [SVG](../patterns/guardrails/docs/architecture-flow.svg) |
+| [use-cases/library-agent-stack](../use-cases/library-agent-stack/README.md) | Parallel LangChain agents with Langfuse prompts, tracing and LiteLLM fallback | [SVG](../use-cases/library-agent-stack/docs/architecture-flow.svg) |
 | [use-cases/resilient-structured-output](../use-cases/resilient-structured-output/README.md) | Model fallback with LiteLLM and structured output validation with Pydantic AI | [SVG](../use-cases/resilient-structured-output/docs/architecture-flow.svg) |
 | [use-cases/adversarial-testing](../use-cases/adversarial-testing/README.md) | Python + Node.js · Adversarial evaluation | [SVG](../use-cases/adversarial-testing/docs/architecture-flow.svg) |
 | [use-cases/autonomous-event-agent](../use-cases/autonomous-event-agent/README.md) | Python · Autonomous Kafka incident monitoring | [SVG](../use-cases/autonomous-event-agent/docs/architecture-flow.svg) |

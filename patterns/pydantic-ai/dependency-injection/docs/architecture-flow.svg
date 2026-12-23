@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490" role="img" aria-labelledby="title description" font-family="Arial, sans-serif" fill="#172f47">
+  <title id="title">Dependency injection with Pydantic AI</title>
+  <desc id="description">Two runs of the same agent use different LibraryService instances. Pydantic AI supplies the service to the book loan tool through RunContext. Qwen answers 14 days for Central and 21 days for Riverside.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#516981" d="M0 0L7 3.5L0 7Z"/></marker>
+  </defs>
+  <rect width="1080" height="490" rx="18" fill="#f7fafc"/>
+  <text x="30" y="46" font-size="29" font-weight="700">Same agent, different library</text>
+  <text x="30" y="83" font-size="21">“How long can I borrow a book?”</text>
+  <rect x="30" y="119" width="1020" height="98" rx="14" fill="#ecf5ff" stroke="#175995"/>
+  <g text-anchor="middle">
+    <text x="540" y="156" font-size="22" font-weight="700">Pydantic AI Agent · Qwen 3.5 via Ollama</text>
+    <text x="540" y="190" font-size="19">deps_type=LibraryService</text>
+    <g font-size="16" font-weight="700" fill="#175995">
+      <text x="174" y="264">PYTHON · RUN INPUT</text>
+      <text x="540" y="264">TOOL · RunContext</text>
+      <text x="906" y="264">QWEN · ANSWER</text>
+    </g>
+    <g stroke="#175995" fill="#ecf5ff">
+      <rect x="30" y="280" width="288" height="76" rx="12"/>
+      <rect x="30" y="382" width="288" height="76" rx="12"/>
+    </g>
+    <g stroke="#5742a2" fill="#f2efff">
+      <rect x="391" y="280" width="298" height="76" rx="12"/>
+      <rect x="391" y="382" width="298" height="76" rx="12"/>
+    </g>
+    <g stroke="#14745c" fill="#e1f6ef">
+      <rect x="762" y="280" width="288" height="76" rx="12"/>
+      <rect x="762" y="382" width="288" height="76" rx="12"/>
+    </g>
+    <g font-size="18">
+      <text x="174" y="309" font-weight="700">Run 1 · deps</text>
+      <text x="174" y="337">LibraryService("Central", 14)</text>
+      <text x="174" y="411" font-weight="700">Run 2 · deps</text>
+      <text x="174" y="439">LibraryService("Riverside", 21)</text>
+      <text x="540" y="324">ctx.deps.loan_policy()</text>
+      <text x="540" y="426">ctx.deps.loan_policy()</text>
+    </g>
+    <g font-size="20" font-weight="700" fill="#11644f">
+      <text x="906" y="325">Central · 14 days</text>
+      <text x="906" y="427">Riverside · 21 days</text>
+    </g>
+  </g>
+  <g stroke="#516981" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M318 318H386"/>
+    <path d="M689 318H757"/>
+    <path d="M318 420H386"/>
+    <path d="M689 420H757"/>
+  </g>
+</svg>
